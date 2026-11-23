@@ -1,0 +1,464 @@
+{
+  "hero": {
+    "eyebrow": "Holding company",
+    "title": "Sindyan Holding",
+    "subline": "Twenty-one platforms, seven sectors. We help each one grow at its own pace.",
+    "scrollCue": "Scroll to explore",
+    "logoCaption": "Seven sectors, grown from one root."
+  },
+  "nav": {
+    "about": "About",
+    "sectors": "Sectors",
+    "csr": "CSR",
+    "login": "Sign in",
+    "menuTitle": "Our sectors",
+    "previewFallbackTitle": "Sindyan Holding",
+    "previewFallbackText": "Point to a sector to see its platforms.",
+    "language": "العربية",
+    "languageAria": "Switch to Arabic"
+  },
+  "sectors": {
+    "eyebrow": "Sectors",
+    "title": "Where our platforms <em>take root</em>",
+    "sub": "Scroll to browse the sectors. Pause or click to open one.",
+    "scrollHint": "Scroll to browse",
+    "platformsLabel": "Platforms",
+    "inspectHint": "Select a platform for details",
+    "visitLabel": "Visit site",
+    "hint": "Select one to learn more",
+    "subStatic": "Choose a sector to see its platforms.",
+    "openHint": "Click to open"
+  },
+  "categories": {
+    "manufacturing": {
+      "short": "Goods for the home and wardrobe",
+      "brief": "Outdoor furniture and a marketplace for jewelry and fashion. We bring physical goods to the people who will live with them.",
+      "mandate": "Offer goods that are well made, honestly described and worth keeping."
+    },
+    "education": {
+      "short": "Learning and professional training",
+      "brief": "Executive diplomas, finance training, academic repositories and an open Arab encyclopedia, helping students, researchers and professionals keep learning.",
+      "mandate": "Keep knowledge accurate, open and useful to the people who need it."
+    },
+    "entrepreneurship": {
+      "short": "Ideas into ventures",
+      "brief": "From a first idea to a working business. We help people develop and patent ideas, mentor founders and support young companies.",
+      "mandate": "Give new ideas patient support, honest advice and room to grow."
+    },
+    "technology": {
+      "short": "Software, mobility and voice",
+      "brief": "Mobile apps, smart parking and real-time voice and chat. We build practical software that makes everyday tasks simpler.",
+      "mandate": "Build technology that is useful, dependable and respectful of its users."
+    },
+    "human-capital": {
+      "short": "People, work and community",
+      "brief": "Job matching, youth leadership, philanthropy and community welfare. We help people find work, grow as leaders and support their communities.",
+      "mandate": "Invest in people, and stay close to the communities we serve."
+    },
+    "hospitality": {
+      "short": "Expos, heritage and gratitude",
+      "brief": "Trade expos, cultural pavilions, heritage work and civic recognition. We bring people together and thank those who serve their communities.",
+      "mandate": "Create places to meet, and honor the people who hold communities together."
+    },
+    "investment": {
+      "short": "Governance and long-term capital",
+      "brief": "The group's own governance, and the Irbid Charter for regional development. We take the long view so every platform grows on steady ground.",
+      "mandate": "Invest for the long term, and govern with care and openness."
+    }
+  },
+  "platforms": {
+    "balcoona": {
+      "tagline": "Outdoor furniture for the home",
+      "desc": "A direct-to-consumer brand of architectural garden furniture and pieces for the modern home.",
+      "specialization": "Outdoor and garden furniture",
+      "overview": "Balcoona is a direct-to-consumer brand for outdoor living. It designs architectural garden furniture and pieces for the modern home, made to suit balconies, patios and gardens.",
+      "capabilities": [
+        "Architectural outdoor and garden furniture",
+        "Weather-resistant materials",
+        "Online showroom with direct ordering"
+      ]
+    },
+    "dazzledin": {
+      "tagline": "Bespoke jewelry and luxury fashion",
+      "desc": "An online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces from around the world.",
+      "specialization": "Jewelry and luxury fashion",
+      "overview": "Dazzledin is an online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces. It curates designs from around the world and offers personal consultations for custom work.",
+      "capabilities": [
+        "Curated jewelry and fashion collections",
+        "Consultations for bespoke pieces",
+        "Certified gemstone information"
+      ]
+    },
+    "arabnoor": {
+      "tagline": "Executive diplomas and professional upskilling",
+      "desc": "An online academy of accredited executive diplomas, masterclasses and certified courses for working professionals.",
+      "specialization": "Executive education and upskilling",
+      "overview": "ArabNoor Academy is an online academy for working professionals. It offers accredited executive diplomas, masterclasses and certified courses for people who want to build new skills.",
+      "capabilities": [
+        "Accredited executive diplomas",
+        "Live online masterclasses",
+        "Certified courses and digital credentials"
+      ]
+    },
+    "mawrid": {
+      "tagline": "Academic content and knowledge repositories",
+      "desc": "A gateway to educational content and knowledge repositories for institutions, researchers and students.",
+      "specialization": "Academic content repositories",
+      "overview": "Mawrid is a gateway to educational content and institutional knowledge repositories. It serves schools, universities, researchers and students by organizing academic material so it is easy to find and use.",
+      "capabilities": [
+        "Searchable catalog of academic content",
+        "Institutional knowledge repositories",
+        "Licensing and classroom distribution tools"
+      ]
+    },
+    "fikrapedia": {
+      "tagline": "Open-access Arab digital encyclopedia",
+      "desc": "A digital encyclopedia and archive of verified research that keeps Arab knowledge open to every reader.",
+      "specialization": "Digital encyclopedia and research",
+      "overview": "Fikrapedia is a digital encyclopedia and research archive. It keeps Arab knowledge open to every reader, with reference material across science, history, philosophy and technology.",
+      "capabilities": [
+        "Open-access encyclopedia entries",
+        "Archive of verified research",
+        "Arabic reference material across many fields"
+      ]
+    },
+    "cfdp": {
+      "tagline": "Accredited finance and banking training",
+      "desc": "Professional training in finance and banking, delivered to accredited international standards.",
+      "specialization": "Finance and banking training",
+      "overview": "CFDP UK, the Centre for Finance and Development Professional, trains people working in finance and banking. Its programs follow accredited international standards and focus on practical, job-ready skills.",
+      "capabilities": [
+        "Accredited professional certifications",
+        "Compliance and regulation courses",
+        "Case-based financial modeling practice"
+      ]
+    },
+    "ideas100": {
+      "tagline": "From new ideas to patents",
+      "desc": "A crowdsourced incubator that helps people develop original concepts, patent them and turn them into products.",
+      "specialization": "Innovation incubation and patents",
+      "overview": "Ideas 100 is a crowdsourced innovation incubator. It invites inventors and problem-solvers to share concepts, then helps the strongest ones through review, prototyping and patenting toward real products.",
+      "capabilities": [
+        "Open submission of new concepts",
+        "Patent viability review",
+        "Support with early prototypes"
+      ]
+    },
+    "startup100": {
+      "tagline": "Venture building and founder mentoring",
+      "desc": "A venture builder that mentors early founders and helps young startups grow.",
+      "specialization": "Venture building and mentoring",
+      "overview": "Startup 100 is a venture builder for early founders. It mentors new teams and gives practical help with operations and growth as their companies find their footing.",
+      "capabilities": [
+        "Structured programs for early founders",
+        "Hands-on mentoring and growth advice",
+        "Help with legal and operational setup"
+      ]
+    },
+    "naspire": {
+      "tagline": "Incubation and operations for growing companies",
+      "desc": "Helps growing companies with operations, corporate incubation and commercial work across borders.",
+      "specialization": "Corporate incubation and operations",
+      "overview": "Naspire supports growing companies with operational management and corporate incubation. It helps them set up sound governance, run shared services and carry out commercial work across borders.",
+      "capabilities": [
+        "Shared administrative and operational services",
+        "Corporate governance and compliance support",
+        "Planning for cross-border expansion"
+      ]
+    },
+    "zeyoo": {
+      "tagline": "Smart software for everyday mobile use",
+      "desc": "Mobile apps and smart software, built to make everyday tasks on the phone simpler.",
+      "specialization": "Mobile apps and smart software",
+      "overview": "Zeyoo builds mobile apps and smart software for everyday use. It designs, develops and maintains products for iOS and Android, with a focus on clear interfaces and useful automation.",
+      "capabilities": [
+        "Mobile apps for iOS and Android",
+        "Clear, user-centered interface design",
+        "Automation for everyday digital tasks"
+      ]
+    },
+    "raknty": {
+      "tagline": "Smart parking and urban mobility",
+      "desc": "A smart parking and urban mobility platform that automates how parking and city transit are managed.",
+      "specialization": "Smart parking and mobility",
+      "overview": "Raknty is a smart parking and urban mobility platform. It helps drivers find space and helps operators manage parking, by automating occupancy tracking, reservations and payment.",
+      "capabilities": [
+        "Real-time parking occupancy tracking",
+        "Advance parking space reservations",
+        "Contact-free parking payments"
+      ]
+    },
+    "speaku": {
+      "tagline": "Real-time voice and team chat",
+      "desc": "A platform for real-time voice calls and team chat, so teams can work in one place.",
+      "specialization": "Voice calls and team chat",
+      "overview": "Speaku is a communication platform for real-time voice and team chat. It helps organizations and their teams talk, message and meet in one place, wherever their people are.",
+      "capabilities": [
+        "Real-time voice calls",
+        "Secure team and client messaging",
+        "Multi-party audio conferences"
+      ]
+    },
+    "job50": {
+      "tagline": "Talent matching and job placement",
+      "desc": "A careers platform that matches job seekers with employers and supports placement into work across the country.",
+      "specialization": "Talent matching and job placement",
+      "overview": "Job 50 is a careers platform that connects job seekers with employers. It matches people to roles by their skills and supports them through to placement.",
+      "capabilities": [
+        "Skills-based candidate matching",
+        "Candidate profiles and portfolios",
+        "Interview scheduling with employers"
+      ]
+    },
+    "youneer": {
+      "tagline": "Youth leadership and creative skills",
+      "desc": "Hands-on leadership and creative training that prepares young people to lead in their communities and careers.",
+      "specialization": "Youth leadership and creative skills",
+      "overview": "Youneer offers hands-on leadership and creative skills training for young people. Its programs help them build confidence, work in teams and prepare to lead in their communities and careers.",
+      "capabilities": [
+        "Youth innovation challenges",
+        "Creative arts and media workshops",
+        "Mentoring for young leaders"
+      ]
+    },
+    "signaturecentral": {
+      "tagline": "Leadership network and philanthropic grants",
+      "desc": "A network of executive leaders and a philanthropic foundation, working toward lasting social impact.",
+      "specialization": "Leadership network and philanthropy",
+      "overview": "Signature Central is a network of executive leaders and a philanthropic foundation. Its members work together to fund and guide social initiatives with lasting impact.",
+      "capabilities": [
+        "Philanthropic grants for social initiatives",
+        "Roundtables for leaders and donors",
+        "Long-term support for community causes"
+      ]
+    },
+    "sindyanorg": {
+      "tagline": "Community welfare and youth support",
+      "desc": "A non-profit trust that supports young people, community welfare and social development.",
+      "specialization": "Community welfare and youth support",
+      "overview": "Sindyan Org is a non-profit trust for community welfare, youth support and social development. It works with local communities on practical help for families and young people.",
+      "capabilities": [
+        "Support for young people's education",
+        "Community welfare programs",
+        "Local skills and digital literacy workshops"
+      ]
+    },
+    "kingdomexpo": {
+      "tagline": "Trade summits and cultural expos",
+      "desc": "Organizes international trade summits, cultural pavilions and large expos where businesses and cultures meet.",
+      "specialization": "Trade expos and summits",
+      "overview": "Kingdom Expo organizes international trade summits, cultural pavilions and large exhibitions. It brings businesses, institutions and cultures together to meet, trade and build partnerships.",
+      "capabilities": [
+        "Exhibition planning and management",
+        "Trade and cultural pavilion design",
+        "Business matchmaking between exhibitors"
+      ]
+    },
+    "banijordan": {
+      "tagline": "Heritage and cultural preservation",
+      "desc": "Documents and preserves cultural heritage, and supports the grassroots community groups that keep it alive.",
+      "specialization": "Heritage and cultural preservation",
+      "overview": "Bani Jordan documents and preserves cultural heritage. It records traditions and stories, and supports the grassroots community groups that keep crafts and customs alive for younger generations.",
+      "capabilities": [
+        "Oral history recording and archiving",
+        "Support for traditional craft groups",
+        "Cultural heritage events"
+      ]
+    },
+    "thankyoujordan": {
+      "tagline": "Civic recognition and community gratitude",
+      "desc": "A national platform that honors community champions and encourages a culture of gratitude and civic pride.",
+      "specialization": "Civic recognition and gratitude",
+      "overview": "Thank You Jordan is a national platform that honors community champions. People nominate those who serve others, and their stories are shared to encourage gratitude and civic pride.",
+      "capabilities": [
+        "Public nomination of community champions",
+        "Documented stories of service",
+        "Initiatives that encourage volunteering"
+      ]
+    },
+    "sindyanholding": {
+      "tagline": "Group direction and governance",
+      "desc": "The group's headquarters, which sets portfolio direction and governance standards for every platform.",
+      "specialization": "Group direction and governance",
+      "overview": "Sindyan Holding Core is the group's headquarters. It sets direction and governance standards for every platform, oversees investment across the seven sectors and supports the people who run each one.",
+      "capabilities": [
+        "Portfolio direction and planning",
+        "Group-wide governance standards",
+        "Oversight of investment across sectors"
+      ]
+    },
+    "irbidcharter": {
+      "tagline": "Regional economic and urban development",
+      "desc": "A regional economic charter and consortium that supports municipal growth and urban development.",
+      "specialization": "Regional economic development",
+      "overview": "Irbid Charter is a regional economic charter and development consortium. It brings partners together to support municipal growth, urban development and local enterprise.",
+      "capabilities": [
+        "Roundtables linking universities and industry",
+        "Urban development frameworks",
+        "Support for local entrepreneurs"
+      ]
+    }
+  },
+  "statement": {
+    "eyebrow": "Sindyan, the oak",
+    "title": "Like the oak, we grow <em>for good.</em>",
+    "body": "Sindyan is Arabic for the oak. It roots deeply, grows patiently and stands through hard seasons. We try to work the same way, and give every platform the time and ground it needs.",
+    "cta": "Read our story"
+  },
+  "footer": {
+    "blurb": "Twenty-one platforms in seven sectors, held with care for the long term.",
+    "newsletterLabel": "Occasional updates from the group",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterButton": "Subscribe",
+    "legal": "© 2026 Sindyan Holding. All rights reserved.",
+    "signoff": "Rooted. Patient. Enduring.",
+    "directoryLabel": "Our platforms",
+    "wordmark": "SINDYAN HOLDING"
+  },
+  "platformPage": {
+    "back": "All sectors",
+    "visit": "Open in new tab",
+    "liveLabel": "Live site",
+    "embedNote": "Some sites do not allow being shown here. If this one stays blank, open it in a new tab.",
+    "capabilitiesLabel": "What it offers",
+    "sectorLabel": "Sector",
+    "prev": "Previous",
+    "next": "Next",
+    "counter": "{n} of 21",
+    "blockedTitle": "This site opens in its own tab",
+    "blockedNote": "Its owners do not allow it to be shown inside other websites. It is one click away.",
+    "offlineTitle": "This site is not responding right now",
+    "offlineNote": "Please try again later, or open it in a new tab."
+  },
+  "about": {
+    "metaTitle": "About Sindyan Holding",
+    "eyebrow": "About",
+    "title": "A holding company named after <em>the oak</em>",
+    "lede": "Sindyan Holding brings together 21 platforms across seven sectors. We do not try to be everything. We try to hold each platform well, and help it grow at its own pace.",
+    "storyTitle": "Our story",
+    "story": [
+      "Sindyan (سنديان) is the Arabic word for the oak. It grows slowly, roots deeply and stays standing through hard seasons. When we chose the name, we were choosing a way of working more than a symbol.",
+      "Today the group holds 21 platforms in seven sectors. Some make and sell goods. Some teach, some build software, some support founders, and some serve communities directly. They do different work, and we let each one keep its own character.",
+      "What they share is the ground beneath them: common principles, careful governance and a long view. Our role is to provide that ground, then step back far enough for the people running each platform to do their best work."
+    ],
+    "principlesTitle": "What we hold to",
+    "principles": [
+      {
+        "title": "Patience over speed",
+        "body": "We would rather build something that lasts than something that peaks early. Growth matters, but it should come from strong foundations, not pressure."
+      },
+      {
+        "title": "Plain dealing",
+        "body": "We say what we mean and keep our word. Partners, colleagues and the people our platforms serve should never have to read between the lines."
+      },
+      {
+        "title": "Care for people",
+        "body": "Behind every platform are the people who use it and the people who run it. We try to treat both with the respect we would want ourselves."
+      },
+      {
+        "title": "Shared responsibility",
+        "body": "A business is part of the society around it. Several of our platforms exist to serve that society directly, and the rest should leave it better than they found it."
+      }
+    ],
+    "howTitle": "How we work",
+    "how": [
+      {
+        "title": "Hold for the long term",
+        "body": "We support each platform over years, not quarters. That gives its people room to make careful decisions and to change course when they need to."
+      },
+      {
+        "title": "Govern clearly, then step back",
+        "body": "Sindyan Holding Core sets direction and keeps standards high. Day-to-day choices stay with the people closest to the work."
+      },
+      {
+        "title": "Connect where it helps",
+        "body": "When one platform's strength can help another, we make the introduction. We do not force links where none are needed."
+      }
+    ],
+    "sectorsTitle": "Seven sectors",
+    "sectorsIntro": "Our platforms are grouped into seven sectors. Each has a clear purpose, and together they touch how people learn, work, build, gather and invest.",
+    "closingTitle": "Let us <em>talk</em>",
+    "closingBody": "Whether you run a platform, want to partner with one of ours or simply have a question, we are glad to listen. Write to us and we will reply as soon as we can.",
+    "closingCta": "Get in touch"
+  },
+  "csr": {
+    "metaTitle": "Social responsibility at Sindyan Holding",
+    "eyebrow": "Corporate social responsibility",
+    "title": "Responsibility is part of <em>the work</em>",
+    "lede": "An oak gives shade to people it will never meet. We see responsibility the same way. Several of our platforms serve communities directly, and every other platform should leave its corner better than it found it.",
+    "commitmentTitle": "Our commitment",
+    "commitment": [
+      "We do not treat social responsibility as a campaign or a side project. It is built into the group through platforms whose main purpose is social: community welfare, youth leadership, heritage, philanthropy and civic recognition.",
+      "We are careful about what we claim. We would rather describe the work honestly than report figures we cannot stand behind. As our platforms grow, we intend to share what we learn, including what has not worked."
+    ],
+    "pillarsTitle": "Where we focus",
+    "pillars": [
+      {
+        "title": "Youth and leadership",
+        "body": "Helping young people build skills, confidence and the habits of good leadership, through training that is practical and hands-on.",
+        "platforms": [
+          "youneer",
+          "sindyanorg"
+        ]
+      },
+      {
+        "title": "Community welfare",
+        "body": "Supporting community welfare and social development through a non-profit trust, and through grants and a leadership network committed to social impact.",
+        "platforms": [
+          "sindyanorg",
+          "signaturecentral"
+        ]
+      },
+      {
+        "title": "Heritage and culture",
+        "body": "Documenting and preserving cultural heritage, and supporting the grassroots community work that keeps shared stories alive.",
+        "platforms": [
+          "banijordan"
+        ]
+      },
+      {
+        "title": "Recognition and gratitude",
+        "body": "Honoring the people who serve their communities, and encouraging a culture of appreciation and civic pride.",
+        "platforms": [
+          "thankyoujordan"
+        ]
+      },
+      {
+        "title": "Knowledge and opportunity",
+        "body": "Keeping knowledge open and within reach through research archives and academic repositories, and helping people connect with employers and find work.",
+        "platforms": [
+          "fikrapedia",
+          "mawrid",
+          "job50"
+        ]
+      }
+    ],
+    "approachTitle": "How we approach it",
+    "approach": [
+      {
+        "title": "Start with need",
+        "body": "We begin by listening to the communities our platforms serve, and shape the work around what they tell us they need."
+      },
+      {
+        "title": "Work through our platforms",
+        "body": "Our responsibility runs through the platforms themselves, so the work continues every day rather than once a year."
+      },
+      {
+        "title": "Speak plainly about results",
+        "body": "We describe our work honestly and modestly. We will not claim outcomes we cannot show."
+      }
+    ],
+    "closingTitle": "Work with us on <em>what matters</em>",
+    "closingBody": "If you run an initiative that shares these aims, or would like to support one of ours, we would be glad to hear from you.",
+    "closingCta": "Get in touch"
+  },
+  "login": {
+    "title": "Sign in",
+    "sub": "Sign in with the email linked to your Sindyan account.",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "signedInAs": "Signed in as",
+    "signOut": "Sign out"
+  }
+}

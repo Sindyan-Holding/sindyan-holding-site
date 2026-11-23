@@ -1,0 +1,323 @@
+{
+  "brand": {
+    "name": "Sindyan Holding",
+    "wordmark": "SINDYAN HOLDING",
+    "note": "Sindyan (سنديان) is Arabic for the oak tree: rooted, patient, enduring. Stability and growth.",
+    "logo_png": "assets/brand/sindyan-logo.png",
+    "logo_svg": "assets/brand/sindyan-logo.svg (to be produced by the 3D agent)"
+  },
+  "counts": {
+    "platforms": 21,
+    "sectors": 7
+  },
+  "icons": {
+    "factory": [
+      "M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z",
+      "M17 18h1",
+      "M12 18h1",
+      "M7 18h1"
+    ],
+    "graduation-cap": [
+      "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z",
+      "M22 10v6",
+      "M6 12.5V16a6 3 0 0 0 12 0v-3.5"
+    ],
+    "rocket": [
+      "M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z",
+      "m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z",
+      "M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0",
+      "M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"
+    ],
+    "cpu": [
+      "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+      "M10 9h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z",
+      "M15 2v2",
+      "M15 20v2",
+      "M2 15h2",
+      "M2 9h2",
+      "M20 15h2",
+      "M20 9h2",
+      "M9 2v2",
+      "M9 20v2"
+    ],
+    "users": [
+      "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+      "M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",
+      "M22 21v-2a4 4 0 0 0-3-3.87",
+      "M16 3.13a4 4 0 0 1 0 7.75"
+    ],
+    "concierge-bell": [
+      "M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z",
+      "M20 16a8 8 0 1 0-16 0",
+      "M12 4v4",
+      "M10 4h4"
+    ],
+    "trending-up": [
+      "M22 7 13.5 15.5 8.5 10.5 2 17",
+      "M16 7h6v6"
+    ]
+  },
+  "categories": [
+    {
+      "id": "manufacturing",
+      "n": 1,
+      "name": "Manufacturing & Distribution",
+      "icon": "factory",
+      "img": "https://images.unsplash.com/photo-1504383633899-a17806f7e9ad?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "balcoona",
+          "name": "Balcoona",
+          "url": "https://balcoona.com/",
+          "domain": "balcoona.com",
+          "desc": "Modern home lifestyle, outdoor living, and architectural garden furniture direct-to-consumer brand.",
+          "specialization": "Architectural Outdoor Furniture",
+          "img": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "dazzledin",
+          "name": "Dazzledin",
+          "url": "https://dazzledin.com/",
+          "domain": "dazzledin.com",
+          "desc": "Luxury fashion, bespoke jewelry, and premier lifestyle digital marketplace curating global elegance.",
+          "specialization": "Bespoke Jewelry & Luxury Fashion",
+          "img": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "n": 2,
+      "name": "Education & Professional Training",
+      "icon": "graduation-cap",
+      "img": "https://images.unsplash.com/photo-1591951425600-d09958978584?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "arabnoor",
+          "name": "ArabNoor Academy",
+          "url": "https://www.arabnoor.academy",
+          "domain": "arabnoor.academy",
+          "desc": "Premier digital academy offering accredited executive diplomas, masterclasses, and certified upskilling.",
+          "specialization": "Executive Education & Upskilling",
+          "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "mawrid",
+          "name": "Mawrid",
+          "url": "https://www.mawrid.net/en",
+          "domain": "mawrid.net",
+          "desc": "Comprehensive educational content gateway & institutional knowledge repositories for academia.",
+          "specialization": "Academic Content Repositories",
+          "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "fikrapedia",
+          "name": "Fikrapedia",
+          "url": "https://fikrapedia.com/en",
+          "domain": "fikrapedia.com",
+          "desc": "Leading digital encyclopedia, verified research archives, and open-access Arab knowledge base.",
+          "specialization": "Digital Encyclopedia & Research",
+          "img": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "cfdp",
+          "name": "CFDP UK",
+          "url": "https://cfdp.co.uk/",
+          "domain": "cfdp.co.uk",
+          "desc": "Centre for Finance & Development Professional training programs with accredited international standards.",
+          "specialization": "Financial Certifications & Banking",
+          "img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "entrepreneurship",
+      "n": 3,
+      "name": "Entrepreneurship",
+      "icon": "rocket",
+      "img": "https://images.unsplash.com/photo-1630218891212-fa9fbaf4c218?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "ideas100",
+          "name": "Ideas 100",
+          "url": "https://ideas100.com/",
+          "domain": "ideas100.com",
+          "desc": "Crowdsourced innovation incubator & patent pipeline engine transforming novel concepts into products.",
+          "specialization": "Innovation Incubation & IP Pipeline",
+          "img": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "startup100",
+          "name": "Startup 100",
+          "url": "https://startup100.io",
+          "domain": "startup100.io",
+          "desc": "Venture builder and startup growth acceleration platform mentoring emerging founders.",
+          "specialization": "Venture Acceleration & Seed Capital",
+          "img": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "naspire",
+          "name": "Naspire",
+          "url": "https://naspire.org/en",
+          "domain": "naspire.org",
+          "desc": "Strategic operational management, corporate incubation, and cross-border commercial execution.",
+          "specialization": "Corporate Incubation & Operational Governance",
+          "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "n": 4,
+      "name": "Advanced Solutions & Technology",
+      "icon": "cpu",
+      "img": "https://images.unsplash.com/photo-1587845323226-bad89242c735?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "zeyoo",
+          "name": "Zeyoo App",
+          "url": "https://zeyoo.app/",
+          "domain": "zeyoo.app",
+          "desc": "Next-gen digital application and smart software solutions ecosystem powering mobile experiences.",
+          "specialization": "Smart Software & Mobile AI",
+          "img": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "raknty",
+          "name": "Raknty",
+          "url": "https://raknty.com/index.php?lang=en",
+          "domain": "raknty.com",
+          "desc": "Smart parking & urban mobility tech management platform automating urban transit.",
+          "specialization": "Smart City Infrastructure & IoT",
+          "img": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "speaku",
+          "name": "Speaku",
+          "url": "https://www.speaku.net/",
+          "domain": "speaku.net",
+          "desc": "Next-generation communication, real-time voice, and enterprise chat collaboration platform.",
+          "specialization": "Real-Time VoIP & Collaboration",
+          "img": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "human-capital",
+      "n": 5,
+      "name": "Business & Human Capital Empowerment",
+      "icon": "users",
+      "img": "https://images.unsplash.com/photo-1593526613712-7b4b9a707330?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "job50",
+          "name": "Job 50",
+          "url": "https://job50.org/",
+          "domain": "job50.org",
+          "desc": "Next-generation career acceleration, talent matchmaking, and national employment placement hub.",
+          "specialization": "Talent Matchmaking & Job Hub",
+          "img": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "youneer",
+          "name": "Youneer",
+          "url": "https://youneer.com/",
+          "domain": "youneer.com",
+          "desc": "Youth leadership incubation, creative skills mastery, and experiential future leadership training.",
+          "specialization": "Youth Leadership & Innovation",
+          "img": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "signaturecentral",
+          "name": "Signature Central",
+          "url": "https://signaturecentral.org/",
+          "domain": "signaturecentral.org",
+          "desc": "Executive leadership network and philanthropic foundation driving sustainable social impact.",
+          "specialization": "Philanthropic Grants & Leadership",
+          "img": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "sindyanorg",
+          "name": "Sindyan Org",
+          "url": "https://sindyan.org/",
+          "domain": "sindyan.org",
+          "desc": "Non-profit community welfare, youth enablement, and social development trust.",
+          "specialization": "Social Welfare & Youth Enablement",
+          "img": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "hospitality",
+      "n": 6,
+      "name": "Hospitality & Entertainment",
+      "icon": "concierge-bell",
+      "img": "https://images.unsplash.com/photo-1558985040-ed4d5029dd50?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "kingdomexpo",
+          "name": "Kingdom Expo",
+          "url": "https://kingdomexpo.org/",
+          "domain": "kingdomexpo.org",
+          "desc": "Global trade summits, international cultural pavilions, and premier mega-expo organizing body.",
+          "specialization": "Mega-Expos & Trade Summits",
+          "img": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "banijordan",
+          "name": "Bani Jordan",
+          "url": "https://banijordan.org/",
+          "domain": "banijordan.org",
+          "desc": "Heritage preservation, cultural documentation, and grassroots community organization.",
+          "specialization": "Heritage & Cultural Preservation",
+          "img": "https://images.unsplash.com/photo-1548786811-dd6e453ccca7?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "thankyoujordan",
+          "name": "Thank You Jordan",
+          "url": "https://www.thankyoujordan.com/",
+          "domain": "thankyoujordan.com",
+          "desc": "National gratitude, social appreciation, and civic pride platform honoring community champions.",
+          "specialization": "Civic Recognition & Social Gratitude",
+          "img": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "investment",
+      "n": 7,
+      "name": "Investment & Trading",
+      "icon": "trending-up",
+      "img": "https://images.unsplash.com/photo-1763196211159-b8001f89c0b3?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "sindyanholding",
+          "name": "Sindyan Holding Core",
+          "url": "https://sindyan.com/",
+          "domain": "sindyan.com",
+          "desc": "Executive headquarters, portfolio direction, sovereign wealth partnerships, and master governance.",
+          "specialization": "Master Portfolio Governance",
+          "img": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "irbidcharter",
+          "name": "Irbid Charter",
+          "url": "https://irbidcharter.com/",
+          "domain": "irbidcharter.com",
+          "desc": "Regional economic charter, municipal growth initiative, and urban development consortium.",
+          "specialization": "Regional Economic Development",
+          "img": "https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    }
+  ],
+  "iconsFilled": {
+    "factory": "M2 21V10.5l6 3.2V10.5l6 3.2V3h5v18H2Z M4.5 16h2.5v2.5H4.5Z M9.5 16H12v2.5H9.5Z M15.25 16h2.5v2.5h-2.5Z",
+    "graduation-cap": "M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z M12 3L1 9l11 6 9-4.91V17h2V9L12 3z",
+    "rocket": "M12 2.5c2.9 2.3 4.4 5.6 4.4 9.6V16H7.6v-3.9c0-4 1.5-7.3 4.4-9.6Z M12 7.2a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 1 0 0-3.8Z M7.6 11.6 4.6 14.8V19l3-1.8Z M16.4 11.6l3 3.2V19l-3-1.8Z M9.8 17.2h4.4L12 21.8Z",
+    "cpu": "M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z",
+    "users": "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
+    "concierge-bell": "M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z",
+    "trending-up": "M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"
+  }
+}

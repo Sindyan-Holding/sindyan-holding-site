@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Sindyan Holding · theme (round 9)
+   Loaded LAST on index.html, about.html, csr.html and platform.html.
+   Owner: UI / motion / colour.  Notes and rationale: _lab/ui-notes.md
+
+   1. tokens (type, sky, pine, rhythm, motion)
+   2. type system: Inter everywhere, Instrument Serif italic for <em> accents
+   3. readable sizes and measures
+   4. hero sky (index) and editorial sky (about, csr)
+   5. spacing rhythm (index statement, about, csr)
+   6. motion polish (hover / focus / press), reduced motion
+
+   RTL: every font, accent style and tracking value below goes through a
+   custom property, so html[dir="rtl"] can swap them without fighting the
+   !important rules (set --font-sans, --font-accent, --accent-style,
+   --track-display ... on html[dir="rtl"]).  Horizontal spacing uses
+   logical properties (padding-inline, margin-inline).
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ 1. tokens */
+:root {
+  /* type */
+  --font-sans: "Inter", var(--font-script, "Noto Sans Arabic"), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --accent-style: italic;
+  --accent-size: 1.06em;
+  --accent-track: -0.02em;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
+
+  --weight-display: 650;
+  --track-display: -0.04em;   /* >= ~40px */
+  --track-title: -0.03em;     /* ~24-40px */
+  --track-small: -0.015em;    /* ~17-24px */
+  --lh-display: 1.05;
+
+  --fs-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); /* 17 -> 18px */
+  --fs-lede: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem); /* 18 -> 22px */
+  --fs-label: 0.75rem;                               /* 12px, uppercase only */
+
+  /* hero sky, light: supaste's ramp (#0080FF -> #78D2FF), light part only, into ivory */
+  --sky-0: #3399FF;           /* lightest stop that still keeps ink nav text >= 4.5:1 */
+  --sky-1: #4DAEFF;
+  --sky-2: #78D2FF;
+  --sky-3: #B4E6FF;
+  --sky-4: #E2F3FA;
+  --sky-ink: #0A2A4A;          /* hero accent word on blue */
+
+  /* misty pine (footer photo, a little more saturated): for any grass / valley */
+  --pine-950: #0F2A24;
+  --pine-800: #1D4A3E;
+  --pine-600: #2E6A57;
+  --pine-400: #5C9580;
+  --pine-mist: #A9C7BA;
+
+  /* rhythm */
+  --section-pad: clamp(72px, 10vh, 120px);
+  --head-gap: clamp(20px, 2.4vw, 32px);   /* heading -> its content */
+
+  /* motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: .25s;
+  --dur: .5s;
+}
+html.dark {
+  /* night sky: deep but still clearly blue (never grey), down into the dark page */
+  --sky-0: #020A26;
+  --sky-1: #041747;
+  --sky-2: #0A2A6B;
+  --sky-3: #0C2852;
+  --sky-4: #0B1B2A;
+  --sky-ink: #CFE6FF;
+}
+
+/* editorial pages share the sky tokens (pages.css reads --sky-top / --sky-mid) */
+:root { --sky-top: var(--sky-1); --sky-mid: var(--sky-2); }
+
+/* ------------------------------------------------------------------ 2. type */
+html { font-optical-sizing: auto; }
+html body,
+html body :where(*:not(code, pre, kbd, samp)) {
+  font-family: var(--font-sans) !important;
+}
+body {
+  font-weight: 400;
+  font-feature-settings: "kern", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* display headings: Inter 650, tight */
+.hero-monumental-headline,
+.ls_heading, .statement .ls_heading,
+.pg-title, .pg-h2, .pg-close__t,
+.roots_title, .zerofluff_sector_heading, .sx_title, #detail-page-title,
+.ssx-title {
+  font-weight: var(--weight-display) !important;
+  letter-spacing: var(--track-display) !important;
+  line-height: var(--lh-display);
+  font-style: normal;
+}
+/* titles (24-40px) */
+.pg-card__t, .pg-row__t, .footer_brand_logo_title, .slog__title, .zerofluff_focus_title {
+  font-weight: 600 !important;
+  letter-spacing: var(--track-title) !important;
+  line-height: 1.12;
+}
+/* small headings (<= 24px) */
+.pg-sector__name b, .root_name, .sx_name, .zerofluff_tool_name, .zerofluff_nav_btn .nav_expand_title {
+  font-weight: 600 !important;
+  letter-spacing: var(--track-small) !important;
+}
+/* lead-owned areas: zero specificity so the lead's own rules win */
+:where(.ssx-face-name, .ssx-panel-title, .ssx-p-name, .snav__cap-title, .snav__sheet-link) {
+  font-weight: 600;
+  letter-spacing: var(--track-title);
+}
+:where(.ssx-face-num) { font-weight: 600; letter-spacing: -0.05em; }
+
+/* the hero brand name: one weight heavier, the tightest tracking on the site */
+.hero-monumental-headline { font-weight: 700 !important; letter-spacing: calc(var(--track-display) * 1.125) !important; }
+.hero-monumental-headline .headline-one { line-height: 1.02; }
+
+/* accent: Instrument Serif italic 400 for one <em> word inside a heading */
+:is(h1, h2, h3, h4, .hero-monumental-headline, .ls_heading, .pg-title, .pg-h2, .pg-close__t,
+    .ssx-title, .t-display) em,
+.hero-monumental-headline .headline-one em,
+.t-accent {
+  font-family: var(--font-accent) !important;
+  font-style: var(--accent-style) !important;
+  font-weight: 400 !important;
+  font-size: var(--accent-size);
+  letter-spacing: var(--accent-track) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-synthesis: none;
+  padding-inline-end: .04em;   /* italic overhang never touches the next glyph */
+}
+/* the footer wordmark is Inter caps edge to edge: never the accent */
+.footer_cut_wordmark em, .footer_cut_wordmark .t-accent {
+  font-family: var(--font-sans) !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  font-size: 1em;
+  letter-spacing: inherit !important;
+  padding-inline-end: 0;
+}
+
+/* editorial labels: Inter 600, 12px, uppercase */
+.pg-eyebrow, .pg-label, .pg-card__n, .pg-card__lab, .pg-row__n, .pg-sector__n, .pg-sector__count,
+.pg-foot__h, .pg-foot__sign, .ls_badge, .statement .ls_badge, .hero-caption span, .scroll-cue {
+  font-weight: 600;
+  font-size: var(--fs-label) !important;
+  letter-spacing: .12em !important;
+}
+
+/* ------------------------------------------------------------------ 3. sizes and measures */
+body.pg { font-size: var(--fs-body); line-height: 1.6; }
+
+/* hero tagline: one line on laptops, larger */
+.hero-tagline {
+  max-width: 62rem !important;
+  font-size: clamp(1.0625rem, 0.85rem + 0.55vw, 1.3125rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 450;
+  letter-spacing: -0.006em !important;
+}
+.category-tab-bar .cat-pill { font-size: 13.5px !important; font-weight: 500; }
+.category-tab-bar .cat-pill > span:nth-child(3) { font-size: 11.5px !important; font-variant-numeric: tabular-nums; }
+/* tablets / small laptops: drop the counts so all eight pills fit without a scroller */
+@media (max-width: 1180px) and (min-width: 641px) {
+  .category-tab-bar .cat-pill { font-size: 13px !important; padding-inline: 11px !important; }
+  .category-tab-bar .cat-pill > span:nth-child(3) { display: none; }
+}
+
+/* sectors sub (lead-owned section, zero specificity) */
+:where(.ssx-sub) { max-width: 46rem; font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem); }
+
+/* statement */
+.statement .ls_statement { max-width: 60rem; }
+.statement .ls_heading { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.75rem) !important; max-width: 16ch; margin-inline: auto; }
+.statement .ls_desc {
+  max-width: 44rem !important;
+  font-size: clamp(1.125rem, 0.95rem + 0.5vw, 1.3125rem) !important;
+  line-height: 1.6;
+}
+.ls_cta { font-size: 1rem !important; font-weight: 600; }
+
+/* about / csr */
+.pg-hero__in { max-width: 1080px; }
+.pg-title { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.75rem) !important; }
+.pg-lede { max-width: 52rem !important; font-size: var(--fs-lede) !important; }
+.pg-hero .pg-lede { color: color-mix(in srgb, var(--ink) 80%, transparent) !important; }
+.pg-h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem) !important; }
+.pg-prose p { font-size: var(--fs-body); }
+.pg-prose p:first-child { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem) !important; letter-spacing: var(--track-small) !important; }
+.pg-card__b, .pg-row__b { font-size: var(--fs-body); }
+.pg-sector__name span { font-size: .9375rem !important; }
+.pg-sector__mandate { font-size: 1rem !important; }
+.pg-chip { font-size: .9375rem !important; height: 36px !important; }
+.pg-close__b { max-width: 46rem !important; font-size: var(--fs-lede) !important; }
+.pg-foot__blurb { font-size: 1rem; }
+.pg-foot__base { font-size: .9375rem !important; }
+.pg-btn { font-size: 1rem !important; }
+
+/* ------------------------------------------------------------------ 4. sky */
+/* index hero: saturated light blue, easing into the ivory page */
+.hero-sticky-viewport {
+  background-color: var(--sky-2) !important;
+  background-image: linear-gradient(180deg,
+    var(--sky-0) 0%,
+    var(--sky-1) 18%,
+    var(--sky-2) 42%,
+    var(--sky-3) 62%,
+    var(--sky-4) 80%,
+    var(--page) 96%) !important;
+}
+/* clouds: white and crisp against the blue (they were 34-40% for a pale sky) */
+.cloud-layer.far  { opacity: .62 !important; }
+.cloud-layer.near { opacity: .84 !important; }
+/* the night moon clears the wider Inter headline */
+@media (min-width: 641px) {
+  .hero-moon { right: 6% !important; top: 12% !important; width: clamp(72px, 7vw, 116px) !important; }
+}
+html.dark .cloud-layer { filter: none !important; }
+html.dark .cloud-layer.far  { opacity: .10 !important; }
+html.dark .cloud-layer.near { opacity: .16 !important; }
+
+/* hero type on blue: brand ink for the name, the accent word in deep sky ink */
+html:not(.dark) .hero-monumental-headline { color: var(--ink) !important; }
+.hero-monumental-headline .headline-one em { color: var(--sky-ink) !important; }
+.hero-tagline { color: var(--ink) !important; text-shadow: none !important; }
+html.dark .hero-tagline { color: color-mix(in srgb, var(--ink) 88%, transparent) !important; }
+
+/* about / csr sky: the same ramp, shorter */
+.pg-sky {
+  background: linear-gradient(180deg,
+    var(--sky-1) 0%,
+    var(--sky-2) 36%,
+    var(--sky-3) 58%,
+    var(--sky-4) 78%,
+    var(--page) 96%) !important;
+}
+:root { --cloud: rgba(255, 255, 255, .95); }
+html.dark { --cloud: rgba(170, 200, 255, .08); }
+.pg-hero .pg-eyebrow { color: var(--ink); }
+
+/* ------------------------------------------------------------------ 5. rhythm */
+/* about / csr: one section padding, headings close to their content */
+.pg-sec { padding-block: var(--section-pad) 0 !important; padding-inline: var(--gutter) !important; }
+.pg-sec + .pg-sec { padding-block-start: var(--section-pad) !important; }
+.pg-split { margin-top: var(--head-gap) !important; }
+.pg-h2--wide { margin-top: var(--head-gap) !important; }
+.pg-cards, .pg-rows, .pg-sectors { margin-top: var(--head-gap) !important; }
+.pg-hero { padding-block: clamp(128px, 18vh, 184px) clamp(88px, 12vh, 136px) !important; }
+.pg-close { padding-block: calc(var(--section-pad) * 1.25) var(--section-pad) !important; }
+.pg-title { margin-top: 20px !important; }
+.pg-lede { margin-top: 24px !important; }
+
+/* index statement: headline and copy sit close together */
+.statement { padding-block: var(--section-pad) !important; padding-inline: var(--pl-gutter, 24px) !important; }
+.statement .ls_heading { margin-block: 20px 20px !important; }
+.statement .ls_desc { margin-block-end: 36px !important; }
+.statement .ls_cta { margin-top: 0 !important; }
+
+/* ------------------------------------------------------------------ 6. motion */
+/* focus: a visible ring everywhere (zero specificity, components may refine it) */
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ink) 72%, transparent);
+  outline-offset: 3px;
+}
+
+/* primary buttons */
+.ls_cta, .pg-btn {
+  transition:
+    translate var(--dur) var(--ease-out),
+    scale .18s var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    opacity var(--dur-fast) ease,
+    background-color var(--dur-fast) ease !important;
+}
+.ls_cta { transform: none !important; }
+.ls_cta:hover, .pg-btn:hover { translate: 0 -2px; opacity: 1 !important; box-shadow: 0 18px 34px -18px rgba(14, 24, 24, .7); }
+.ls_cta:active, .pg-btn:active { scale: .97; translate: 0 0; }
+.ls_cta span[aria-hidden="true"] { display: inline-block; transition: transform var(--dur) var(--ease-out); }
+.ls_cta:hover span[aria-hidden="true"] { transform: translateX(4px); }
+html[dir="rtl"] .ls_cta:hover span[aria-hidden="true"] { transform: translateX(-4px) scaleX(-1); }
+
+/* pills and chips */
+.category-tab-bar .cat-pill, .pg-chip {
+  transition:
+    translate var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease !important;
+}
+.category-tab-bar .cat-pill:hover, .pg-chip:hover { translate: 0 -1px; }
+.category-tab-bar .cat-pill:active, .pg-chip:active { translate: 0 0; scale: .97; }
+
+/* cards: a calm lift */
+.pg-card:hover { translate: 0 -4px; }
+.pg-sector { transition: background-color var(--dur) var(--ease-out), translate var(--dur) var(--ease-out); }
+
+/* inline links in prose: a drawn underline */
+.pg-prose a, .ls_desc a, .pg-card__b a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--dur) var(--ease-out);
+}
+.pg-prose a:hover, .ls_desc a:hover, .pg-card__b a:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ls_cta, .pg-btn, .category-tab-bar .cat-pill, .pg-chip, .pg-card, .pg-sector,
+  .ls_cta span[aria-hidden="true"] { transition-duration: .01ms !important; }
+  .ls_cta:hover, .pg-btn:hover, .pg-card:hover, .category-tab-bar .cat-pill:hover, .pg-chip:hover { translate: none !important; }
+  .ls_cta:hover span[aria-hidden="true"] { transform: none !important; }
+}
+
+/* ------------------------------------------------------------------ responsive */
+@media (max-height: 800px) and (min-width: 860px) {
+  .hero-tagline { font-size: clamp(1rem, 0.8rem + 0.5vw, 1.1875rem) !important; }
+}
+@media (max-width: 640px) {
+  .hero-tagline { max-width: 34rem !important; font-size: 1.0625rem !important; }
+  .category-tab-bar .cat-pill { font-size: 13px !important; }
+  .statement .ls_heading { font-size: clamp(2.25rem, 9.5vw, 3rem) !important; }
+  .pg-title { font-size: clamp(2.4rem, 10.5vw, 3.25rem) !important; }
+  .hero-monumental-headline { letter-spacing: var(--track-display) !important; }
+  .hero-monumental-headline .headline-one { font-size: clamp(2.5rem, 12.4vw, 3.5rem) !important; }
+}

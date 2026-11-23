@@ -1,0 +1,142 @@
+/* =====================================================================
+   Sindyan Holding: round 8 (loads last)
+   - Type: Bodoni Moda for display (royal, editorial, optical sizes),
+     Hanken Grotesk for text and labels (calm, clear, professional).
+   - Hero brand name on one line.
+   - Closing statement on its own screen; footer revealed from behind
+     (shutter: clip-path wrapper + fixed footer, as on zerofluff).
+   ===================================================================== */
+:root {
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-display);
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --sheet-r: clamp(28px, 4vw, 48px);
+}
+body { font-family: var(--font-body); }
+
+/* ---------- hero: "Sindyan Holding" on one line ---------- */
+.hero-monumental-headline { white-space: nowrap; }
+.hero-monumental-headline .headline-one {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(2.5rem, 8.4vw, 8.6rem);
+  line-height: 1;
+}
+
+/* ---------- hero to sectors: a short feather, the sheet then covers everything ---------- */
+.section_zerofluff::before { top: -20vh !important; height: 20vh !important; }
+
+/* ---------- closing statement: one calm screen of its own ---------- */
+.statement {
+  position: relative;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(64px, 9vh, 112px) 24px clamp(88px, 12vh, 132px);
+  background: var(--page);
+  border-radius: 0 0 var(--sheet-r) var(--sheet-r);
+  box-shadow: 0 50px 90px -50px rgba(14, 24, 24, .55);
+}
+.statement .ls_statement { padding: 0; max-width: 46rem; color: var(--ink); }
+.statement_mark {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 32px;
+  border-radius: 15px;
+  box-shadow: 0 14px 34px -16px rgba(30, 45, 45, .55);
+}
+.statement .ls_badge {
+  font: 600 .72rem/1 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #7D6640;
+}
+html.dark .statement .ls_badge { color: var(--brass); }
+.statement .ls_heading {
+  margin: 22px 0 22px;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.statement .ls_desc {
+  max-width: 34rem;
+  margin: 0 auto 36px;
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- footer: revealed from behind the statement ---------- */
+.landscape {
+  height: 100vh;
+  height: 100lvh;
+  margin-top: calc(-1 * var(--sheet-r));
+  overflow: visible;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  background: #0c2533;
+}
+.landscape::before { display: none !important; }
+.ls_fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  height: 100lvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+/* the photograph needs no fade to the page any more: it sits under the sheet */
+.ls_wash {
+  background:
+    linear-gradient(180deg, rgba(8, 26, 36, .38) 0, rgba(8, 26, 36, 0) 22vh),
+    linear-gradient(180deg, rgba(10, 70, 104, 0) 34%, rgba(12, 78, 112, .42) 52%, rgba(8, 52, 80, .8) 76%, rgba(6, 40, 64, .92) 100%) !important;
+}
+html.dark .ls_wash {
+  background:
+    linear-gradient(180deg, rgba(2, 8, 12, .55) 0, rgba(2, 8, 12, 0) 22vh),
+    linear-gradient(180deg, rgba(2, 12, 18, 0) 30%, rgba(2, 14, 20, .6) 55%, rgba(2, 10, 14, .92) 100%) !important;
+}
+.ls_pond { position: relative; z-index: 3; }
+/* footer taller than the screen (short windows, phones): plain flow, no shutter */
+.landscape.ls--static { height: auto; clip-path: none; }
+.landscape.ls--static .ls_fixed { position: relative; height: auto; min-height: 100vh; padding-top: 30vh; }
+
+/* ---------- platform page: clear the nav, scroll on its own ---------- */
+.detail-view-overlay { padding-top: 104px !important; overscroll-behavior: contain; }
+html.detail-open, html.detail-open body { overflow: hidden; }
+#detail-back-btn { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landscape { height: auto; clip-path: none; }
+  .ls_fixed { position: relative; height: auto; min-height: 100vh; padding-top: 30vh; }
+}
+
+/* ---------- QA round 8 ---------- */
+/* hero: room for the "y" descender above the subline */
+.hero-monumental-headline .headline-one { padding-bottom: .14em; }
+/* the sectors end, then the statement: no dead band in between */
+.section_zerofluff { padding-bottom: 0 !important; }
+/* the footer layer is one sheet-radius taller, so the statement's rounded edge never lingers under the nav */
+.landscape { height: calc(100vh + var(--sheet-r)); height: calc(100lvh + var(--sheet-r)); }
+/* light mode: white footer text needs a quiet dark ground over the fog */
+.ls_wash {
+  background:
+    linear-gradient(90deg, rgba(6, 30, 44, .5) 0, rgba(6, 30, 44, .22) 38%, rgba(6, 30, 44, 0) 62%),
+    linear-gradient(180deg, rgba(8, 26, 36, .38) 0, rgba(8, 26, 36, .12) 22vh, rgba(8, 26, 36, .12) 45%),
+    linear-gradient(180deg, rgba(10, 70, 104, 0) 34%, rgba(12, 78, 112, .42) 52%, rgba(8, 52, 80, .8) 76%, rgba(6, 40, 64, .92) 100%) !important;
+}
+/* the wordmark always fits the screen width */
+.footer_cut_wordmark { font-size: clamp(2.2rem, 10vw, 10.5rem) !important; }
+/* keep the footer within one laptop screen so the shutter can run */
+.footer_cut_wordmark_wrap { margin-top: clamp(20px, 3vh, 40px) !important; padding-top: clamp(16px, 2.6vh, 32px) !important; }
+#footer-directory { padding-top: clamp(1rem, 3vh, 2rem) !important; padding-bottom: clamp(1rem, 2.4vh, 2rem) !important; }
+@media (max-height: 760px) { .footer_dir_list li { margin-bottom: 0 !important; } .footer_top_grid { row-gap: 2rem !important; } }

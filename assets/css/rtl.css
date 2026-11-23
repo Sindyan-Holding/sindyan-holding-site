@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Sindyan Holding · RTL / Arabic (round 9)
+   Linked on every page AFTER theme.css. Every rule is scoped to html[dir="rtl"],
+   so the English site is untouched. Owner: RTL / Arabic. Notes: _lab/rtl-notes.md
+
+   1. fonts (through theme.css variables, never font-family directly)
+   2. Arabic typesetting: no tracking, no caps, no slant, open line-height
+   3. bidi: Latin runs, domains, numbers
+   4. directional icons and hover nudges
+   5. component mirroring: nav, mega menu, sheet, sectors, about / csr, footer, platform page
+   6. mobile
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ 1. fonts
+   IBM Plex Sans Arabic for text and UI (Latin glyphs stay in Inter: Inter comes first
+   in the stack and has no Arabic, so every Arabic letter falls through to Plex).
+   Aref Ruqaa, the Ruqaa hand of Levantine signage and letters, is the accent for the one <em>
+   word in a heading: the Arabic counterpart of Instrument Serif italic (warm, written, clearly "other"). */
+html[dir="rtl"] {
+  --font-script: "IBM Plex Sans Arabic";
+  --font-sans: "Inter", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-accent: "Aref Ruqaa", "Amiri", "Noto Naskh Arabic", "Times New Roman", serif;
+  --accent-style: normal;      /* Arabic has no true italic: never synthesise a slant */
+  --accent-size: 1.22em;       /* Ruqaa sits small on the line next to Plex: lift it to read level */
+  --accent-track: 0;
+  --track-display: 0;
+  --track-title: 0;
+  --track-small: 0;
+  --lh-display: 1.3;
+  --weight-display: 600;
+}
+
+/* ------------------------------------------------------------------ 2. Arabic typesetting */
+/* tracking breaks the joins between Arabic letters: zero everywhere */
+html[dir="rtl"][lang] body,
+html[dir="rtl"][lang] body *,
+html[dir="rtl"][lang] body *::before,
+html[dir="rtl"][lang] body *::after {
+  letter-spacing: 0 !important;
+}
+/* no uppercase labels; no italics (browsers fake a slant for Arabic) */
+html[dir="rtl"][lang] body *:not(svg, svg *) {
+  text-transform: none !important;
+}
+html[dir="rtl"][lang] body :is(em, i, cite, address, .italic) {
+  font-style: normal !important;
+}
+html[dir="rtl"] body { line-height: 1.7; }
+html[dir="rtl"][lang] body :is(p, li, dd, blockquote, label, .pg-lede, .pg-prose p, .ls_desc, .ssx-d-brief, .ssx-plat-desc, .plat__desc, .plat__overview, .sfoot__blurb) {
+  line-height: 1.75 !important;
+}
+/* display text: Arabic needs room above and below the line (dots, hamza, descenders) */
+html[dir="rtl"][lang] body :is(h1, h2, h3, h4, .hero-monumental-headline, .hero-monumental-headline .headline-one,
+  .ls_heading, .pg-title, .pg-h2, .pg-close__t, .ssx-title, .ssx-d-title, .ssx-face-name, .snav__cap-title,
+  .snav__sheet-link, .plat__name, .plat__fb-t, .pg-card__t, .pg-row__t, .slog__title) {
+  line-height: 1.32 !important;
+}
+html[dir="rtl"][lang] body :is(.hero-monumental-headline, .hero-monumental-headline .headline-one) { line-height: 1.2 !important; }
+/* small labels: a touch larger than their Latin caps size, which reads small in Arabic */
+html[dir="rtl"][lang] body :is(.pg-eyebrow, .pg-label, .pg-card__n, .pg-row__n, .pg-sector__n, .pg-sector__count,
+  .ls_badge, .hero-caption span, .scroll-cue, .snav__eyebrow, .sfoot__h, .sfoot__label, .plat__label, .plat__sector-l,
+  .ssx-eyebrow, .ssx-d-label, .ssx-d-mlabel) {
+  font-size: max(0.8125rem, 1em) !important;
+  font-weight: 600;
+}
+/* the accent word */
+html[dir="rtl"][lang] body :is(h1, h2, h3, h4, .hero-monumental-headline, .ls_heading, .pg-title, .pg-h2, .pg-close__t, .ssx-title, .t-display) em,
+html[dir="rtl"][lang] body .t-accent {
+  font-weight: 700 !important;
+  padding-inline-end: 0;
+  white-space: nowrap;         /* the accent is a word or two: never split it */
+  vertical-align: -0.1em;      /* Ruqaa rides high: settle it onto the Plex baseline */
+}
+/* the footer wordmark is plain sans in Arabic too */
+html[dir="rtl"][lang] body :is(.sfoot__mark, .sfoot__mark span) { font-weight: 700; line-height: 1.25 !important; }
+
+/* ------------------------------------------------------------------ 3. bidi */
+/* domains, URLs and Latin brand names keep their own order inside Arabic lines */
+html[dir="rtl"] :is(.ssx-plat-link span, .ssx-plat-name, .ssx-plat-open, .sfoot__a, .plat__url, #plat-domain, .plat__domain,
+  .snav__cap-desc, bdi, [dir="ltr"], .ssx-p-num, .plat__count, .snav__user-name) {
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] :is(.ssx-plat-link span, .plat__url, #plat-domain, .plat__domain) { direction: ltr; }
+html[dir="rtl"] :is(input[type="email"], input[type="url"], input[type="tel"]) { direction: ltr; text-align: right; }
+html[dir="rtl"] :is(input[type="email"], input[type="url"], input[type="tel"]):placeholder-shown { direction: rtl; }
+/* "01 / 07" counters read naturally right to left; keep digits Western (Jordanian business usage) */
+html[dir="rtl"] body { font-variant-numeric: lining-nums; }
+
+/* ------------------------------------------------------------------ 4. directional icons
+   `scale` composes with each element's own `transform`, so hover nudges flip with the icon. */
+html[dir="rtl"] :is(.snav__login-arrow, .snav__item-arrow, .pg-chip__arrow, .pg-sector__arrow, .pg-btn__arrow,
+  .ssx-plat-link svg, .plat__back svg, .plat__pg svg, .plat__visit svg, .plat__ext svg, .sfoot__btn svg,
+  .ls_cta svg, [data-rtl-flip]) {
+  scale: -1 1;
+}
+html[dir="rtl"] .ls_cta span[aria-hidden="true"] { display: inline-block; }
+html[dir="rtl"] .ls_cta:hover span[aria-hidden="true"] { scale: -1 1; transform: none; }
+html[dir="rtl"] .plat__back:hover { transform: translateX(2px); }
+
+/* ------------------------------------------------------------------ 5. components */
+/* nav: the bar is flex, so logo / links / actions mirror by themselves.
+   The collapse slide-in is a physical translate: reverse it. */
+html[dir="rtl"] .snav.is-collapsed .snav__left  { transform: translateX(calc(-1 * (var(--snav-inset) - var(--snav-pad) + var(--snav-pill-pad)))); }
+html[dir="rtl"] .snav.is-collapsed .snav__right { transform: translateX(calc(-1 * (var(--snav-pad) - var(--snav-inset) - var(--snav-pill-pad) + 1px))); }
+html[dir="rtl"] .snav__link[aria-current="page"]::after { margin-left: 0; margin-inline-start: -2px; }
+html[dir="rtl"] .snav__links { direction: rtl; }
+html body .snav__lang[lang="en"] { font-family: "Inter", system-ui, sans-serif !important; }
+html body .snav__lang[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif !important; letter-spacing: 0 !important; }
+html[dir="rtl"] .snav__mega-oak { font-family: var(--font-accent); font-size: 1.05rem; }
+html[dir="rtl"] .snav__item-text, html[dir="rtl"] .snav__cap { text-align: right; }
+html[dir="rtl"] .snav__user--block { padding-left: 0; padding-inline-start: 6px; }
+
+/* sectors (cards and detail panel) */
+html[dir="rtl"] :is(.ssx-face, .ssx-plat-open) { text-align: right; }
+html[dir="rtl"] .ssx-plat::before { transform-origin: 100% 50%; }
+/* card face: number top-right, icon top-left, "click to open" chip bottom-left (clear of the name) */
+html[dir="rtl"] .ssx-face-num { left: auto; right: calc(var(--ssx-h) * .08); }
+html[dir="rtl"] .ssx-face-icon { right: auto; left: calc(var(--ssx-h) * .08); }
+html[dir="rtl"] .ssx-face-hint { right: auto; left: calc(var(--ssx-h) * .08); }
+html[dir="rtl"] .ssx-p-fill { transform-origin: 100% 50%; }
+html[dir="rtl"] .ssx-face-name { line-height: 1.3 !important; }
+/* full-bleed section (index.html: width 100vw + margin-left: calc(50% - 50vw)): RTL ignores an
+   over-constrained margin-left, so bleed from the right edge instead */
+html[dir="rtl"] .ssx { margin-left: 0 !important; margin-right: calc(50% - 50vw) !important; }
+
+/* about / csr */
+html[dir="rtl"] .pg-label::after { margin-left: 0; margin-inline-start: 10px; transform-origin: 100% 50%; }
+html[dir="rtl"] .pg-sector__count { text-align: left; }
+html[dir="rtl"] .pg-row:hover .pg-row__t { transform: translateX(-6px); }
+html[dir="rtl"] .pg-chip:hover .pg-chip__arrow { transform: rotate(45deg) translateX(2px); }
+
+/* footer (.sfoot): grid and flex mirror on their own; the directory reads right to left */
+html[dir="rtl"] .sfoot__col-t { flex-direction: row; }
+html[dir="rtl"] .sfoot__a { display: inline-block; }
+/* full-bleed wordmark: in RTL an over-wide block ignores margin-left, so bleed on the right instead */
+html[dir="rtl"] .sfoot__mark { margin-left: 0; margin-right: calc(50% - 50vw); line-height: 1.15; }
+
+/* platform page: grid puts the sidebar (first column) on the RIGHT in RTL automatically */
+html[dir="rtl"] .plat__url { text-align: left; }
+html[dir="rtl"] .plat__caps { padding-right: 0; }
+
+/* login modal */
+html[dir="rtl"] .slog__close { left: 14px; right: auto; }
+html[dir="rtl"] .slog { text-align: right; }
+
+/* legacy landing-page overlay (detail view): keep it legible if it still ships */
+html[dir="rtl"] #detail-page-browser-url, html[dir="rtl"] #detail-page-domain-pill { direction: ltr; unicode-bidi: isolate; }
+
+/* ------------------------------------------------------------------ 6. mobile */
+@media (max-width: 859.98px) {
+  html[dir="rtl"] .snav.is-collapsed .snav__right { transform: translateX(calc(-1 * (var(--snav-pad) - var(--snav-inset) - 6px))); }
+  html[dir="rtl"] .snav__sheet-link { text-align: right; }
+}
+@media (max-width: 600px) {
+  html[dir="rtl"][lang] body :is(.hero-monumental-headline, .hero-monumental-headline .headline-one) { line-height: 1.25 !important; }
+}
+
+/* lead (round 9 QA): the face count scales with the card; the Ruqaa accent needs air above it */
+html[dir="rtl"] .ssx-face-count { font-size: calc(var(--ssx-h) * .066) !important; letter-spacing: 0 !important; }
+html[dir="rtl"] .pg-title em { display: inline-block; padding-top: .12em; }
+html[dir="rtl"] .pg-hero .pg-eyebrow { margin-bottom: .6em; }
