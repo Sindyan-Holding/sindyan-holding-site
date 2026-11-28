@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/embed/:__eid", "destination": "/api/embed?__ep=" },
     { "source": "/embed/:__eid/:__ep(.*)", "destination": "/api/embed" }

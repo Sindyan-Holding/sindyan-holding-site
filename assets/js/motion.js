@@ -10,7 +10,7 @@
   /* ---- page cross-fade only between a page and platform.html (company rows, back link, pager).
      Decided on the way out (pageswap), the only moment this script is certain to be listening. Every
      navigation that does not touch platform.html is told to skip the transition. */
-  function isPlatform(url) { return /\/platform\.html(?:[?#]|$)/.test(url || ""); }
+  function isPlatform(url) { return /\/platform(?:\.html)?(?:[?#]|$)/.test(url || ""); }
   function quiet(vt) {
     ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (vt[k] && vt[k].catch) vt[k].catch(function () {}); });
   }
