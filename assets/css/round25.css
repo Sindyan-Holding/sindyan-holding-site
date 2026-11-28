@@ -140,3 +140,6 @@ html[dir="rtl"] .sfoot__col-t { padding-bottom: 8px !important; margin-bottom: 8
 html[dir="rtl"] .sfoot__base { margin-top: 26px !important; padding-top: 18px !important; }
 html[dir="rtl"] .sfoot__in { padding-top: 28px; }
 html[dir="rtl"] .sfoot__brand { gap: 12px; }
+
+/* dark mode only: the big SINDYAN HOLDING footer wordmark at 10% (letters only; the .glow hover spotlight layer is untouched) */
+html.dark .sfoot__mark > span { color: rgba(28, 58, 64, .1) !important; }
