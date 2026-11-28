@@ -1,0 +1,110 @@
+/* Round 24: product design (CTA system, navbar marker alignment, category rows). Loads after round18.css. */
+
+/* ======================================================================
+   1. CTA SYSTEM
+   primary   = solid blue (.pg-btn, .snav__login, .plat__visit: round18). Never changed here.
+   secondary = NEUTRAL at rest (blue only on hover / focus / selected), pills:
+     a. row pill "Visit site" (.pg-site__go) and chips (.pg-chip): ink outline + ink text; hover = solid blue, white text
+     b. LinkedIn (.pg-li, ghost button with the LinkedIn glyph): dark pill at rest (ink fill, page text; dark theme:
+        ink outline + ink text); hover = blue outline, deeper-blue text, light blue wash
+     c. other ghost buttons (.pg-btn--ghost): ink outline + ink text; hover = same blue outline as (b)
+   tertiary  = text link (.pg-link), ink, blue underline on hover.
+   Colours only through the tokens below (round25 may retune tokens, not rules).
+   ====================================================================== */
+:root {
+  --blue-work: #1B66EE;            /* fills carrying white text, blue text on light */
+  --blue-bright: #4A92FF;          /* blue text / ring on dark */
+  --cta2-ink: var(--ink);
+  --cta2-line: var(--ink);
+  --cta2-dark-bg: var(--ink);      /* LinkedIn resting pill */
+  --cta2-dark-ink: var(--page);
+  --cta2-hover-bg: var(--blue-work);
+  --cta2-hover-ink: #fff;
+  --cta2-out-ink: var(--blue-work); /* blue-outline hover: text / border */
+  --cta2-out-line: var(--blue-work);
+  --cta2-out-wash: rgba(27, 102, 238, .07);
+  --cta2-ring: var(--blue-work);
+  --nav-cur-bg: var(--blue-work);
+  --nav-cur-ink: #fff;
+  --nav-cur-ring: transparent;
+  --nav-cur-sky-bg: rgba(255, 255, 255, .94);
+  --nav-cur-sky-ink: var(--blue-work);
+}
+html.dark {
+  --cta2-dark-bg: transparent;     /* dark theme: ivory outline + ivory text */
+  --cta2-dark-ink: var(--ink);
+  --cta2-out-ink: #6AA7FF;
+  --cta2-out-line: var(--blue-bright);
+  --cta2-out-wash: rgba(74, 146, 255, .14);
+  --cta2-ring: #6AA7FF;
+}
+.pg-li, .pg-btn--ghost, .pg-site__go, .pg-chip {
+  box-shadow: none !important; font-weight: 600; letter-spacing: -.01em;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, translate .4s cubic-bezier(.23, 1, .32, 1), scale .15s ease !important;
+}
+/* a. neutral outline at rest, solid blue on hover / focus (small pills) */
+.pg-site__go, .pg-chip { background: transparent !important; color: var(--cta2-ink) !important; border: 1.5px solid var(--cta2-line) !important; }
+.pg-chip { border-width: 1px !important; border-color: var(--line) !important; }
+.pg-site:hover .pg-site__go, .pg-site:focus-visible .pg-site__go, html.dark .pg-site:hover .pg-site__go, html.dark .pg-site:focus-visible .pg-site__go,
+.pg-chip:hover, .pg-chip:focus-visible {
+  background: var(--cta2-hover-bg) !important; color: var(--cta2-hover-ink) !important; border-color: var(--cta2-hover-bg) !important;
+}
+/* b. LinkedIn: dark outline + dark content at rest (not filled), blue outline on hover; was: dark pill at rest, blue outline on hover */
+.pg-li, .pg-btn--ghost:has(svg:not(.pg-btn__arrow)) {
+  background: transparent !important; color: var(--cta2-ink) !important; border: 1.5px solid var(--cta2-line) !important;
+}
+/* c. other ghost buttons: neutral outline */
+.pg-btn--ghost:not(:has(svg:not(.pg-btn__arrow))) { background: transparent !important; color: var(--cta2-ink) !important; border: 1.5px solid var(--cta2-line) !important; }
+.pg-btn--ghost { font-size: 1rem; }
+/* hover / focus for b and c: blue outline, deeper-blue text, faint wash */
+.pg-li:hover, .pg-li:focus-visible, html.dark .pg-li:hover,
+.pg-btn--ghost:hover, .pg-btn--ghost:focus-visible {
+  background: var(--cta2-out-wash) !important; color: var(--cta2-out-ink) !important; border-color: var(--cta2-out-line) !important;
+}
+.pg-btn--ghost svg:not(.pg-btn__arrow), .pg-li svg { fill: currentColor !important; }
+.pg-btn--ghost:hover, .pg-btn--ghost:focus-visible { translate: 0 -1px; }
+/* keyboard focus: blue ring outside the pill */
+.pg-li:focus-visible, .pg-btn--ghost:focus-visible, .pg-chip:focus-visible, .pg-site:focus-visible .pg-site__go,
+.pg-link:focus-visible, .pg-lens__tab:focus-visible, .pg-chipbtn:focus-visible {
+  outline: 2px solid var(--cta2-ring); outline-offset: 3px;
+}
+.pg-site:focus-visible { outline: none; }
+/* anything that was still ink / green on hover or selection */
+.pg-sector:hover .pg-sector__icon, .pg-lens__tab.is-on, .pg-chipbtn.is-on { background: var(--blue-work); border-color: var(--blue-work); color: #fff; }
+.pg-lens__tab.is-on svg, .pg-chipbtn.is-on svg { color: #fff; }
+.plat__pg:hover, .pg-link:hover, .pg-link:focus-visible, .pg-link:hover b { color: var(--cta2-out-ink); }
+.pg-li { margin-top: 8px; }
+.pg-li span, .pg-btn--ghost span, .pg-site__go span { color: inherit !important; }
+
+/* ======================================================================
+   2. NAVBAR current-page pill: exactly the link's box
+   JS (motion.js) copies the link's rendered box into top / left / width / height; these are the fallback
+   values (the link is 34px tall inside the 4px padding of .snav__links).
+   Over the blue sky (top of the page, not collapsed) the pill is a translucent white pill with blue text; once the bar
+   collapses to the glass pill, or on pages without a sky (platform), it is the solid blue pill.
+   ====================================================================== */
+.snav__cur { top: 4px; height: 34px; background: var(--nav-cur-bg); box-shadow: inset 0 0 0 1px var(--nav-cur-ring); }
+.snav__hl { top: 4px; height: 34px; }
+.snav__link.is-cur, .snav:not(.is-collapsed) .snav__link.is-cur, html .snav .snav__link.is-cur, html.dark .snav__link.is-cur, html.dark .snav .snav__link.is-cur { color: var(--nav-cur-ink) !important; }
+html.dark .snav__cur { background: var(--nav-cur-bg); }
+html:not(.dark) body:not(.plat-page) .snav:not(.is-collapsed) .snav__cur { background: var(--nav-cur-sky-bg); }
+html:not(.dark) body:not(.plat-page) .snav:not(.is-collapsed) .snav__link.is-cur { color: var(--nav-cur-sky-ink) !important; }
+
+/* ======================================================================
+   3. COMPANY ROW: logo | name + domain | Visit site ; brief underneath
+   ====================================================================== */
+.pg-site {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas: "logo top go" "logo body body";
+  column-gap: 18px; row-gap: 6px; align-items: start; padding: 20px 0;
+}
+.pg-site > .pg-logo { grid-area: logo; align-self: start; }
+.pg-site__top { grid-area: top; align-self: center; min-height: 34px; align-items: center; row-gap: 2px; min-width: 0; }
+.pg-site__go { grid-area: go; align-self: center; justify-self: end; }
+.pg-site__body { grid-area: body; min-width: 0; display: block; }
+.pg-site__body p { margin: 0; }
+.pg-site__body p + p { margin-top: 6px; }
+@media (max-width: 620px) {
+  .pg-site { grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "logo top" "body body" "go go"; row-gap: 10px; }
+  .pg-site__go { justify-self: start; margin-top: 2px; }
+}

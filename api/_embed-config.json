@@ -1,0 +1,13 @@
+{
+  "_comment": "Per-site tweaks for api/embed.js. Keys are ids from api/_sites.json. spoofPath: the framed page rewrites its own visible URL (inside the iframe only) from /embed/<id>/en to /en before the app boots, for apps that route on location.pathname (Next.js). cookies: fixed cookies sent to the upstream (never the visitor's). acceptLanguage: what we ask the upstream for (the visitor's header is not forwarded, so the cached copy is the same for everyone). rewriteJs: replace absolute upstream URLs inside JavaScript files.",
+  "default": { "spoofPath": false, "acceptLanguage": "en-US,en;q=0.9", "cookies": {}, "rewriteJs": true },
+  "sites": {
+    "brudertc": {},
+    "raknty": { "cookies": { "raknty_lang": "en" } },
+    "thankyoulinda": { "spoofPath": true, "acceptLanguage": "ar,en;q=0.5" },
+    "naspire": { "spoofPath": true, "cookies": { "NEXT_LOCALE": "en" } },
+    "addmission": { "spoofPath": true },
+    "dazzledin": {},
+    "irbidcharter": {}
+  }
+}

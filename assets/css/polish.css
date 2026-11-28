@@ -54,7 +54,7 @@ html.dark .category-tab-bar .cat-pill:hover { color: var(--ink); }
   color: var(--brass);
 }
 /* brass on the misty photo needs a touch more weight for AA in light mode */
-html:not(.dark) .ls_badge { color: #7D6640; }
+html:not(.dark) .ls_badge { color: #5E6B69; }
 .ls_heading { margin: 24px 0 0; line-height: 1.04; text-wrap: balance; }
 .ls_desc { margin: 24px 0 0; line-height: 1.6; text-wrap: pretty; }
 /* same size as the editorial pages' primary button (.pg-btn) */

@@ -1,0 +1,112 @@
+/* Round 18: spacing and type fixes only (loads after round14.css). Keep every rule minimal. */
+
+/* ---- nav, 860px and up. The link row is five items ("Foundation" is longer than "CSR") and was
+   absolutely centred, so between 860 and ~1140px it collided with the divider / language / sign-in
+   group (measured: up to 38px overlap at 870px, EN and AR). Same look, safer mechanics: the row
+   becomes the middle track of a 1fr / auto / 1fr grid. It stays exactly viewport-centred whenever
+   there is room and only slides off-centre (never over the right group) when there is not. */
+@media (min-width: 860px) {
+  .snav__bar { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 24px; }
+  .snav__left { justify-self: start; }
+  .snav__right { justify-self: end; }
+  .snav__links { position: relative; left: auto; top: auto; transform: none; }
+}
+/* tighter link padding only where the bar is crowded (860 to 999px) */
+@media (min-width: 860px) and (max-width: 999.98px) {
+  .snav__link { padding-inline: 12px; }
+}
+
+/* ---- footer link row: five items ("Categories", "Foundation", "Founder") are wider than a phone
+   column (measured 396px right edge on a 390px screen, EN, nowrap flex). Let the row wrap; no
+   visual change wherever it already fits on one line. */
+.sfoot__links { flex-wrap: wrap; row-gap: 8px; }
+
+/* ---- Round 21: clear "Visit site" pill on company rows, LinkedIn pill on Team, taller founder photo ---- */
+.pg-site { grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; }
+.pg-site__go {
+  display: inline-flex; align-items: center; gap: 8px; align-self: center; white-space: nowrap;
+  padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+  font: 600 .8125rem/1 "Inter", sans-serif; color: var(--ink);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.pg-site__arrow { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s cubic-bezier(.23, 1, .32, 1); }
+.pg-site:hover .pg-site__go, .pg-site:focus-visible .pg-site__go { background: rgba(46, 111, 219, .10); border-color: rgba(46, 111, 219, .45); color: #1F4FAE; }
+.pg-site:hover .pg-site__arrow, .pg-site:focus-visible .pg-site__arrow { transform: translateX(3px); }
+html[dir="rtl"] .pg-site__arrow { transform: scaleX(-1); }
+html[dir="rtl"] .pg-site:hover .pg-site__arrow, html[dir="rtl"] .pg-site:focus-visible .pg-site__arrow { transform: scaleX(-1) translateX(3px); }
+html.dark .pg-site:hover .pg-site__go, html.dark .pg-site:focus-visible .pg-site__go { background: rgba(127, 174, 234, .16); border-color: rgba(127, 174, 234, .5); color: #9CC3F5; }
+@media (max-width: 620px) { .pg-site { grid-template-columns: 56px minmax(0, 1fr); } .pg-site__go { grid-column: 2; justify-self: start; margin-top: 10px; } }
+
+/* Team: LinkedIn as a pill */
+.pg-li { width: auto; height: auto; padding: 8px 14px 8px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font: 600 .8125rem/1 "Inter", sans-serif; text-decoration: none; }
+.pg-li:hover { background: rgba(10, 102, 194, .12); color: #0A66C2; border-color: rgba(10, 102, 194, .45); }
+html.dark .pg-li:hover { background: rgba(127, 174, 234, .16); color: #9CC3F5; border-color: rgba(127, 174, 234, .5); }
+
+/* founder photo: taller, wider view of the office */
+.pg-founder__pic, .pg-founder--team .pg-founder__pic { aspect-ratio: 4 / 5; max-height: 720px; }
+.pg-founder__pic img { object-position: 50% 40%; }
+
+/* ======================================================================
+   Round 22: the blue CTA, as on ayushwanjari.com (measured from the live page):
+   #4A92FF fill, 1px rgba(255,255,255,.2) border, pill radius, white text 500 / -0.03em,
+   a small rounded-square tile with a yellow badge in front of the label (primary page buttons).
+   Same colours in light and dark. ====================================================================== */
+:root { --cta-blue: #4A92FF; --cta-blue-hi: #5F9FFF; --cta-blue-lo: #3F86F5; --cta-text: #FFFAF2; --cta-tint: #A3DAFF; }
+.pg-btn:not(.pg-btn--ghost), .snav__login:not(.snav__login--block), .snav__login--block, .plat__visit {
+  background: var(--cta-blue) !important; color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  font-weight: 500 !important; letter-spacing: -.03em !important;
+  box-shadow: 0 10px 22px -12px rgba(46, 111, 219, .75) !important;
+  transition: background-color .2s ease, transform .5s cubic-bezier(.23, 1, .32, 1), translate .5s cubic-bezier(.23, 1, .32, 1), box-shadow .3s ease, scale .15s ease !important;
+}
+.pg-btn:not(.pg-btn--ghost):hover, .snav__login:hover, .plat__visit:hover { background: var(--cta-blue-hi) !important; box-shadow: 0 16px 28px -14px rgba(46, 111, 219, .85) !important; }
+.pg-btn:not(.pg-btn--ghost):active, .snav__login:active, .plat__visit:active { background: var(--cta-blue-lo) !important; }
+.pg-btn:not(.pg-btn--ghost):focus-visible, .snav__login:focus-visible, .plat__visit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(74, 146, 255, .55) !important; }
+.pg-btn:not(.pg-btn--ghost) { padding: 0 22px 0 26px; gap: 10px; height: 48px; }
+.snav__login { padding: 0 16px 0 19px; }
+
+/* ---- navbar: a soft blue pill marks the current page and slides to the next one (as the side nav does on ayushwanjari.com) ---- */
+.snav__cur {
+  position: absolute; z-index: 0; top: 7px; left: 0; height: 34px; width: 0; border-radius: 999px;
+  background: var(--cta-tint); opacity: 0; pointer-events: none;
+  transition: transform .55s cubic-bezier(.77, 0, .175, 1), width .55s cubic-bezier(.77, 0, .175, 1), opacity .3s ease;
+}
+.snav__cur.is-on { opacity: 1; }
+.snav__link.is-cur, .snav:not(.is-collapsed) .snav__link.is-cur, html .snav .snav__link.is-cur { color: #0E1A2B !important; }
+.snav__link[aria-current="page"]::after { display: none; }
+html.dark .snav__cur { background: rgba(74, 146, 255, .34); }
+html.dark .snav__link.is-cur, html.dark .snav .snav__link.is-cur { color: #fff !important; }
+@media (prefers-reduced-motion: reduce) { .snav__cur { transition: opacity .2s ease; } }
+
+
+/* ======================================================================
+   Round 23: ONE blue (#4A92FF) everywhere, pill shapes, no dark-green hovers
+   ====================================================================== */
+:root { --blue: #4A92FF; --blue-hi: #5F9FFF; --blue-wash: rgba(74, 146, 255, .10); --cta-tint: rgba(74, 146, 255, .20); }
+html:not(.dark) { --cta-tint: rgba(74, 146, 255, .22); }
+/* navbar: tighter links, blue pill marker, blue hover */
+.snav__link { height: 34px; padding: 0 12px; }
+.snav__hl { top: 7px; height: 34px; background: var(--blue-wash); box-shadow: none; }
+.snav__cur { background: var(--blue); }
+.snav__link.is-cur, .snav:not(.is-collapsed) .snav__link.is-cur, html .snav .snav__link.is-cur, html.dark .snav__link.is-cur, html.dark .snav .snav__link.is-cur { color: #fff !important; }
+.snav__lang:hover, .snav__icon-btn:hover { background: var(--blue-wash); }
+.snav__user:hover { border-color: var(--blue); }
+/* "Visit site" pills and every other small pill: hover = the one solid blue */
+.pg-site:hover .pg-site__go, .pg-site:focus-visible .pg-site__go,
+html.dark .pg-site:hover .pg-site__go, html.dark .pg-site:focus-visible .pg-site__go { background: var(--blue); border-color: var(--blue); color: #fff; }
+.pg-chip:hover, .pg-chip:focus-visible { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pg-li:hover, html.dark .pg-li:hover, .pg-li:focus-visible { background: var(--blue) !important; color: #fff !important; border-color: var(--blue) !important; }
+.pg-btn--ghost:hover, .pg-btn--ghost:focus-visible { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pg-btn--ghost:hover svg:not(.pg-btn__arrow) { fill: #fff !important; }
+.pg-link:hover, .pg-link:focus-visible, .pg-link:hover b { color: var(--blue); }
+.pg-link { background-image: linear-gradient(var(--blue), var(--blue)); }
+.pg-sector:hover .pg-sector__icon { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pg-lens__tab.is-on, .pg-chipbtn.is-on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pg-lens__tab:hover:not(.is-on), .pg-chipbtn:hover:not(.is-on) { background: var(--blue-wash); border-color: rgba(74, 146, 255, .45); }
+.pg-door:hover .pg-door__cta, .pg-gal:hover .pg-gal__cap { color: var(--blue); }
+:focus-visible { outline-color: var(--blue); }
+/* the Visit site pill on the company page and the closing CTAs: same blue, no second shade */
+.pg-btn:not(.pg-btn--ghost):hover, .snav__login:hover, .plat__visit:hover { background: var(--blue-hi) !important; }
+/* a faint blue wash behind process / principle sections, like a soft lens of light (no hard edge) */
+.pg-sec:has(.pg-rows), .pg-sec:has(.pg-cards) { background: radial-gradient(70% 90% at 88% 0%, var(--blue-wash), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(74, 146, 255, .06), transparent 70%); }
+html.dark .pg-sec:has(.pg-rows), html.dark .pg-sec:has(.pg-cards) { background: radial-gradient(70% 90% at 88% 0%, rgba(74, 146, 255, .14), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(74, 146, 255, .08), transparent 70%); }

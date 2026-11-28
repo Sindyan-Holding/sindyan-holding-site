@@ -1,4 +1,10 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false
+  "rewrites": [
+    { "source": "/embed/:__eid", "destination": "/api/embed?__ep=" },
+    { "source": "/embed/:__eid/:__ep(.*)", "destination": "/api/embed" }
+  ],
+  "functions": {
+    "api/embed.js": { "maxDuration": 30 },
+    "api/frame-check.js": { "maxDuration": 15 }
+  }
 }

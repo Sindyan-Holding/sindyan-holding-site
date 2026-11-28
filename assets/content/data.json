@@ -4,11 +4,12 @@
     "wordmark": "SINDYAN HOLDING",
     "note": "Sindyan (سنديان) is Arabic for the oak tree: rooted, patient, enduring. Stability and growth.",
     "logo_png": "assets/brand/sindyan-logo.png",
-    "logo_svg": "assets/brand/sindyan-logo.svg (to be produced by the 3D agent)"
+    "logo_svg": "assets/brand/sindyan-logo.svg"
   },
   "counts": {
-    "platforms": 21,
-    "sectors": 7
+    "platforms": 28,
+    "sectors": 7,
+    "categories": 9
   },
   "icons": {
     "factory": [
@@ -55,6 +56,13 @@
     "trending-up": [
       "M22 7 13.5 15.5 8.5 10.5 2 17",
       "M16 7h6v6"
+    ],
+    "heart": [
+      "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+    ],
+    "user": [
+      "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+      "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
     ]
   },
   "categories": [
@@ -66,22 +74,22 @@
       "img": "https://images.unsplash.com/photo-1504383633899-a17806f7e9ad?w=1200&auto=format&fit=crop&q=80",
       "platforms": [
         {
-          "id": "balcoona",
-          "name": "Balcoona",
-          "url": "https://balcoona.com/",
-          "domain": "balcoona.com",
-          "desc": "Modern home lifestyle, outdoor living, and architectural garden furniture direct-to-consumer brand.",
-          "specialization": "Architectural Outdoor Furniture",
-          "img": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80"
+          "id": "brudertc",
+          "name": "Brüder",
+          "url": "https://www.brudertc.com/",
+          "domain": "brudertc.com",
+          "desc": "Trading and engineering for industrial pumps, valves, flow meters, water treatment and UL/FM fire pumps in Egypt.",
+          "specialization": "Industrial Pumps & Fluid Handling",
+          "img": "https://images.unsplash.com/photo-1698031610493-c19fa20dfeab?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "dazzledin",
-          "name": "Dazzledin",
-          "url": "https://dazzledin.com/",
-          "domain": "dazzledin.com",
-          "desc": "Luxury fashion, bespoke jewelry, and premier lifestyle digital marketplace curating global elegance.",
-          "specialization": "Bespoke Jewelry & Luxury Fashion",
-          "img": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&auto=format&fit=crop&q=80"
+          "id": "raknty",
+          "name": "Raknty",
+          "url": "https://raknty.com/index.php?lang=en",
+          "domain": "raknty.com",
+          "desc": "Smart parking & urban mobility tech management platform automating urban transit.",
+          "specialization": "Smart City Infrastructure & IoT",
+          "img": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&auto=format&fit=crop&q=80"
         }
       ]
     },
@@ -93,33 +101,6 @@
       "img": "https://images.unsplash.com/photo-1591951425600-d09958978584?w=1200&auto=format&fit=crop&q=80",
       "platforms": [
         {
-          "id": "arabnoor",
-          "name": "ArabNoor Academy",
-          "url": "https://www.arabnoor.academy",
-          "domain": "arabnoor.academy",
-          "desc": "Premier digital academy offering accredited executive diplomas, masterclasses, and certified upskilling.",
-          "specialization": "Executive Education & Upskilling",
-          "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&auto=format&fit=crop&q=80"
-        },
-        {
-          "id": "mawrid",
-          "name": "Mawrid",
-          "url": "https://www.mawrid.net/en",
-          "domain": "mawrid.net",
-          "desc": "Comprehensive educational content gateway & institutional knowledge repositories for academia.",
-          "specialization": "Academic Content Repositories",
-          "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80"
-        },
-        {
-          "id": "fikrapedia",
-          "name": "Fikrapedia",
-          "url": "https://fikrapedia.com/en",
-          "domain": "fikrapedia.com",
-          "desc": "Leading digital encyclopedia, verified research archives, and open-access Arab knowledge base.",
-          "specialization": "Digital Encyclopedia & Research",
-          "img": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&auto=format&fit=crop&q=80"
-        },
-        {
           "id": "cfdp",
           "name": "CFDP UK",
           "url": "https://cfdp.co.uk/",
@@ -127,69 +108,24 @@
           "desc": "Centre for Finance & Development Professional training programs with accredited international standards.",
           "specialization": "Financial Certifications & Banking",
           "img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80"
-        }
-      ]
-    },
-    {
-      "id": "entrepreneurship",
-      "n": 3,
-      "name": "Entrepreneurship",
-      "icon": "rocket",
-      "img": "https://images.unsplash.com/photo-1630218891212-fa9fbaf4c218?w=1200&auto=format&fit=crop&q=80",
-      "platforms": [
-        {
-          "id": "ideas100",
-          "name": "Ideas 100",
-          "url": "https://ideas100.com/",
-          "domain": "ideas100.com",
-          "desc": "Crowdsourced innovation incubator & patent pipeline engine transforming novel concepts into products.",
-          "specialization": "Innovation Incubation & IP Pipeline",
-          "img": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "startup100",
-          "name": "Startup 100",
-          "url": "https://startup100.io",
-          "domain": "startup100.io",
-          "desc": "Venture builder and startup growth acceleration platform mentoring emerging founders.",
-          "specialization": "Venture Acceleration & Seed Capital",
-          "img": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=80"
+          "id": "youneer",
+          "name": "Youneer",
+          "url": "https://youneer.com/",
+          "domain": "youneer.com",
+          "desc": "Youth leadership incubation, creative skills mastery, and experiential future leadership training.",
+          "specialization": "Youth Leadership & Innovation",
+          "img": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "naspire",
-          "name": "Naspire",
-          "url": "https://naspire.org/en",
-          "domain": "naspire.org",
-          "desc": "Strategic operational management, corporate incubation, and cross-border commercial execution.",
-          "specialization": "Corporate Incubation & Operational Governance",
-          "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80"
-        }
-      ]
-    },
-    {
-      "id": "technology",
-      "n": 4,
-      "name": "Advanced Solutions & Technology",
-      "icon": "cpu",
-      "img": "https://images.unsplash.com/photo-1587845323226-bad89242c735?w=1200&auto=format&fit=crop&q=80",
-      "platforms": [
-        {
-          "id": "zeyoo",
-          "name": "Zeyoo App",
-          "url": "https://zeyoo.app/",
-          "domain": "zeyoo.app",
-          "desc": "Next-gen digital application and smart software solutions ecosystem powering mobile experiences.",
-          "specialization": "Smart Software & Mobile AI",
-          "img": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&auto=format&fit=crop&q=80"
-        },
-        {
-          "id": "raknty",
-          "name": "Raknty",
-          "url": "https://raknty.com/index.php?lang=en",
-          "domain": "raknty.com",
-          "desc": "Smart parking & urban mobility tech management platform automating urban transit.",
-          "specialization": "Smart City Infrastructure & IoT",
-          "img": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&auto=format&fit=crop&q=80"
+          "id": "arabnoor",
+          "name": "ArabNoor Academy",
+          "url": "https://www.arabnoor.academy",
+          "domain": "arabnoor.academy",
+          "desc": "Premier digital academy offering accredited executive diplomas, masterclasses, and certified upskilling.",
+          "specialization": "Executive Education & Upskilling",
+          "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&auto=format&fit=crop&q=80"
         },
         {
           "id": "speaku",
@@ -203,30 +139,48 @@
       ]
     },
     {
-      "id": "human-capital",
-      "n": 5,
-      "name": "Business & Human Capital Empowerment",
-      "icon": "users",
-      "img": "https://images.unsplash.com/photo-1593526613712-7b4b9a707330?w=1200&auto=format&fit=crop&q=80",
+      "id": "entrepreneurship",
+      "n": 3,
+      "name": "Entrepreneurship",
+      "icon": "rocket",
+      "img": "https://images.unsplash.com/photo-1630218891212-fa9fbaf4c218?w=1200&auto=format&fit=crop&q=80",
       "platforms": [
         {
-          "id": "job50",
-          "name": "Job 50",
-          "url": "https://job50.org/",
-          "domain": "job50.org",
-          "desc": "Next-generation career acceleration, talent matchmaking, and national employment placement hub.",
-          "specialization": "Talent Matchmaking & Job Hub",
-          "img": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"
+          "id": "fikrapedia",
+          "name": "Fikrapedia",
+          "url": "https://fikrapedia.com/en",
+          "domain": "fikrapedia.com",
+          "desc": "Leading digital encyclopedia, verified research archives, and open-access Arab knowledge base.",
+          "specialization": "Digital Encyclopedia & Research",
+          "img": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "youneer",
-          "name": "Youneer",
-          "url": "https://youneer.com/",
-          "domain": "youneer.com",
-          "desc": "Youth leadership incubation, creative skills mastery, and experiential future leadership training.",
-          "specialization": "Youth Leadership & Innovation",
-          "img": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&auto=format&fit=crop&q=80"
+          "id": "startup100",
+          "name": "Startup 100",
+          "url": "https://startup100.io",
+          "domain": "startup100.io",
+          "desc": "Venture builder and startup growth acceleration platform mentoring emerging founders.",
+          "specialization": "Venture Acceleration & Seed Capital",
+          "img": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=80"
         },
+        {
+          "id": "dazzledin",
+          "name": "Dazzledin",
+          "url": "https://dazzledin.com/",
+          "domain": "dazzledin.com",
+          "desc": "Luxury fashion, bespoke jewelry, and premier lifestyle digital marketplace curating global elegance.",
+          "specialization": "Bespoke Jewelry & Luxury Fashion",
+          "img": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "n": 4,
+      "name": "Advanced Solutions & Technology",
+      "icon": "cpu",
+      "img": "https://images.unsplash.com/photo-1587845323226-bad89242c735?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
         {
           "id": "signaturecentral",
           "name": "Signature Central",
@@ -237,22 +191,31 @@
           "img": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "sindyanorg",
-          "name": "Sindyan Org",
-          "url": "https://sindyan.org/",
-          "domain": "sindyan.org",
-          "desc": "Non-profit community welfare, youth enablement, and social development trust.",
-          "specialization": "Social Welfare & Youth Enablement",
-          "img": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
+          "id": "addmission",
+          "name": "Addmission",
+          "url": "https://www.addmission.org/en",
+          "domain": "addmission.org",
+          "desc": "One profile that connects students to universities worldwide, from smart matching to enrolment.",
+          "specialization": "University Admission Platform",
+          "img": "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "researchefy",
+          "name": "Researchefy",
+          "url": "https://www.researchefy.com/",
+          "domain": "researchefy.com",
+          "desc": "A research workspace to plan, write, cite and improve academic work.",
+          "specialization": "AI Research Studio for Students",
+          "img": "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=800&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
-      "id": "hospitality",
-      "n": 6,
-      "name": "Hospitality & Entertainment",
-      "icon": "concierge-bell",
-      "img": "https://images.unsplash.com/photo-1558985040-ed4d5029dd50?w=1200&auto=format&fit=crop&q=80",
+      "id": "human-capital",
+      "n": 5,
+      "name": "Business & Human Capital Empowerment",
+      "icon": "users",
+      "img": "https://images.unsplash.com/photo-1593526613712-7b4b9a707330?w=1200&auto=format&fit=crop&q=80",
       "platforms": [
         {
           "id": "kingdomexpo",
@@ -264,22 +227,58 @@
           "img": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "banijordan",
-          "name": "Bani Jordan",
-          "url": "https://banijordan.org/",
-          "domain": "banijordan.org",
-          "desc": "Heritage preservation, cultural documentation, and grassroots community organization.",
-          "specialization": "Heritage & Cultural Preservation",
-          "img": "https://images.unsplash.com/photo-1548786811-dd6e453ccca7?w=800&auto=format&fit=crop&q=80"
+          "id": "job50",
+          "name": "Job 50",
+          "url": "https://job50.org/",
+          "domain": "job50.org",
+          "desc": "Next-generation career acceleration, talent matchmaking, and national employment placement hub.",
+          "specialization": "Talent Matchmaking & Job Hub",
+          "img": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"
         },
         {
-          "id": "thankyoujordan",
-          "name": "Thank You Jordan",
-          "url": "https://www.thankyoujordan.com/",
-          "domain": "thankyoujordan.com",
-          "desc": "National gratitude, social appreciation, and civic pride platform honoring community champions.",
-          "specialization": "Civic Recognition & Social Gratitude",
-          "img": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&auto=format&fit=crop&q=80"
+          "id": "naspire",
+          "name": "Naspire",
+          "url": "https://naspire.org/en",
+          "domain": "naspire.org",
+          "desc": "Strategic operational management, corporate incubation, and cross-border commercial execution.",
+          "specialization": "Corporate Incubation & Operational Governance",
+          "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "zeyoo",
+          "name": "Zeyoo App",
+          "url": "https://zeyoo.app/",
+          "domain": "zeyoo.app",
+          "desc": "Next-gen digital application and smart software solutions ecosystem powering mobile experiences.",
+          "specialization": "Smart Software & Mobile AI",
+          "img": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "hospitality",
+      "n": 6,
+      "name": "Hospitality & Entertainment",
+      "icon": "concierge-bell",
+      "img": "https://images.unsplash.com/photo-1558985040-ed4d5029dd50?w=1200&auto=format&fit=crop&q=80",
+      "platforms": [
+        {
+          "id": "rawaahotel",
+          "name": "Rawaa Hotel",
+          "url": "https://rawaahotel.com/",
+          "domain": "rawaahotel.com",
+          "desc": "The group's hotel business.",
+          "specialization": "Hotel & Hospitality",
+          "img": "https://images.unsplash.com/photo-1621293954908-907159247fc8?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "passcode",
+          "name": "Passcode Coffee",
+          "url": "https://passcode.coffee/",
+          "domain": "passcode.coffee",
+          "desc": "The group's coffee brand.",
+          "specialization": "Coffee",
+          "img": "https://images.unsplash.com/photo-1608552265244-2641402dac92?w=800&auto=format&fit=crop&q=80"
         }
       ]
     },
@@ -291,13 +290,55 @@
       "img": "https://images.unsplash.com/photo-1763196211159-b8001f89c0b3?w=1200&auto=format&fit=crop&q=80",
       "platforms": [
         {
-          "id": "sindyanholding",
-          "name": "Sindyan Holding Core",
-          "url": "https://sindyan.com/",
-          "domain": "sindyan.com",
-          "desc": "Executive headquarters, portfolio direction, sovereign wealth partnerships, and master governance.",
-          "specialization": "Master Portfolio Governance",
-          "img": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&auto=format&fit=crop&q=80"
+          "id": "balcoona",
+          "name": "Balcoona",
+          "url": "https://balcoona.com/",
+          "domain": "balcoona.com",
+          "desc": "Modern home lifestyle, outdoor living, and architectural garden furniture direct-to-consumer brand.",
+          "specialization": "Architectural Outdoor Furniture",
+          "img": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "mawrid",
+          "name": "Mawrid",
+          "url": "https://www.mawrid.net/",
+          "domain": "mawrid.net",
+          "desc": "Comprehensive educational content gateway & institutional knowledge repositories for academia.",
+          "specialization": "Academic Content Repositories",
+          "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "organization",
+      "n": 8,
+      "name": "Sindyan Organization",
+      "icon": "heart",
+      "img": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&auto=format&fit=crop&q=80",
+      "site": {
+        "id": "sindyan-organization",
+        "name": "Sindyan Organization",
+        "url": "https://sindyan.org/",
+        "domain": "sindyan.org"
+      },
+      "platforms": [
+        {
+          "id": "thankyoujordan",
+          "name": "Thank You Jordan",
+          "url": "https://www.thankyoujordan.com/",
+          "domain": "thankyoujordan.com",
+          "desc": "National gratitude, social appreciation, and civic pride platform honoring community champions.",
+          "specialization": "Civic Recognition & Social Gratitude",
+          "img": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "banijordan",
+          "name": "Bani Jordan",
+          "url": "https://banijordan.org/",
+          "domain": "banijordan.org",
+          "desc": "Heritage preservation, cultural documentation, and grassroots community organization.",
+          "specialization": "Heritage & Cultural Preservation",
+          "img": "https://images.unsplash.com/photo-1548786811-dd6e453ccca7?w=800&auto=format&fit=crop&q=80"
         },
         {
           "id": "irbidcharter",
@@ -307,6 +348,66 @@
           "desc": "Regional economic charter, municipal growth initiative, and urban development consortium.",
           "specialization": "Regional Economic Development",
           "img": "https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "ideas100",
+          "name": "Ideas 100",
+          "url": "https://ideas100.com/",
+          "domain": "ideas100.com",
+          "desc": "Crowdsourced innovation incubator & patent pipeline engine transforming novel concepts into products.",
+          "specialization": "Innovation Incubation & IP Pipeline",
+          "img": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "id": "founder",
+      "n": 9,
+      "name": "The Founder",
+      "icon": "user",
+      "img": "https://images.unsplash.com/photo-1749661368537-729b6de42864?w=1200&auto=format&fit=crop&q=80",
+      "site": {
+        "id": "the-founder",
+        "name": "Dr Mash",
+        "url": "https://www.drmash.net/",
+        "domain": "drmash.net"
+      },
+      "platforms": [
+        {
+          "id": "tomorrowandforever",
+          "name": "Tomorrow and Forever",
+          "url": "https://www.tomorrowandforever.com/",
+          "domain": "tomorrowandforever.com",
+          "desc": "A book of one hundred golden rules for a balanced life, written by the founder.",
+          "specialization": "Book",
+          "img": "https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "thankyoulinda",
+          "name": "Thank You Linda",
+          "url": "https://www.thankyoulinda.com/",
+          "domain": "thankyoulinda.com",
+          "desc": "A book of twenty approaches to family life, from the founder to his wife.",
+          "specialization": "Book",
+          "img": "https://images.unsplash.com/photo-1758977404820-e68ed95cd2ed?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "mapforgood",
+          "name": "Map for Good",
+          "url": "https://mapforgood.org/",
+          "domain": "mapforgood.org",
+          "desc": "A founder initiative. Its website is not live yet.",
+          "specialization": "Initiative",
+          "img": "https://images.unsplash.com/photo-1519992599773-1e1d4029929d?w=800&auto=format&fit=crop&q=80"
+        },
+        {
+          "id": "mateenameen",
+          "name": "Mateen Ameen",
+          "url": "https://mateenameen.com/",
+          "domain": "mateenameen.com",
+          "desc": "A personal site linked to the founder. It is not live yet.",
+          "specialization": "Personal site",
+          "img": "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=800&auto=format&fit=crop&q=80"
         }
       ]
     }
@@ -318,6 +419,8 @@
     "cpu": "M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z",
     "users": "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
     "concierge-bell": "M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z",
-    "trending-up": "M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"
+    "trending-up": "M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z",
+    "heart": "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    "user": "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
   }
 }

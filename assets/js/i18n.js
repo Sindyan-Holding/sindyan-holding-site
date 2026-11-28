@@ -67,7 +67,7 @@
   /* ------------------------------------------------------------------ English sources for UI strings that are not in copy.json */
   // key in copy.ar.json "ui" section -> English text(s) as it appears in the markup / scripts
   var UI_EN = {
-    'ui.meta.homeTitle': ['Sindyan Holding — 21 platforms, 7 sectors', 'Sindyan Holding'],
+    'ui.meta.homeTitle': ['Sindyan Holding', 'Sindyan Holding'],
     'ui.nav.login': ['Log in', 'Login', 'Sign in'],
     'ui.nav.home': ['Sindyan Holding, home', 'Sindyan Holding home', 'Home'],
     'ui.nav.top': ['Sindyan Holding, back to top', 'Back to top'],
@@ -84,11 +84,11 @@
     'ui.common.explore': ['Explore'],
     'ui.common.footer': ['Footer'],
     'ui.common.all': ['All'],
-    'ui.common.mandate': ['Mandate'],
+    'ui.common.mandate': ['Mandate', 'Our aim', 'Our commitment'],
     'ui.common.sector': ['Sector'],
     'ui.common.guest': ['Guest'],
     'ui.common.thanks': ['Thank you. We will keep you posted.'],
-    'ui.hero.canvasHint': ['Click a card to open it. Drag to revolve. Scroll to descend.'],
+    'ui.hero.canvasHint': ['Click a card to open it. Drag to revolve. Scroll to descend.', 'Drag the logo to turn it. Scroll to go on.'],
     'ui.detail.prev': ['Previous platform'],
     'ui.detail.next': ['Next platform'],
     'ui.detail.sector': ['Holding Sector'],
@@ -97,15 +97,17 @@
     'ui.detail.visit': ['Visit Official Website', 'Visit website'],
     'ui.detail.overview': ['Platform Overview'],
     'ui.detail.capabilities': ['Key Strategic Capabilities', 'Capabilities'],
-    'ui.detail.exploreAll': ['Explore all 21 platforms'],
-    'ui.detail.exploreAllSub': ['Seven sectors, twenty-one platforms. Head back to see the rest.'],
+    'ui.detail.exploreAll': ['Explore our companies'],
+    'ui.detail.exploreAllSub': ['Head back to see the rest.'],
     'ui.detail.backToSectors': ['← Back to the sectors', 'Back to the sectors'],
     'ui.sectorNames.manufacturing.short': ['Manufacturing'],
     'ui.sectorNames.education.short': ['Education'],
     'ui.sectorNames.technology.short': ['Technology'],
     'ui.sectorNames.human-capital.short': ['Human Capital'],
     'ui.sectorNames.hospitality.short': ['Hospitality'],
-    'ui.sectorNames.investment.short': ['Investment']
+    'ui.sectorNames.investment.short': ['Investment'],
+    'ui.sectorNames.organization.short': ['Organization'],
+    'ui.sectorNames.founder.short': ['Founder']
   };
   // pure symbols: arrows point the other way in RTL
   var SYMBOLS = { '→': '←', '←': '→', '›': '‹', '‹': '›', '»': '«', '«': '»', '↗': '↖', '↖': '↗' };
@@ -170,11 +172,13 @@
     if (key) { var v = get(AR_COPY, key); if (typeof v === 'string') return v; }
     if (!/[A-Za-z]/.test(s)) return null;
     var m;
-    if ((m = s.match(/^(\d+) platforms?$/i))) return plural('platform', +m[1]);
+    if ((m = s.match(/^(\d+) (?:platforms?|compan(?:y|ies))$/i))) return plural('platform', +m[1]);
     if ((m = s.match(/^(\d+) sectors?$/i))) return plural('sector', +m[1]);
+    if ((m = s.match(/^(\d+) categor(?:y|ies)$/i))) return plural('category', +m[1]);
     if ((m = s.match(/^(\d+) platforms? · (\d+) sectors?$/i))) return plural('platform', +m[1]) + ' · ' + plural('sector', +m[2]);
-    if ((m = s.match(/^Sector (\d+)$/))) return fill(get(AR_COPY, 'ui.common.sectorN'), { n: m[1] });
-    if ((m = s.match(/^(\d+) of 21 platforms$/))) return fill(get(AR_COPY, 'ui.detail.indexOf'), { n: m[1] });
+    if ((m = s.match(/^(\d+) platforms? · (\d+) categor(?:y|ies)$/i))) return plural('platform', +m[1]) + ' · ' + plural('category', +m[2]);
+    if ((m = s.match(/^(?:Sector|Category) (\d+)$/))) return fill(get(AR_COPY, 'ui.common.sectorN'), { n: m[1] });
+    if ((m = s.match(/^(\d+) of 2[18] platforms$/))) return fill(get(AR_COPY, 'ui.detail.indexOf'), { n: m[1] });
     if ((m = s.match(/^(\d+) of (\d+)$/))) return m[1] + ' من ' + m[2];
     if ((m = s.match(/^Account: (.+)$/))) return fill(get(AR_COPY, 'ui.nav.accountOf'), { name: m[1] });
     if ((m = s.match(/^Show (.+)$/))) { var x = translateString(m[1]); if (x) return fill(get(AR_COPY, 'ui.common.show'), { x: strip(x) }); }

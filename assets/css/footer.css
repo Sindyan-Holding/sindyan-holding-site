@@ -79,7 +79,7 @@ html.dark .sfoot__wash {
   align-items: start;
 }
 .sfoot__brand { display: flex; flex-direction: column; gap: 18px; }
-.sfoot__logo img { display: block; width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6); }
+.sfoot__logo img { display: block; width: auto; height: 52px; }
 .sfoot__blurb { margin: 0; max-width: 26rem; font-size: 1.0625rem; line-height: 1.55; color: rgba(242, 247, 241, .9); }
 .sfoot__form { margin-top: 6px; }
 .sfoot__label { display: block; margin-bottom: 10px; font-weight: 600; font-size: .9375rem; color: #fff; }
@@ -117,7 +117,7 @@ html.dark .sfoot__wash {
   text-transform: uppercase;
   color: rgba(242, 247, 241, .7);
 }
-.sfoot__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 28px; }
+.sfoot__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 24px; }
 .sfoot__col-t {
   display: flex;
   align-items: center;

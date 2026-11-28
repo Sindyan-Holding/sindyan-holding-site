@@ -1,0 +1,121 @@
+/* =====================================================================
+   Round 12 (loads last): supaste's exact hero blue, softer clouds, one sans for the name,
+   a taller navbar with a clear divider, a quieter footer wordmark.
+   Sky source: supaste.com hero  linear-gradient(rgb(25,0,150), rgb(0,128,255) 21%, rgb(120,210,255) 53%, transparent)
+   ===================================================================== */
+
+/* ---- brand blue: one balanced mid blue (not pale, not neon, not navy), with a deep and a light companion */
+:root { --brand-blue: #2E6FDB; --brand-blue-deep: #1F4FAE; --brand-blue-night: #243E92; --brand-blue-soft: #7FAEEA; --brand-blue-mist: #CFE2F7; }
+
+/* ---- sky: the same three colours, top to bottom, then it melts into the page */
+html:not(.dark) .hero-sticky-viewport {
+  background-color: #2E6FDB !important;
+  background-image: linear-gradient(180deg,
+    #243E92 0%,
+    #2E6FDB 34%,
+    #2E6FDB 44%,
+    #7FAEEA 66%,
+    #CFE2F7 84%,
+    var(--page) 100%) !important;
+}
+/* about / csr: the text sits in the middle of the sky, so the royal blue is held longer before it lightens */
+html:not(.dark) .pg-sky {
+  background: linear-gradient(180deg,
+    #243E92 0%,
+    #2E6FDB 38%,
+    #2E6FDB 58%,
+    #7FAEEA 78%,
+    #CFE2F7 86%,
+    var(--page) 100%) !important;
+}
+html:not(.dark) .pg-hero .pg-title,
+html:not(.dark) .pg-hero .pg-lede { text-shadow: 0 1px 16px rgba(5, 20, 110, .32); }
+
+/* ---- type on the blue: white, in the one sans (no serif italic on the name) */
+html:not(.dark) .hero-monumental-headline,
+html:not(.dark) .hero-monumental-headline .headline-one,
+html:not(.dark) .hero-tagline { color: #fff !important; }
+html .hero-monumental-headline .headline-one em,
+html .hero-monumental-headline em {
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
+html:not(.dark) .hero-tagline { text-shadow: 0 1px 18px rgba(10, 20, 90, .25) !important; }
+html:not(.dark) .pg-hero .pg-title,
+html:not(.dark) .pg-hero .pg-lede,
+html:not(.dark) .pg-hero .pg-eyebrow { color: #fff !important; }
+html:not(.dark) .pg-hero .pg-title em { color: inherit !important; }
+html:not(.dark) .scroll-cue { color: rgba(10, 30, 70, .7); }
+
+/* ---- clouds: thin, soft, less present */
+.cloud-layer { filter: blur(.7px); }
+html:not(.dark) .cloud-layer.far  { opacity: .13 !important; }
+html:not(.dark) .cloud-layer.near { opacity: .2 !important; }
+:root { --cloud: rgba(255, 255, 255, .28); }
+html.dark { --cloud: rgba(170, 200, 255, .06); }
+
+.plat { --plat-top: 98px; }
+@media (max-width: 899px) { .plat { --plat-top: 88px; } }
+
+/* at the top of a blue page the bar uses white ink; once it turns solid it goes back to dark ink.
+   (the platform page has no blue sky, so it keeps dark ink) */
+body:not(.plat-page) .snav:not(.is-collapsed) .snav__bar,
+body:not(.plat-page) .snav:not(.is-collapsed) .snav__glass {
+  --snav-ink: #fff;
+  --snav-ink-soft: rgba(255, 255, 255, .78);
+  --snav-on-ink: #17305F;
+  --snav-line: rgba(255, 255, 255, .3);
+  --snav-hover: rgba(255, 255, 255, .16);
+}
+html:not(.dark) body:not(.plat-page) .snav:not(.is-collapsed) img.lg.lg--dark { display: none; }
+html:not(.dark) body:not(.plat-page) .snav:not(.is-collapsed) img.lg.lg--light { display: block; }
+
+/* ---- footer wordmark: there, but quiet */
+/* wordmark colour now lives in round14.css (dark, with a neon-blue hover) */
+
+/* footer directory: three columns on tablet widths so category names never collide */
+@media (min-width: 640px) and (max-width: 1100px) {
+  .sfoot__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* =====================================================================
+   Round 13 (QA): type that fits, contrast on the blue, quieter footer text
+   ===================================================================== */
+/* hero name: one size for both words, smaller (it was 121px / 128px) */
+.hero-monumental-headline .headline-one,
+.hero-monumental-headline .headline-line { font-size: clamp(2.6rem, 6.4vw, 5.25rem) !important; }
+html .hero-monumental-headline .headline-one em,
+html .hero-monumental-headline em { font-size: 1em !important; }
+html:lang(ar) .hero-monumental-headline .headline-one,
+html:lang(ar) .hero-monumental-headline .headline-line { font-size: clamp(2.4rem, 5.6vw, 4.5rem) !important; }
+.hero-sticky-viewport .hero-content { padding-top: clamp(24px, 4vh, 56px); }
+
+/* about / csr hero: one line, less blank space, same 1200px column as the sections */
+.pg-title { font-size: clamp(2.25rem, 4.2vw, 3.75rem) !important; }
+html:lang(ar) .pg-title { line-height: 1.3 !important; }
+html:lang(ar) .pg-title em { font-size: 1em !important; line-height: 1.25 !important; }
+.pg-hero__in { max-width: 1200px !important; }
+.pg-hero { min-height: clamp(560px, 74vh, 720px) !important; padding-top: clamp(120px, 14vh, 150px) !important; padding-bottom: 88px !important; }
+
+/* white on the blue: soft navy halo so small text holds 4.5:1 */
+html:not(.dark) .hero-tagline,
+html:not(.dark) .pg-hero .pg-lede { text-shadow: 0 1px 2px rgba(0, 30, 120, .45), 0 0 22px rgba(0, 40, 150, .35) !important; font-weight: 500; }
+html:not(.dark) .pg-hero .pg-eyebrow { font-size: 12.5px; text-shadow: 0 1px 10px rgba(0, 30, 120, .5); }
+.cat-pill { color: #3f4e4c; }
+html.dark .cat-pill { color: #c3d1e3; }
+
+/* category pills: one row that scrolls, never two uneven rows */
+@media (min-width: 640px) and (max-width: 1260px) {
+  .hero-top .category-tab-bar { flex-wrap: nowrap !important; overflow-x: auto !important; border-radius: 999px !important; max-width: calc(100vw - 48px) !important; }
+  .hero-top .category-tab-bar .cat-pill { flex: none; padding: 6px 9px; font-size: 12.5px; }
+}
+.scroll-cue { white-space: nowrap; }
+
+/* footer: text sits on a darker scrim so the light mist behind it cannot wash it out (the wordmark stays faint) */
+.sfoot__wash::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 22, 30, .55) 0%, rgba(7, 22, 30, .38) 55%, rgba(7, 22, 30, .12) 100%); }
+.sfoot__a { color: #fff; opacity: .92; }
+.sfoot__h { opacity: .9; }

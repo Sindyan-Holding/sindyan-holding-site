@@ -2,433 +2,911 @@
   "hero": {
     "eyebrow": "Holding company",
     "title": "Sindyan Holding",
-    "subline": "Twenty-one platforms, seven sectors. We help each one grow at its own pace.",
-    "scrollCue": "Scroll to explore",
-    "logoCaption": "Seven sectors, grown from one root."
+    "subline": "A group of companies working across industry, education, technology, enterprise and hospitality. Rooted like an oak, each one is built to grow patiently and to last.",
+    "scrollCue": "Scroll down to the roots",
+    "logoCaption": "Many companies, one root.",
+    "dragHint": "Drag the logo to turn it"
   },
   "nav": {
     "about": "About",
-    "sectors": "Sectors",
-    "csr": "CSR",
+    "sectors": "Categories",
     "login": "Sign in",
-    "menuTitle": "Our sectors",
+    "menuTitle": "Our categories",
     "previewFallbackTitle": "Sindyan Holding",
-    "previewFallbackText": "Point to a sector to see its platforms.",
+    "previewFallbackText": "Hover over a category to see its companies.",
     "language": "العربية",
-    "languageAria": "Switch to Arabic"
+    "languageAria": "Switch to Arabic",
+    "team": "Team",
+    "megaFoot": "The Sindyan group of companies",
+    "closingEyebrow": "Sindyan Holding",
+    "founder": "Founder",
+    "foundation": "Foundation"
   },
   "sectors": {
-    "eyebrow": "Sectors",
-    "title": "Where our platforms <em>take root</em>",
-    "sub": "Scroll to browse the sectors. Pause or click to open one.",
+    "eyebrow": "Categories",
+    "title": "Where our companies <em>take root</em>",
+    "sub": "Each category is its own ground. Scroll to browse, pause to open one.",
     "scrollHint": "Scroll to browse",
-    "platformsLabel": "Platforms",
-    "inspectHint": "Select a platform for details",
+    "platformsLabel": "Companies",
+    "inspectHint": "Select a company for details",
     "visitLabel": "Visit site",
-    "hint": "Select one to learn more",
-    "subStatic": "Choose a sector to see its platforms.",
-    "openHint": "Click to open"
+    "hint": "Select a category to see its companies",
+    "subStatic": "Each category is its own ground. Choose one to see its companies.",
+    "openHint": "Open",
+    "groupSite": "Website"
   },
   "categories": {
     "manufacturing": {
-      "short": "Goods for the home and wardrobe",
-      "brief": "Outdoor furniture and a marketplace for jewelry and fashion. We bring physical goods to the people who will live with them.",
-      "mandate": "Offer goods that are well made, honestly described and worth keeping."
+      "short": "Industrial equipment and parking",
+      "brief": "Companies that supply industrial pumps, valves and fire protection equipment from Cairo, and plan and run smart parking sites.",
+      "mandate": "Supply dependable equipment and keep it running well."
     },
     "education": {
-      "short": "Learning and professional training",
-      "brief": "Executive diplomas, finance training, academic repositories and an open Arab encyclopedia, helping students, researchers and professionals keep learning.",
-      "mandate": "Keep knowledge accurate, open and useful to the people who need it."
+      "short": "Training and learning",
+      "brief": "Companies that teach: online courses, diplomas and an MBA, training in factory digitalization, and English modules for different goals.",
+      "mandate": "Keep learning practical, clear and within reach."
     },
     "entrepreneurship": {
-      "short": "Ideas into ventures",
-      "brief": "From a first idea to a working business. We help people develop and patent ideas, mentor founders and support young companies.",
+      "short": "Ideas, capital and startups",
+      "brief": "Companies that help new ventures begin: a marketplace for investment ideas, a startup degree and a talent business.",
       "mandate": "Give new ideas patient support, honest advice and room to grow."
     },
     "technology": {
-      "short": "Software, mobility and voice",
-      "brief": "Mobile apps, smart parking and real-time voice and chat. We build practical software that makes everyday tasks simpler.",
-      "mandate": "Build technology that is useful, dependable and respectful of its users."
+      "short": "Admissions, research and records",
+      "brief": "Software for students and institutions: university admissions, an AI research studio and verified academic records.",
+      "mandate": "Build software that is simple to use and dependable."
     },
     "human-capital": {
-      "short": "People, work and community",
-      "brief": "Job matching, youth leadership, philanthropy and community welfare. We help people find work, grow as leaders and support their communities.",
-      "mandate": "Invest in people, and stay close to the communities we serve."
+      "short": "Networks, jobs and creators",
+      "brief": "Companies for people and business: a referral network, a career guide, creator marketing and events.",
+      "mandate": "Help people find work, customers and each other."
     },
     "hospitality": {
-      "short": "Expos, heritage and gratitude",
-      "brief": "Trade expos, cultural pavilions, heritage work and civic recognition. We bring people together and thank those who serve their communities.",
-      "mandate": "Create places to meet, and honor the people who hold communities together."
+      "short": "Hotel and coffee",
+      "brief": "Rawaa Hotel and Passcode Coffee, the group's hospitality businesses.",
+      "mandate": "Welcome people warmly and make every visit easy."
     },
     "investment": {
-      "short": "Governance and long-term capital",
-      "brief": "The group's own governance, and the Irbid Charter for regional development. We take the long view so every platform grows on steady ground.",
-      "mandate": "Invest for the long term, and govern with care and openness."
+      "short": "Property and trade",
+      "brief": "A property marketplace for buyers and real estate companies, and a business-to-business marketplace for suppliers and sellers.",
+      "mandate": "Build marketplaces where buyers and sellers can see what they get."
+    },
+    "organization": {
+      "short": "Community and public service",
+      "brief": "The group's community arm: a national thank-you program, a community network, Irbid Charter and an ideas competition.",
+      "mandate": "Serve communities first, and share what we learn."
+    },
+    "founder": {
+      "short": "Books, ideas and initiatives",
+      "brief": "The founder's books and projects, together with his personal site, DrMash.net.",
+      "mandate": "Share ideas and experience that help people live and work well."
     }
   },
   "platforms": {
-    "balcoona": {
-      "tagline": "Outdoor furniture for the home",
-      "desc": "A direct-to-consumer brand of architectural garden furniture and pieces for the modern home.",
-      "specialization": "Outdoor and garden furniture",
-      "overview": "Balcoona is a direct-to-consumer brand for outdoor living. It designs architectural garden furniture and pieces for the modern home, made to suit balconies, patios and gardens.",
+    "brudertc": {
+      "tagline": "Industrial pumps, valves and fire protection",
+      "desc": "Supplies industrial pumps, valves, flow meters and fire pumps from Cairo.",
+      "specialization": "Industrial pumps and fluid handling",
+      "overview": "Brüder is based in Cairo. Its engineers match pumps and valves to each customer's duty point, and it supplies UL and FM listed fire pumps.",
       "capabilities": [
-        "Architectural outdoor and garden furniture",
-        "Weather-resistant materials",
-        "Online showroom with direct ordering"
-      ]
-    },
-    "dazzledin": {
-      "tagline": "Bespoke jewelry and luxury fashion",
-      "desc": "An online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces from around the world.",
-      "specialization": "Jewelry and luxury fashion",
-      "overview": "Dazzledin is an online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces. It curates designs from around the world and offers personal consultations for custom work.",
-      "capabilities": [
-        "Curated jewelry and fashion collections",
-        "Consultations for bespoke pieces",
-        "Certified gemstone information"
-      ]
-    },
-    "arabnoor": {
-      "tagline": "Executive diplomas and professional upskilling",
-      "desc": "An online academy of accredited executive diplomas, masterclasses and certified courses for working professionals.",
-      "specialization": "Executive education and upskilling",
-      "overview": "ArabNoor Academy is an online academy for working professionals. It offers accredited executive diplomas, masterclasses and certified courses for people who want to build new skills.",
-      "capabilities": [
-        "Accredited executive diplomas",
-        "Live online masterclasses",
-        "Certified courses and digital credentials"
-      ]
-    },
-    "mawrid": {
-      "tagline": "Academic content and knowledge repositories",
-      "desc": "A gateway to educational content and knowledge repositories for institutions, researchers and students.",
-      "specialization": "Academic content repositories",
-      "overview": "Mawrid is a gateway to educational content and institutional knowledge repositories. It serves schools, universities, researchers and students by organizing academic material so it is easy to find and use.",
-      "capabilities": [
-        "Searchable catalog of academic content",
-        "Institutional knowledge repositories",
-        "Licensing and classroom distribution tools"
-      ]
-    },
-    "fikrapedia": {
-      "tagline": "Open-access Arab digital encyclopedia",
-      "desc": "A digital encyclopedia and archive of verified research that keeps Arab knowledge open to every reader.",
-      "specialization": "Digital encyclopedia and research",
-      "overview": "Fikrapedia is a digital encyclopedia and research archive. It keeps Arab knowledge open to every reader, with reference material across science, history, philosophy and technology.",
-      "capabilities": [
-        "Open-access encyclopedia entries",
-        "Archive of verified research",
-        "Arabic reference material across many fields"
-      ]
-    },
-    "cfdp": {
-      "tagline": "Accredited finance and banking training",
-      "desc": "Professional training in finance and banking, delivered to accredited international standards.",
-      "specialization": "Finance and banking training",
-      "overview": "CFDP UK, the Centre for Finance and Development Professional, trains people working in finance and banking. Its programs follow accredited international standards and focus on practical, job-ready skills.",
-      "capabilities": [
-        "Accredited professional certifications",
-        "Compliance and regulation courses",
-        "Case-based financial modeling practice"
-      ]
-    },
-    "ideas100": {
-      "tagline": "From new ideas to patents",
-      "desc": "A crowdsourced incubator that helps people develop original concepts, patent them and turn them into products.",
-      "specialization": "Innovation incubation and patents",
-      "overview": "Ideas 100 is a crowdsourced innovation incubator. It invites inventors and problem-solvers to share concepts, then helps the strongest ones through review, prototyping and patenting toward real products.",
-      "capabilities": [
-        "Open submission of new concepts",
-        "Patent viability review",
-        "Support with early prototypes"
-      ]
-    },
-    "startup100": {
-      "tagline": "Venture building and founder mentoring",
-      "desc": "A venture builder that mentors early founders and helps young startups grow.",
-      "specialization": "Venture building and mentoring",
-      "overview": "Startup 100 is a venture builder for early founders. It mentors new teams and gives practical help with operations and growth as their companies find their footing.",
-      "capabilities": [
-        "Structured programs for early founders",
-        "Hands-on mentoring and growth advice",
-        "Help with legal and operational setup"
-      ]
-    },
-    "naspire": {
-      "tagline": "Incubation and operations for growing companies",
-      "desc": "Helps growing companies with operations, corporate incubation and commercial work across borders.",
-      "specialization": "Corporate incubation and operations",
-      "overview": "Naspire supports growing companies with operational management and corporate incubation. It helps them set up sound governance, run shared services and carry out commercial work across borders.",
-      "capabilities": [
-        "Shared administrative and operational services",
-        "Corporate governance and compliance support",
-        "Planning for cross-border expansion"
-      ]
-    },
-    "zeyoo": {
-      "tagline": "Smart software for everyday mobile use",
-      "desc": "Mobile apps and smart software, built to make everyday tasks on the phone simpler.",
-      "specialization": "Mobile apps and smart software",
-      "overview": "Zeyoo builds mobile apps and smart software for everyday use. It designs, develops and maintains products for iOS and Android, with a focus on clear interfaces and useful automation.",
-      "capabilities": [
-        "Mobile apps for iOS and Android",
-        "Clear, user-centered interface design",
-        "Automation for everyday digital tasks"
+        "Pumps and valves chosen by engineers",
+        "Flow meters and water treatment",
+        "UL and FM fire protection equipment"
       ]
     },
     "raknty": {
       "tagline": "Smart parking and urban mobility",
-      "desc": "A smart parking and urban mobility platform that automates how parking and city transit are managed.",
-      "specialization": "Smart parking and mobility",
-      "overview": "Raknty is a smart parking and urban mobility platform. It helps drivers find space and helps operators manage parking, by automating occupancy tracking, reservations and payment.",
+      "desc": "Plans, builds and runs smart parking, with an app for bookings and payment.",
+      "specialization": "Smart parking solutions",
+      "overview": "Raknty handles studies, planning, installation and daily operation of parking sites, and offers an app for bookings and electronic payment.",
       "capabilities": [
-        "Real-time parking occupancy tracking",
-        "Advance parking space reservations",
-        "Contact-free parking payments"
+        "Studies, planning and installation",
+        "Operation and analysis of parking sites",
+        "App for bookings and electronic payment"
       ]
     },
-    "speaku": {
-      "tagline": "Real-time voice and team chat",
-      "desc": "A platform for real-time voice calls and team chat, so teams can work in one place.",
-      "specialization": "Voice calls and team chat",
-      "overview": "Speaku is a communication platform for real-time voice and team chat. It helps organizations and their teams talk, message and meet in one place, wherever their people are.",
+    "cfdp": {
+      "tagline": "Digital transformation for factories",
+      "desc": "Online training in digital transformation for factories and exporters.",
+      "specialization": "Factory digitalization training",
+      "overview": "The program covers e-commerce, digital marketing, supply chains and Lean Six Sigma, and leads to a professional certification.",
       "capabilities": [
-        "Real-time voice calls",
-        "Secure team and client messaging",
-        "Multi-party audio conferences"
-      ]
-    },
-    "job50": {
-      "tagline": "Talent matching and job placement",
-      "desc": "A careers platform that matches job seekers with employers and supports placement into work across the country.",
-      "specialization": "Talent matching and job placement",
-      "overview": "Job 50 is a careers platform that connects job seekers with employers. It matches people to roles by their skills and supports them through to placement.",
-      "capabilities": [
-        "Skills-based candidate matching",
-        "Candidate profiles and portfolios",
-        "Interview scheduling with employers"
+        "Core areas of digital transformation",
+        "Flexible tracks, fully online",
+        "Professional certification in factory digitalization"
       ]
     },
     "youneer": {
-      "tagline": "Youth leadership and creative skills",
-      "desc": "Hands-on leadership and creative training that prepares young people to lead in their communities and careers.",
-      "specialization": "Youth leadership and creative skills",
-      "overview": "Youneer offers hands-on leadership and creative skills training for young people. Its programs help them build confidence, work in teams and prepare to lead in their communities and careers.",
+      "tagline": "An education company, not live yet",
+      "desc": "An education company in the group. Its website is not live yet.",
+      "specialization": "Education",
+      "overview": "Youneer is listed under education in the group's structure. Its website is not live yet, so details will be added when it opens.",
+      "capabilities": []
+    },
+    "arabnoor": {
+      "tagline": "Online courses, diplomas and an MBA",
+      "desc": "An online academy with courses, diplomas, freelancing tracks and an MBA.",
+      "specialization": "Online courses and diplomas",
+      "overview": "Learners subscribe for courses, take specialist diplomas and freelancing tracks, or follow an MBA with a partner university.",
       "capabilities": [
-        "Youth innovation challenges",
-        "Creative arts and media workshops",
-        "Mentoring for young leaders"
+        "Subscription access to online courses",
+        "Specialist diplomas and freelancing tracks",
+        "MBA program with a partner university"
       ]
+    },
+    "speaku": {
+      "tagline": "English learning, one module at a time",
+      "desc": "English modules for different goals, from everyday phrases to IELTS.",
+      "specialization": "English learning",
+      "overview": "SpeakU helps learners find the right English module for their goals. It offers a free level check and modules from everyday phrases to IELTS preparation.",
+      "capabilities": [
+        "Free level check",
+        "English modules for different goals",
+        "Months of access"
+      ]
+    },
+    "fikrapedia": {
+      "tagline": "Investment ideas meet investors",
+      "desc": "A place to share investment ideas and meet investors.",
+      "specialization": "Investment collaboration",
+      "overview": "Fikrapedia is a marketplace for investment ideas. Innovators present their ideas, and investors and syndicates discover opportunities and fund them.",
+      "capabilities": [
+        "Share and discover investment ideas",
+        "Connect innovators with investors and syndicates",
+        "Available in Arabic and English"
+      ]
+    },
+    "startup100": {
+      "tagline": "A program to build a startup",
+      "desc": "A Micro Bachelor's Degree for building and launching a startup.",
+      "specialization": "Entrepreneurship education",
+      "overview": "Startup 100 offers a Micro Bachelor's Degree in entrepreneurship. Students learn, build, pitch and launch their own startups with the help of mentors.",
+      "capabilities": [
+        "Micro Bachelor's Degree in entrepreneurship",
+        "Mentors and a practical curriculum",
+        "Learn, build, pitch and launch"
+      ]
+    },
+    "dazzledin": {
+      "tagline": "Connecting talent with opportunity",
+      "desc": "A business that connects talent with opportunity. Its website is a simple landing page for now.",
+      "specialization": "Talent and opportunity",
+      "overview": "Dazzledin presents itself as a business that connects talent with opportunity. Its website is a simple landing page with a contact form for now.",
+      "capabilities": []
     },
     "signaturecentral": {
-      "tagline": "Leadership network and philanthropic grants",
-      "desc": "A network of executive leaders and a philanthropic foundation, working toward lasting social impact.",
-      "specialization": "Leadership network and philanthropy",
-      "overview": "Signature Central is a network of executive leaders and a philanthropic foundation. Its members work together to fund and guide social initiatives with lasting impact.",
+      "tagline": "Verified academic records",
+      "desc": "A hub where institutions issue and verify academic records.",
+      "specialization": "Academic records and verification",
+      "overview": "Institutions issue digital academic records that can be verified in seconds.",
       "capabilities": [
-        "Philanthropic grants for social initiatives",
-        "Roundtables for leaders and donors",
-        "Long-term support for community causes"
+        "Digitally secure academic records",
+        "Verification in seconds",
+        "One regional hub for institutions"
       ]
     },
-    "sindyanorg": {
-      "tagline": "Community welfare and youth support",
-      "desc": "A non-profit trust that supports young people, community welfare and social development.",
-      "specialization": "Community welfare and youth support",
-      "overview": "Sindyan Org is a non-profit trust for community welfare, youth support and social development. It works with local communities on practical help for families and young people.",
+    "addmission": {
+      "tagline": "One application for many universities",
+      "desc": "One profile, many universities, from matching to enrollment.",
+      "specialization": "University admission service",
+      "overview": "Students get free smart matching and initial approvals, then pay one application fee from admission to enrollment.",
       "capabilities": [
-        "Support for young people's education",
-        "Community welfare programs",
-        "Local skills and digital literacy workshops"
+        "Free smart matching to universities and majors",
+        "Initial approvals before a full application",
+        "One application fee, from admission to enrollment"
+      ]
+    },
+    "researchefy": {
+      "tagline": "An AI research workspace for students",
+      "desc": "A workspace where students plan, research, write, cite and improve academic work.",
+      "specialization": "AI research studio for students",
+      "overview": "An AI research studio for university students, from a first essay to a doctoral thesis. It helps them plan, research, write, cite and improve.",
+      "capabilities": [
+        "Planning, research and writing in one workspace",
+        "Citations and guides for academic work",
+        "Templates and plans for students and universities"
       ]
     },
     "kingdomexpo": {
-      "tagline": "Trade summits and cultural expos",
-      "desc": "Organizes international trade summits, cultural pavilions and large expos where businesses and cultures meet.",
-      "specialization": "Trade expos and summits",
-      "overview": "Kingdom Expo organizes international trade summits, cultural pavilions and large exhibitions. It brings businesses, institutions and cultures together to meet, trade and build partnerships.",
+      "tagline": "Expos and events",
+      "desc": "The group's expo and events business. Its website is not reachable at the moment.",
+      "specialization": "Expos and events",
+      "overview": "Kingdom Expo is the group's expo and events business. Its website is not reachable at the moment, so details will be added once it is live.",
+      "capabilities": []
+    },
+    "job50": {
+      "tagline": "A guide to finding the right job",
+      "desc": "An Arabic guide, step by step, to work that fits your qualifications.",
+      "specialization": "Career guidance",
+      "overview": "Job 50 is an Arabic guide to finding a job, step by step. Visitors see where they are in the search, from finding their goal to applying and interviewing, and get the next step to take.",
       "capabilities": [
-        "Exhibition planning and management",
-        "Trade and cultural pavilion design",
-        "Business matchmaking between exhibitors"
+        "Steps from goal to interview",
+        "Reminders to help you keep going",
+        "Written in Arabic"
       ]
     },
-    "banijordan": {
-      "tagline": "Heritage and cultural preservation",
-      "desc": "Documents and preserves cultural heritage, and supports the grassroots community groups that keep it alive.",
-      "specialization": "Heritage and cultural preservation",
-      "overview": "Bani Jordan documents and preserves cultural heritage. It records traditions and stories, and supports the grassroots community groups that keep crafts and customs alive for younger generations.",
+    "naspire": {
+      "tagline": "Business referrals and networking",
+      "desc": "A network where professionals and business owners exchange referrals and find jobs.",
+      "specialization": "Referral and opportunity network",
+      "overview": "Naspire is a business referral and opportunity network. Members join a local chapter, exchange qualified referrals, learn in the academy and find jobs and events in one place.",
       "capabilities": [
-        "Oral history recording and archiving",
-        "Support for traditional craft groups",
-        "Cultural heritage events"
+        "Local chapters",
+        "Qualified business referrals",
+        "An academy, events and jobs"
+      ]
+    },
+    "zeyoo": {
+      "tagline": "Creator marketing, paid by views",
+      "desc": "A marketplace that connects brands and creators. Brands pay for verified views.",
+      "specialization": "Creator marketing",
+      "overview": "Zeyoo connects brands and creators around one metric, verified views. Brands launch a campaign and set a rate, and creators earn for the views their posts bring.",
+      "capabilities": [
+        "Campaigns for brands and creators",
+        "Payment for verified views",
+        "Payouts to a creator wallet"
+      ]
+    },
+    "rawaahotel": {
+      "tagline": "Hotel and hospitality",
+      "desc": "The group's hotel business. Its website is not reachable at the moment.",
+      "specialization": "Hotel and hospitality",
+      "overview": "Rawaa Hotel is the group's hotel business. Its website is not reachable at the moment, so details will be added once it is live.",
+      "capabilities": []
+    },
+    "passcode": {
+      "tagline": "Coffee",
+      "desc": "The group's coffee brand. Its website is not reachable at the moment.",
+      "specialization": "Coffee",
+      "overview": "Passcode is the group's coffee brand. Its website is not reachable at the moment, so details will be added once it is live.",
+      "capabilities": []
+    },
+    "balcoona": {
+      "tagline": "Real estate, connected in one place",
+      "desc": "A property marketplace to find homes, meet verified companies and join buyer groups.",
+      "specialization": "Real estate marketplace",
+      "overview": "Balcoona is a real estate marketplace. Buyers discover properties, connect with verified companies and join buyer groups, and sellers reach interested buyers, all in one place.",
+      "capabilities": [
+        "Property search and discovery",
+        "Verified companies",
+        "Buyer groups"
+      ]
+    },
+    "mawrid": {
+      "tagline": "Dropshipping for suppliers and sellers",
+      "desc": "B2B dropshipping that links sellers with verified suppliers. In beta.",
+      "specialization": "B2B dropshipping",
+      "overview": "Mawrid is a B2B dropshipping marketplace, now in beta. Sellers list products from verified suppliers and sell them without holding stock, while suppliers reach more sellers.",
+      "capabilities": [
+        "Verified suppliers",
+        "Sell without holding inventory",
+        "Available in Arabic and English"
       ]
     },
     "thankyoujordan": {
-      "tagline": "Civic recognition and community gratitude",
-      "desc": "A national platform that honors community champions and encourages a culture of gratitude and civic pride.",
-      "specialization": "Civic recognition and gratitude",
-      "overview": "Thank You Jordan is a national platform that honors community champions. People nominate those who serve others, and their stories are shared to encourage gratitude and civic pride.",
+      "tagline": "A national thank-you to Jordan",
+      "desc": "A national program through which people give Jordan a personal thank-you.",
+      "specialization": "National giving",
+      "overview": "Thank You Jordan is a national program that lets Jordanians, especially those living abroad, give Jordan a personal thank-you through a contribution, such as jobs, community projects, training, scholarships or an endowment.",
       "capabilities": [
-        "Public nomination of community champions",
-        "Documented stories of service",
-        "Initiatives that encourage volunteering"
+        "Ways to contribute",
+        "Jobs, training and scholarships",
+        "Community projects and endowments"
       ]
     },
-    "sindyanholding": {
-      "tagline": "Group direction and governance",
-      "desc": "The group's headquarters, which sets portfolio direction and governance standards for every platform.",
-      "specialization": "Group direction and governance",
-      "overview": "Sindyan Holding Core is the group's headquarters. It sets direction and governance standards for every platform, oversees investment across the seven sectors and supports the people who run each one.",
+    "banijordan": {
+      "tagline": "A community network for Jordan",
+      "desc": "A community network with forums, groups, a marketplace, courses, jobs and events.",
+      "specialization": "Community network",
+      "overview": "Bani Jordan is an online community. Members share updates, join forums and groups, and use pages for a marketplace, courses, jobs and events.",
       "capabilities": [
-        "Portfolio direction and planning",
-        "Group-wide governance standards",
-        "Oversight of investment across sectors"
+        "Forums and groups",
+        "Marketplace and jobs",
+        "Courses and events"
       ]
     },
     "irbidcharter": {
-      "tagline": "Regional economic and urban development",
-      "desc": "A regional economic charter and consortium that supports municipal growth and urban development.",
-      "specialization": "Regional economic development",
-      "overview": "Irbid Charter is a regional economic charter and development consortium. It brings partners together to support municipal growth, urban development and local enterprise.",
+      "tagline": "Launching soon",
+      "desc": "Its website is a landing page and contact form for now.",
+      "specialization": "Launching soon",
+      "overview": "Irbid Charter promises a comfortable journey. Its website is a landing page with a contact form for now, and says more is launching soon.",
+      "capabilities": []
+    },
+    "ideas100": {
+      "tagline": "Share an idea, win a prize",
+      "desc": "Backs small startup ideas. People vote, and the best idea wins a prize.",
+      "specialization": "Idea competition",
+      "overview": "Ideas 100 supports startup ideas that can begin with a small budget. People submit an idea, the community votes, and the winning idea earns a prize.",
       "capabilities": [
-        "Roundtables linking universities and industry",
-        "Urban development frameworks",
-        "Support for local entrepreneurs"
+        "Submit an idea or vote for one",
+        "A prize backed by sponsors",
+        "Built for small, low-budget projects"
+      ]
+    },
+    "tomorrowandforever": {
+      "tagline": "Golden rules for a balanced life",
+      "desc": "A book by the founder with practical rules for a balanced life.",
+      "specialization": "Book",
+      "overview": "Practical rules for this world and the next, written by the founder. Proceeds go to ongoing charity.",
+      "capabilities": [
+        "Rules for this world and the next",
+        "Practical steps and documented examples",
+        "Proceeds given to ongoing charity"
+      ]
+    },
+    "thankyoulinda": {
+      "tagline": "Approaches to family life",
+      "desc": "A husband's thank-you to his wife, shared as approaches to family life.",
+      "specialization": "Book",
+      "overview": "Approaches to family life tied to the Prophet's example, with workshops to apply them. Proceeds support an endowment.",
+      "capabilities": [
+        "Approaches to family life",
+        "Workshops to put each into practice",
+        "Proceeds given as an endowment"
+      ]
+    },
+    "mapforgood": {
+      "tagline": "The founder's plan for doing good",
+      "desc": "The founder's plan for doing good. Its website is not live yet.",
+      "specialization": "Founder's plan",
+      "overview": "Details will be added here when its website opens.",
+      "capabilities": []
+    },
+    "mateenameen": {
+      "tagline": "The founder's training project",
+      "desc": "The founder's training project. Its website is not live yet.",
+      "specialization": "Training",
+      "overview": "Details will be added here when its website opens.",
+      "capabilities": []
+    },
+    "sindyan-organization": {
+      "tagline": "Collaborative entrepreneurship for young people",
+      "desc": "A non-profit that turns the energy of young people into projects and initiatives.",
+      "specialization": "Collaborative entrepreneurship",
+      "overview": "Sindyan Organization is a non-profit that builds an ecosystem for collaborative entrepreneurship. It turns the energy of young people into projects and initiatives, working with civil society and the public and private sectors.",
+      "capabilities": [
+        "Programs and initiatives for young people",
+        "Training and empowerment",
+        "Consulting for projects and programs"
+      ]
+    },
+    "the-founder": {
+      "tagline": "Strategy, performance and entrepreneurship",
+      "desc": "The founder's personal site, with his profile, books, ideas, initiatives and talks.",
+      "specialization": "Founder's site",
+      "overview": "DrMash.net is the founder's own site. It covers strategy, performance, project governance and entrepreneurship, and brings together his books, initiatives and public talks.",
+      "capabilities": [
+        "Profile, ideas and perspectives",
+        "Books and initiatives",
+        "Media and speaking"
       ]
     }
   },
   "statement": {
     "eyebrow": "Sindyan, the oak",
     "title": "Like the oak, we grow <em>for good.</em>",
-    "body": "Sindyan is Arabic for the oak. It roots deeply, grows patiently and stands through hard seasons. We try to work the same way, and give every platform the time and ground it needs.",
+    "body": "Sindyan is Arabic for the oak: a tree that holds its ground through storms and dry years, and keeps growing season after season. We build our companies the same way, roots first, then steady growth.",
     "cta": "Read our story"
   },
   "footer": {
-    "blurb": "Twenty-one platforms in seven sectors, held with care for the long term.",
+    "blurb": "Companies grown with care and held with patience.",
     "newsletterLabel": "Occasional updates from the group",
     "newsletterPlaceholder": "Your email address",
     "newsletterButton": "Subscribe",
     "legal": "© 2026 Sindyan Holding. All rights reserved.",
     "signoff": "Rooted. Patient. Enduring.",
-    "directoryLabel": "Our platforms",
+    "directoryLabel": "Our companies",
     "wordmark": "SINDYAN HOLDING"
   },
   "platformPage": {
-    "back": "All sectors",
-    "visit": "Open in new tab",
+    "back": "Back to categories",
+    "visit": "Visit website",
     "liveLabel": "Live site",
-    "embedNote": "Some sites do not allow being shown here. If this one stays blank, open it in a new tab.",
+    "embedNote": "Some sites do not load inside this page. If this one stays blank, use Visit website to open it in a new tab.",
     "capabilitiesLabel": "What it offers",
-    "sectorLabel": "Sector",
+    "sectorLabel": "Category",
     "prev": "Previous",
     "next": "Next",
-    "counter": "{n} of 21",
+    "counter": "",
     "blockedTitle": "This site opens in its own tab",
-    "blockedNote": "Its owners do not allow it to be shown inside other websites. It is one click away.",
-    "offlineTitle": "This site is not responding right now",
-    "offlineNote": "Please try again later, or open it in a new tab."
+    "blockedNote": "We could not show this site inside our page. Use Visit website to open it in its own tab.",
+    "offlineTitle": "This website is not available yet",
+    "offlineNote": "We will add its details when it opens. Until then, use Previous and Next to see other companies.",
+    "reload": "Reload this site",
+    "softNote": "This page is taking a while to appear.",
+    "reloadBtn": "Reload",
+    "openTab": "Open site in new tab",
+    "noServerTitle": "This preview needs the Sindyan local server",
+    "noServerNote": "Open this preview with the Sindyan local server (double-click \"Start Local Preview.command\" in the project folder), or use https://sindyan-holding.vercel.app. Visit website opens this company in its own tab."
   },
   "about": {
     "metaTitle": "About Sindyan Holding",
     "eyebrow": "About",
     "title": "A holding company named after <em>the oak</em>",
-    "lede": "Sindyan Holding brings together 21 platforms across seven sectors. We do not try to be everything. We try to hold each platform well, and help it grow at its own pace.",
+    "lede": "Sindyan Holding is a group of companies with one way of working. We give each company deep roots and steady ground, then let it grow at its own pace.",
     "storyTitle": "Our story",
     "story": [
-      "Sindyan (سنديان) is the Arabic word for the oak. It grows slowly, roots deeply and stays standing through hard seasons. When we chose the name, we were choosing a way of working more than a symbol.",
-      "Today the group holds 21 platforms in seven sectors. Some make and sell goods. Some teach, some build software, some support founders, and some serve communities directly. They do different work, and we let each one keep its own character.",
-      "What they share is the ground beneath them: common principles, careful governance and a long view. Our role is to provide that ground, then step back far enough for the people running each platform to do their best work."
+      "Sindyan (سنديان) is the Arabic word for the oak. It grows slowly, sinks deep roots and holds its ground through storms, drought and hard winters. When we chose the name, we were choosing a way of working more than a symbol.",
+      "The group's companies supply equipment and run services. Some teach, some build software, some back new businesses, and some serve communities directly. They do different work, and we let each one keep its own character.",
+      "What they share is the ground beneath them: common principles, careful governance and a long view. Like a forest floor, it does its work quietly. We provide it, then step back far enough for the people running each company to do their best work."
     ],
     "principlesTitle": "What we hold to",
     "principles": [
       {
         "title": "Patience over speed",
-        "body": "We would rather build something that lasts than something that peaks early. Growth matters, but it should come from strong foundations, not pressure."
+        "body": "A tree that grows slowly stands the longest. We would rather build something that lasts than something that peaks early. Growth matters, but it should come from strong roots, not pressure."
       },
       {
         "title": "Plain dealing",
-        "body": "We say what we mean and keep our word. Partners, colleagues and the people our platforms serve should never have to read between the lines."
+        "body": "We say what we mean and keep our word. Partners, colleagues and the people our companies serve should never have to read between the lines."
       },
       {
         "title": "Care for people",
-        "body": "Behind every platform are the people who use it and the people who run it. We try to treat both with the respect we would want ourselves."
+        "body": "Behind every company are the people who use it and the people who run it. We treat both with the respect we would want ourselves."
       },
       {
         "title": "Shared responsibility",
-        "body": "A business is part of the society around it. Several of our platforms exist to serve that society directly, and the rest should leave it better than they found it."
+        "body": "A business is part of the society around it. Several of our companies exist to serve that society directly. The rest should be good neighbors."
       }
     ],
     "howTitle": "How we work",
     "how": [
       {
         "title": "Hold for the long term",
-        "body": "We support each platform over years, not quarters. That gives its people room to make careful decisions and to change course when they need to."
+        "body": "We support each company over years, not quarters. Seasons change, and so do markets. That gives its people room to make careful decisions, hold steady through the dry years and change course when they need to."
       },
       {
         "title": "Govern clearly, then step back",
-        "body": "Sindyan Holding Core sets direction and keeps standards high. Day-to-day choices stay with the people closest to the work."
+        "body": "Sindyan Holding sets the direction and the shared principles. Day-to-day choices stay with the people closest to the work."
       },
       {
         "title": "Connect where it helps",
-        "body": "When one platform's strength can help another, we make the introduction. We do not force links where none are needed."
+        "body": "When one company's strength can help another, we make the introduction. We do not force links where none are needed."
       }
     ],
-    "sectorsTitle": "Seven sectors",
-    "sectorsIntro": "Our platforms are grouped into seven sectors. Each has a clear purpose, and together they touch how people learn, work, build, gather and invest.",
     "closingTitle": "Let us <em>talk</em>",
-    "closingBody": "Whether you run a platform, want to partner with one of ours or simply have a question, we are glad to listen. Write to us and we will reply as soon as we can.",
-    "closingCta": "Get in touch"
+    "closingBody": "Whether you are considering a partnership, an investment or a commercial relationship with one of our companies, or simply have a question, we would be glad to hear from you.",
+    "closingCta": "Meet our team",
+    "logoTitle": "How the mark was drawn",
+    "logoLede": "It is a mountain under an open sky, with a river running down it, drawn in steps and read as one mark.",
+    "logoSteps": [
+      {
+        "title": "A mountain",
+        "body": "Stable, strong and firm. It does not move when the weather changes, and people learn to trust what stays where it is."
+      },
+      {
+        "title": "An open sky",
+        "body": "The blue above it is room to grow. A firm base is what lets everything else reach upward."
+      },
+      {
+        "title": "A river, a bolt",
+        "body": "Water runs down the mountain and gives life to what grows below. The same line reads as lightning, energy with a direction. Together they trace an S, for Sindyan."
+      },
+      {
+        "title": "One mark",
+        "body": "Mountain, sky and the S-shaped river, held in one frame. Calm on the surface, with energy running through it."
+      }
+    ],
+    "categoriesTitle": "Our categories",
+    "categoriesIntro": "What each category does, and the companies inside it."
   },
-  "csr": {
-    "metaTitle": "Social responsibility at Sindyan Holding",
-    "eyebrow": "Corporate social responsibility",
-    "title": "Responsibility is part of <em>the work</em>",
-    "lede": "An oak gives shade to people it will never meet. We see responsibility the same way. Several of our platforms serve communities directly, and every other platform should leave its corner better than it found it.",
+  "login": {
+    "title": "Sign in",
+    "sub": "Sign-in is not open yet. Check back soon.",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "signedInAs": "Signed in as",
+    "signOut": "Sign out"
+  },
+  "team": {
+    "metaTitle": "Team at Sindyan Holding",
+    "eyebrow": "Team",
+    "title": "The people <em>behind the group</em>",
+    "lede": "A founder, the leaders who run its companies, and the advisers and supporters who helped build them.",
+    "founderTitle": "Founder",
+    "leadersTitle": "Leadership",
+    "leadersIntro": "The people who run Sindyan and its companies day to day.",
+    "advisersTitle": "Advisers and supporters",
+    "advisersIntro": "Academics, practitioners and public figures who gave their time and experience to help the group take root.",
+    "source": "Names and titles as listed on sindyan.org.",
+    "closingTitle": "The <em>work</em> behind the companies",
+    "closingBody": "Every company here began with a person who decided to build it, and people who helped.",
+    "closingCta": "See our categories",
+    "founderBioShort": "Founder of Sindyan Holding and president of Sindyan. A civil engineer by training and a performance and governance expert by career, he has spent his working life turning ideas into systems that people can trust, from Dubai's roads to a network of companies and community initiatives in Jordan.",
+    "people": {
+      "abusheikha": {
+        "name": "Dr. Mohammad Hassan Abu-Sheikha",
+        "role": "Founder of Sindyan Holding and President of Sindyan"
+      },
+      "daoud": {
+        "name": "Fadi Daoud",
+        "role": "Secretary General, Sindyan"
+      },
+      "ahmadabusheikha": {
+        "name": "Ahmad Abu-Sheikha",
+        "role": "Executive director, Youneer"
+      },
+      "awad": {
+        "name": "Hussam Awad",
+        "role": "General manager, Al-Awael School Operations"
+      },
+      "ghazal": {
+        "name": "Eng. Mohammad Ghazal",
+        "role": "Founder and president, Profex"
+      },
+      "kamel": {
+        "name": "Israa Kamel",
+        "role": "Project manager, ArabNoor"
+      },
+      "amoura": {
+        "name": "Mohammad Amoura",
+        "role": "Operations manager, ArabNoor"
+      },
+      "yahya": {
+        "name": "Hassan Yahya",
+        "role": "Project manager, Enerlabs"
+      },
+      "obeini": {
+        "name": "Prof. Mohammad Al-Obeini",
+        "role": "Former vice president, Jordan University of Science and Technology"
+      },
+      "khalifat": {
+        "name": "Eng. Hani Khalifat",
+        "role": "Academic adviser, Al-Khawarizmi University College"
+      },
+      "bataineh": {
+        "name": "Prof. Rabaa Bataineh",
+        "role": "Vice president, Yarmouk University"
+      },
+      "zoubi": {
+        "name": "Dr. Maha Al-Zoubi",
+        "role": "Hydroponics expert, IWMI"
+      },
+      "muqabla": {
+        "name": "Dr. Nabil Muqabla",
+        "role": "President, Red Sea Law"
+      },
+      "miqdadi": {
+        "name": "Dr. Farouq Miqdadi",
+        "role": "Education adviser and digital curriculum expert"
+      },
+      "qaraan": {
+        "name": "Dr. Khaled Al-Qura'an",
+        "role": "Former commander of depots, Armed Forces"
+      },
+      "rashid": {
+        "name": "Dr. Tariq Rashid",
+        "role": "International trainer and adviser, United Nations"
+      },
+      "qudah": {
+        "name": "Dr. Abdullah Al-Qudah",
+        "role": "Former director general, Institute of Public Administration"
+      },
+      "qawasmeh": {
+        "name": "Dr. Fouad Qawasmeh",
+        "role": "Former executive director, Al-Quds Open University"
+      }
+    },
+    "linkedin": "LinkedIn profile",
+    "founderMore": "Read his full story",
+    "founderRole": "Founder of Sindyan Holding and President of Sindyan",
+    "linkedinShort": "LinkedIn"
+  },
+  "founder": {
+    "metaTitle": "Dr. Mohammad Hassan Abu-Sheikha, founder of Sindyan Holding",
+    "eyebrow": "The founder",
+    "title": "Dr. Mohammad Hassan Abu-Sheikha",
+    "lede": "An engineer who builds systems, a strategist who turns direction into rhythm, and a founder who has spent his career making support for others visible and reliable.",
+    "role": "Founder of Sindyan Holding · President of Sindyan",
+    "quote": "Meaningful progress happens when vision becomes a system people can trust, use, and improve.",
+    "introTitle": "A life spent building systems people can trust",
+    "bio": [
+      "Dr. Mohammad Hassan Abu-Sheikha is a civil engineer, a PMP-certified expert in projects, quality and performance, and a QMS lead auditor. Since 2008 he has worked at Dubai's Roads and Transport Authority, moving from engineering roles to the agency CEO office, the PMO and strategic performance management.",
+      "He is also a builder of communities. In 2018 he founded the ArabNoor Entrepreneurial Group and Conference. In 2019 he wrote the Irbid Charter for Entrepreneurship Support, launched in Irbid under ministerial patronage. In 2020 he established the not-for-profit Sindyan with business leaders and entrepreneurs, the root from which Sindyan Holding grew.",
+      "All of it points at one aim: reversing brain drain by making support visible and reliable for entrepreneurs in a challenging environment. He works in Arabic and English, and he believes an idea is finished only when someone else can run it without him."
+    ],
+    "rolesTitle": "Roles",
+    "roles": [
+      {
+        "t": "Founder, Sindyan Holding",
+        "b": "The group of companies built on patience, trust and the long view."
+      },
+      {
+        "t": "Founder and President, Sindyan",
+        "b": "A not-for-profit that turns the energy of young people into projects and initiatives with lasting effect."
+      },
+      {
+        "t": "Founder, ArabNoor",
+        "b": "An entrepreneurial group and conference that connects entrepreneurs with every stakeholder around them."
+      },
+      {
+        "t": "Author, the Irbid Charter",
+        "b": "A written framework for putting every available effort and resource behind entrepreneurs."
+      },
+      {
+        "t": "Author, Tomorrow and Forever",
+        "b": "A first book of practical rules for a balanced life."
+      },
+      {
+        "t": "Expert, Agency CEO Office",
+        "b": "Dubai's Roads and Transport Authority: performance, quality and governance."
+      }
+    ],
+    "journeyTitle": "The path, step by step",
+    "journeyIntro": "The path is not linear. The purpose is.",
+    "journey": [
+      {
+        "y": "2000",
+        "t": "Architectural engineering",
+        "b": "Intermediate university certificate, Al-Balqa' Applied University."
+      },
+      {
+        "y": "2004",
+        "t": "Civil engineering degree",
+        "b": "B.Sc. in Civil Engineering (Highway and Bridge), then coordination on large precast projects in Dubai."
+      },
+      {
+        "y": "2008",
+        "t": "Roads and Transport Authority, Dubai",
+        "b": "Senior Engineer, then a long public-sector journey through the CEO office, the PMO and performance management."
+      },
+      {
+        "y": "2018",
+        "t": "ArabNoor",
+        "b": "Founds the ArabNoor Entrepreneurial Group and Conference in Jordan, and completes an MBA at the University of Wolverhampton."
+      },
+      {
+        "y": "2019",
+        "t": "The Irbid Charter",
+        "b": "Authors the Irbid Charter for Entrepreneurship Support, launched under ministerial patronage."
+      },
+      {
+        "y": "2020",
+        "t": "Sindyan",
+        "b": "Establishes the not-for-profit Sindyan with business leaders and entrepreneurs."
+      },
+      {
+        "y": "2023",
+        "t": "PMP certification",
+        "b": "Project Management Professional, awarded by the Project Management Institute."
+      },
+      {
+        "y": "2026",
+        "t": "First book",
+        "b": "Publishes Tomorrow and Forever, with proceeds given to ongoing charity."
+      }
+    ],
+    "credTitle": "Education and credentials",
+    "creds": [
+      {
+        "t": "MBA",
+        "b": "University of Wolverhampton, 2018"
+      },
+      {
+        "t": "Executive Diploma, International Business Management",
+        "b": "Westford School of Management, 2017"
+      },
+      {
+        "t": "B.Sc. Civil Engineering (Highway and Bridge)",
+        "b": "Al-Balqa' Applied University, 2004"
+      },
+      {
+        "t": "Project Management Professional (PMP)",
+        "b": "Project Management Institute, 2023"
+      },
+      {
+        "t": "QMS Auditor and Lead Auditor",
+        "b": "Integrated management systems; emergency preparedness and response"
+      },
+      {
+        "t": "Memberships",
+        "b": "Project Management Institute · Jordanian Engineers Association"
+      }
+    ],
+    "valuesTitle": "What he holds to",
+    "values": [
+      {
+        "t": "Systems over slogans",
+        "b": "An idea is finished when someone else can run it without you."
+      },
+      {
+        "t": "Honest measures",
+        "b": "KPIs are only as good as the data and the conversation behind them."
+      },
+      {
+        "t": "Learning loops",
+        "b": "Lessons learned are written down and handed to the next project."
+      },
+      {
+        "t": "Open doors",
+        "b": "Opportunity should be findable by the right person at the right moment."
+      }
+    ],
+    "voiceTitle": "In the public eye",
+    "voiceIntro": "Interviews and coverage of the work, mostly in Arabic.",
+    "voice": [
+      {
+        "t": "Interview on Jordan Today TV",
+        "b": "The ArabNoor founder in conversation, 2018."
+      },
+      {
+        "t": "ArabNoor Conference, first edition",
+        "b": "Covered by Radio Liqa and Yawm Jadid, 2018 and 2019."
+      },
+      {
+        "t": "ArabNoor at Jadara University",
+        "b": "The first career day, 2019."
+      },
+      {
+        "t": "Bab Amal",
+        "b": "A conversation about the beginning of positive change, 2013."
+      }
+    ],
+    "beyondTitle": "Beyond the work",
+    "beyondBody": "The same curiosity that drives the systems work shows up off duty: jogging, reading and football, and a steady habit of voluntary and social activity. Long walks, he says, are where the next question usually arrives.",
+    "beyondTags": [
+      "Jogging",
+      "Reading",
+      "Football",
+      "Volunteering"
+    ],
+    "bookTitle": "The book",
+    "bookName": "Tomorrow and Forever",
+    "bookSub": "Golden Rules for a Balanced Life",
+    "bookBody": "How can you build halal wealth and a thriving life of faith at the same time? Practical rules that bring together building this world and preparing for the next, with proceeds given to ongoing charity.",
+    "bookCta": "About the book",
+    "closingTitle": "Meet the <em>man</em> behind the group",
+    "closingBody": "For speaking, media or partnership conversations, the founder is easiest to reach through his own site or LinkedIn.",
+    "closingCta": "Meet the team",
+    "site": "Visit DrMash.net",
+    "linkedin": "LinkedIn profile",
+    "perspectivesTitle": "Ways of seeing the work",
+    "perspectivesIntro": "Choose a lens. Each one is a habit he brings to every project.",
+    "perspectives": [
+      {
+        "t": "Engineer",
+        "b": "See the whole system. Understand its constraints. Build for the people who depend on it."
+      },
+      {
+        "t": "Strategist",
+        "b": "Translate direction into measures, decisions and a shared operating rhythm."
+      },
+      {
+        "t": "Builder",
+        "b": "Move ideas beyond intention, into projects, organizations and enduring companies."
+      },
+      {
+        "t": "Citizen",
+        "b": "Use experience and influence to widen opportunity, especially where systems are hardest to navigate."
+      }
+    ],
+    "initiativesTitle": "Doors he opened",
+    "initiativesIntro": "Ideas become meaningful when they create room for others. ArabNoor connects people, the Irbid Charter coordinates resources, and Sindyan roots the work in communities.",
+    "initiatives": [
+      {
+        "t": "ArabNoor",
+        "k": "Entrepreneurship ecosystem · Founded 2018",
+        "b": "A group and a conference built to connect entrepreneurs, stakeholders, knowledge and opportunity."
+      },
+      {
+        "t": "The Irbid Charter",
+        "k": "Collective framework · Launched 2019",
+        "b": "A framework for coordinating the people and resources that help entrepreneurial ideas advance."
+      },
+      {
+        "t": "Sindyan",
+        "k": "Community development · Founded 2020",
+        "b": "An entrepreneurial environment focused on youth ambition, future work and sustainable communities."
+      }
+    ],
+    "initiativeCta": "Visit",
+    "galleryTitle": "In the room",
+    "galleryIntro": "Working sessions, workshops and gatherings from years at the Roads and Transport Authority. Select a photo to enlarge it.",
+    "galleryCaps": [
+      "A workshop in session",
+      "Reviewing the work together",
+      "A gathering of colleagues",
+      "Presenting the results",
+      "A conversation on the floor"
+    ],
+    "galleryClose": "Close",
+    "galleryPrev": "Previous photo",
+    "galleryNext": "Next photo",
+    "beyondIntro": "Pick one to see how it shows up.",
+    "hobbies": [
+      {
+        "t": "Jogging",
+        "b": "Steady miles for steady thinking. The best questions tend to arrive at an even pace."
+      },
+      {
+        "t": "Reading",
+        "b": "Long-form work, read slowly and put into practice: the habit behind the books he now writes."
+      },
+      {
+        "t": "Football",
+        "b": "A team game that rewards trust, timing and passing the ball to the person in the better position."
+      },
+      {
+        "t": "Volunteering",
+        "b": "A steady habit of voluntary and social activity, in the same spirit as the work itself."
+      }
+    ],
+    "beyondCaption": "Off duty: rain, lakes and long walks.",
+    "catsTitle": "Books, plan, training and channel",
+    "catsIntro": "The founder's own projects, grouped the way he describes them.",
+    "cats": {
+      "books": {
+        "name": "My Books",
+        "kicker": "",
+        "brief": "The founder's books. Tomorrow and Forever offers golden rules for a balanced life. Thank You Linda is a husband's thank-you to his wife, in approaches to family life."
+      },
+      "plan": {
+        "name": "My Plan",
+        "kicker": "Dr. Mohammad Abu-Sheikha · MAP",
+        "brief": "Map for Good is the founder's plan for doing good. Details will be added when its website opens."
+      },
+      "training": {
+        "name": "My Training",
+        "kicker": "",
+        "brief": "Mateen Ameen is the founder's training project. Details will be added when its website opens."
+      },
+      "channel": {
+        "name": "My Channel",
+        "kicker": "",
+        "brief": "DrMash.net, the founder's own site and channel: his profile, ideas, initiatives, talks and media in one place."
+      }
+    }
+  },
+  "foundation": {
+    "metaTitle": "The Foundation at Sindyan Holding",
+    "eyebrow": "Foundation",
+    "title": "Growing means <em>giving back</em>",
+    "lede": "An oak gives shade to people it will never meet. The Foundation is how the group does the same. It backs young people, serves communities and keeps knowledge within reach.",
     "commitmentTitle": "Our commitment",
     "commitment": [
-      "We do not treat social responsibility as a campaign or a side project. It is built into the group through platforms whose main purpose is social: community welfare, youth leadership, heritage, philanthropy and civic recognition.",
-      "We are careful about what we claim. We would rather describe the work honestly than report figures we cannot stand behind. As our platforms grow, we intend to share what we learn, including what has not worked."
+      "Giving back is not a campaign or a side project here. It is built into the group, through companies whose main purpose is social: youth support, community, giving and gratitude.",
+      "We are careful about what we claim. We would rather describe the work honestly than report figures we cannot stand behind. As our companies grow, we intend to share what we learn, including what has not worked."
     ],
     "pillarsTitle": "Where we focus",
     "pillars": [
       {
         "title": "Youth and leadership",
-        "body": "Helping young people build skills, confidence and the habits of good leadership, through training that is practical and hands-on.",
+        "body": "Turning the energy of young people into projects through the Sindyan Organization, and supporting entrepreneurs through a startup program.",
         "platforms": [
-          "youneer",
-          "sindyanorg"
+          "sindyan-organization",
+          "startup100"
         ]
       },
       {
         "title": "Community welfare",
-        "body": "Supporting community welfare and social development through a non-profit trust, and through grants and a leadership network committed to social impact.",
+        "body": "Building a community of collaboration through a non-profit, and an online community where people share, learn and find work.",
         "platforms": [
-          "sindyanorg",
-          "signaturecentral"
-        ]
-      },
-      {
-        "title": "Heritage and culture",
-        "body": "Documenting and preserving cultural heritage, and supporting the grassroots community work that keeps shared stories alive.",
-        "platforms": [
+          "sindyan-organization",
           "banijordan"
         ]
       },
       {
-        "title": "Recognition and gratitude",
-        "body": "Honoring the people who serve their communities, and encouraging a culture of appreciation and civic pride.",
+        "title": "Giving through books",
+        "body": "The founder's books give their proceeds to charity and to an endowment, so each copy supports a good cause.",
+        "platforms": [
+          "tomorrowandforever",
+          "thankyoulinda"
+        ]
+      },
+      {
+        "title": "Gratitude and giving back",
+        "body": "Helping people thank the country that raised them, through jobs, training, scholarships and community projects.",
         "platforms": [
           "thankyoujordan"
         ]
       },
       {
         "title": "Knowledge and opportunity",
-        "body": "Keeping knowledge open and within reach through research archives and academic repositories, and helping people connect with employers and find work.",
+        "body": "Keeping learning within reach through online courses and English modules, and helping people find work.",
         "platforms": [
-          "fikrapedia",
-          "mawrid",
+          "arabnoor",
+          "speaku",
           "job50"
         ]
       }
@@ -437,11 +915,11 @@
     "approach": [
       {
         "title": "Start with need",
-        "body": "We begin by listening to the communities our platforms serve, and shape the work around what they tell us they need."
+        "body": "We start from what the people a company serves actually need."
       },
       {
-        "title": "Work through our platforms",
-        "body": "Our responsibility runs through the platforms themselves, so the work continues every day rather than once a year."
+        "title": "Work through our companies",
+        "body": "Giving runs through the companies themselves, so the work continues every day rather than once a year."
       },
       {
         "title": "Speak plainly about results",
@@ -450,15 +928,30 @@
     ],
     "closingTitle": "Work with us on <em>what matters</em>",
     "closingBody": "If you run an initiative that shares these aims, or would like to support one of ours, we would be glad to hear from you.",
-    "closingCta": "Get in touch"
+    "closingCta": "See our categories",
+    "orgTitle": "Sindyan Organization",
+    "orgIntro": "The group's community arm. Each of its initiatives has its own website.",
+    "orgSite": "Visit Sindyan.org",
+    "cats": {
+      "thankyoujordan": {
+        "name": "Thank You Jordan",
+        "brief": "A national program that lets people give Jordan a personal thank-you through a contribution: jobs, training, scholarships, community projects or an endowment."
+      },
+      "banijordan": {
+        "name": "Bani Jordan",
+        "brief": "A community network where members share news, join forums and groups, and find courses, jobs and events."
+      },
+      "irbidcharter": {
+        "name": "Irbid Charter",
+        "brief": "Its website is a landing page and contact form for now, and says more is launching soon."
+      },
+      "ideas100": {
+        "name": "Ideas 100",
+        "brief": "A startup ideas competition. People submit ideas, the community votes, and the best idea wins a prize."
+      }
+    }
   },
-  "login": {
-    "title": "Sign in",
-    "sub": "Sign in with the email linked to your Sindyan account.",
-    "email": "Email address",
-    "password": "Password",
-    "submit": "Sign in",
-    "signedInAs": "Signed in as",
-    "signOut": "Sign out"
+  "catsCommon": {
+    "visitSite": "Visit site"
   }
 }

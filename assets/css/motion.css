@@ -1,0 +1,125 @@
+/* Round 18: motion layer (loads last). Gentle, calm, grounded. Only ADDS motion.
+   Rules: transform + opacity only, ease-out, hover gated by (hover: hover) and (pointer: fine),
+   prefers-reduced-motion gets a gentler variant (opacity only), never zero where it aids comprehension.
+   Paired with assets/js/motion.js (adds html.m-js, .m-in; scopes the page cross-fade). */
+
+:root { --m-out: cubic-bezier(.23, 1, .32, 1); }
+
+/* ===================================================================
+   1. Page cross-fade, only when the trip involves platform.html
+   (motion.js skips every other navigation). Chromium 126+; elsewhere this is ignored.
+   Purpose: spatial consistency (a company row opens a page about that company).
+   =================================================================== */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--m-out);
+}
+
+/* ===================================================================
+   2. Category cards: .pg-cat > .pg-site rows
+   =================================================================== */
+/* press feedback on a company row (it navigates to platform.html) */
+.pg-site { transition: transform 120ms var(--m-out), opacity 120ms ease-out; }
+.pg-site:active { transform: scale(.985); }
+
+/* the name underline is drawn (scaleX) instead of appearing: replaces round14's instant text-decoration */
+.pg-site:focus-visible .pg-site__top b { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .pg-site:hover .pg-site__top b { text-decoration: none; } }
+.pg-site__top b { position: relative; }
+.pg-site__top b::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 1px;
+  background: currentColor; pointer-events: none;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 260ms var(--m-out);
+}
+html[dir="rtl"] .pg-site__top b::after { transform-origin: right center; }
+.pg-site .pg-logo { transition: transform 220ms var(--m-out); }
+
+/* the same cue for keyboard focus as for hover */
+.pg-site:focus-visible .pg-site__top b::after { transform: scaleX(1); }
+.pg-site:focus-visible .pg-logo { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .pg-site:hover .pg-site__top b::after { transform: scaleX(1); }
+  .pg-site:hover .pg-logo { transform: translateY(-2px); }
+}
+
+/* entrance: badge settles, rows fade up in order (30-60ms steps). Needs html.m-js (set by motion.js),
+   so nothing is ever hidden if the script does not run. */
+html.m-js .pg-cat .pg-cat__icon { transition: opacity 360ms var(--m-out), transform 520ms var(--m-out); transition-delay: 100ms; }
+html.m-js .pg-cat:not(.m-in) .pg-cat__icon { opacity: 0; transform: scale(.94); }
+html.m-js .pg-cat .pg-sites > li {
+  transition: opacity 420ms var(--m-out), transform 520ms var(--m-out);
+  transition-delay: calc(160ms + var(--m-i, 0) * 50ms);
+}
+html.m-js .pg-cat .pg-sites > li:not(.m-in) { opacity: 0; transform: translateY(8px); }
+
+/* ===================================================================
+   3. Tabs (founder lenses and hobbies): the incoming panel fades in, opacity only.
+   Replaces round14's 280ms rise. Also applies under reduced motion (opacity is the gentle variant).
+   =================================================================== */
+.pg-lens__panel.is-on, .pg-hobby__panel.is-on { animation: mPanelIn 160ms ease-out backwards; }
+@keyframes mPanelIn { from { opacity: 0; } }
+
+/* ===================================================================
+   4. Team
+   =================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .pg-person img { transition: transform 300ms var(--m-out); }
+  .pg-person:hover img { transform: scale(1.02); }
+}
+/* LinkedIn: keyboard focus shows the same tint + lift as hover; small press feedback */
+.pg-li { transition: background-color .3s ease, color .3s ease, transform .4s var(--m-out), scale 120ms var(--m-out); }
+.pg-li:focus-visible { transform: translateY(-2px); }
+.pg-li:active { scale: .94; }
+
+/* ===================================================================
+   5. Platform page frame (platform.html). Hooks: .plat__side, .plat__reload.is-spin, .plat__fallback
+   =================================================================== */
+/* side pane: items fade in one after another, 40ms apart. Fill is "backwards" so the end state never
+   pins transform and the hover transforms in platform.css keep working. */
+.plat__side > * { animation: mRise 320ms var(--m-out) backwards; animation-delay: calc(var(--m-i, 0) * 40ms); }
+.plat__side > :nth-child(2) { --m-i: 1; }
+.plat__side > :nth-child(3) { --m-i: 2; }
+.plat__side > :nth-child(4) { --m-i: 3; }
+.plat__side > :nth-child(5) { --m-i: 4; }
+.plat__side > :nth-child(6) { --m-i: 5; }
+.plat__side > :nth-child(7) { --m-i: 6; }
+.plat__side > :nth-child(8) { --m-i: 7; animation-name: mFade; }   /* sticky footer: opacity only */
+@keyframes mRise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes mFade { from { opacity: 0; } }
+
+/* the "site unavailable" panel fades in once decided (JS removes [hidden]) */
+.plat__fallback:not([hidden]) { animation: mFade 320ms var(--m-out) backwards; }
+
+/* reload: one 360 degree turn on press (JS adds .is-spin on click; the in-frame spinner covers the wait),
+   replacing the endless linear spin so it never snaps when the page finishes loading */
+.plat__reload.is-spin svg { animation: mTurn 400ms var(--m-out); }
+@keyframes mTurn { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* ===================================================================
+   Reduced motion: no movement, keep gentle opacity where it helps
+   =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .pg-site { transition: opacity 120ms ease-out; }
+  .pg-site:active { transform: none; opacity: .8; }
+  .pg-site__top b::after { transform: none; opacity: 0; transition: opacity 160ms ease-out; }
+  .pg-site:focus-visible .pg-site__top b::after { opacity: 1; }
+  .pg-site:focus-visible .pg-logo { transform: none; }
+  .pg-li:focus-visible { transform: none; }
+  .pg-li:active { scale: 1; opacity: .8; }
+
+  html.m-js .pg-cat .pg-cat__icon { transition: opacity 300ms ease-out; transition-delay: 0s; }
+  html.m-js .pg-cat:not(.m-in) .pg-cat__icon { transform: none; }
+  html.m-js .pg-cat .pg-sites > li { transition: opacity 300ms ease-out; transition-delay: calc(var(--m-i, 0) * 40ms); }
+  html.m-js .pg-cat .pg-sites > li:not(.m-in) { transform: none; }
+
+  .plat__side > :nth-child(n) { animation: mFade 240ms ease-out backwards; animation-delay: 0s; }
+  .plat__reload.is-spin svg { animation: mPulse 400ms ease-out; }
+  @keyframes mPulse { 50% { opacity: .35; } }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .pg-site:hover .pg-site__top b::after { opacity: 1; transform: none; }
+  .pg-site:hover .pg-logo { transform: none; }
+  .pg-person:hover img { transform: none; }
+}

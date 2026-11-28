@@ -13,9 +13,9 @@
   --ssx-card: var(--card, #FFFFFF);
   --ssx-card-soft: var(--card-soft, #EFECE4);
   --ssx-line: var(--line, rgba(30, 45, 45, .12));
-  --ssx-brass: var(--brass, #A88B5A);
-  --ssx-brass-lit: #C9A96E;
-  --ssx-brass-ink: #7D6640;   /* brass for small label text on ivory/white (AA) */
+  --ssx-brass: var(--brass, #1E2D2D);
+  --ssx-brass-lit: #F2EFE8;
+  --ssx-brass-ink: #5E6B69;   /* brass for small label text on ivory/white (AA) */
   --ssx-ivory: #F2EFE8;
   --ssx-deep: #1E2D2D;
   --ssx-ease: cubic-bezier(.22, 1, .36, 1);
@@ -197,7 +197,7 @@ html.dark .ssx {
   place-items: center;
   border-radius: 50%;
   background: rgba(242, 239, 232, .08);
-  border: calc(var(--ssx-k) * 1px) solid rgba(201, 169, 110, .55);
+  border: calc(var(--ssx-k) * 1px) solid rgba(242, 239, 232, .55);
   color: var(--ssx-ivory);
 }
 .ssx-face-icon .ssx-ico { width: 44%; height: 44%; }
@@ -351,7 +351,7 @@ html.dark .ssx-detail { box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .7); }
 }
 .ssx-plat:hover, .ssx-plat:focus-within {
   transform: translateY(-3px);
-  box-shadow: inset 0 0 0 1px rgba(201, 169, 110, .45), 0 24px 44px -26px rgba(14, 24, 24, .6);
+  box-shadow: inset 0 0 0 1px rgba(242, 239, 232, .45), 0 24px 44px -26px rgba(14, 24, 24, .6);
 }
 .ssx-plat:hover::before, .ssx-plat:focus-within::before { transform: scaleX(1); }
 .ssx-plat-in {
@@ -628,3 +628,32 @@ html.dark .ssx-progress { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 
 .ssx--static .ssx-sub--static { display: block; }
 .ssx--static .ssx-face-veil, .ssx--static .ssx-face-hint { display: none; }
 a.ssx-plat-open { text-decoration: none; }
+
+/* round 10: the group site behind Sindyan Organization and The Founder */
+.ssx-d-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ssx-line);
+  background: var(--ssx-card-soft);
+  color: var(--ssx-ink);
+  font: 500 .8125rem/1 var(--ssx-body);
+  text-decoration: none;
+  transition: background-color .4s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.ssx-d-site b { font-weight: 600; }
+.ssx-d-site svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ssx-d-site:hover { background: var(--ssx-card); transform: translateY(-1px); }
+
+/* round 13 (QA): two-platform categories had a hundred pixels of empty box; bigger text fills them properly */
+.ssx-plats--n2 .ssx-plat-name { font-size: clamp(26px, calc(var(--ssx-h) * .048), 34px); }
+.ssx-plats--n2 .ssx-plat-tag  { font-size: clamp(1.0625rem, calc(var(--ssx-h) * .027), 1.25rem); margin-top: 8px !important; }
+.ssx-plats--n2 .ssx-plat-desc { font-size: clamp(1rem, calc(var(--ssx-h) * .025), 1.1875rem); margin-top: 12px !important; }
+.ssx-plats--n2 .ssx-plat-link { font-size: clamp(.9375rem, calc(var(--ssx-h) * .024), 1.0625rem); }
+.ssx-d-title   { font-size: clamp(28px, calc(var(--ssx-h) * .076), 62px); }
+.ssx-d-brief   { font-size: clamp(1rem, calc(var(--ssx-h) * .028), 1.25rem); }
+.ssx-d-mandate p { font-size: clamp(1rem, calc(var(--ssx-h) * .027), 1.1875rem); }
+@media (min-width: 641px) { .ssx-progress .ssx-p-name { min-width: 14ch; } }

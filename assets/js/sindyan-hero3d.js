@@ -19,15 +19,15 @@
   /* Source vectors                                                      */
   /* ------------------------------------------------------------------ */
 
-  // Traced from assets/brand/sindyan-logo.png (viewBox 0 0 1484 1484).
-  // Slab: rounded square r=240. Ring: rounded square inset 40, r=200.
+  // Traced from the Sindyan Holding symbol (assets/brand/sindyan-mark.svg, viewBox 0 12 636 636).
+  // outer: the rounded frame, sky: the white opening above the mountain, facet: the white bolt cut.
   var LOGO = {
-    size: 1484,
-    slabRadius: 240,
-    ringInset: 40,
-    ringRadius: 200,
-    mountain: 'M1444 993.5C1434 985.9 1410.6 976 1398.3 969.6L1229 883.6C1208.4 873 1187 863.6 1166.9 852.1C1163.5 850.1 1160.2 847.8 1157.3 845.1C1152.2 840.4 1148 834.5 1145.2 828.2C1138.6 813.1 1123.6 759.3 1117.5 739.8L1039.1 487L1012.6 401.4C1008.9 389.4 1005.5 377.2 1001.3 365.3C999.9 361.2 998.1 357.4 995.5 353.8C991.7 348.4 986.6 343.8 980.8 340.6C968.9 334 896.9 312 878.3 305.9C859.3 299.6 823.2 286 805.6 282.3C800 281.1 794.3 280.7 788.6 281.2C780.7 281.9 772.9 284.4 765.9 288.3C752.7 295.7 711.5 332.3 697 344.4C658.9 376 607.9 413.9 577.3 451.4C562.6 469.3 549.8 489 539.5 509.8C523.9 541.2 506 590.3 492.3 624.4L397.4 859.7C385.5 888.7 375.8 921.3 357.9 947.3C352.4 955.2 346.3 962.7 339.5 969.5C330.1 978.9 319.8 987.6 310.1 996.6L251.1 1050.5C181.1 1115.1 110.2 1178.7 40 1244L40 1244A200 200 0 0 0 240 1444L1244 1444A200 200 0 0 0 1444 1244Z',
-    facet: 'M1348.9 1000.9L1348.7 1001.9C1348 1003.4 1347 1003.5 1345.6 1003.9C1344.6 1004.2 978.3 949.9 950.3 943.6C936.1 940.4 922.3 935.2 909.5 928.3C896.1 921.1 883.6 911.9 872.8 901.2C857.9 886.5 846 868.7 833.3 852.2L787 792.2C773.6 774.9 759.1 758.1 750.1 738C742.9 722 738.8 704.4 738.1 686.8C737.2 662.8 742.8 636.4 745.8 612.4L758.7 510.5C761.5 488.1 774.3 374.3 777.9 362.1C779.8 355.7 783.5 350 788.6 345.7C794.4 340.7 801.8 337.8 809.4 337.6L812.4 337.7L820.2 339C844.7 345.9 881.4 359.6 906.7 368.3C921.3 373.3 945.5 379.9 958.5 385.8C960.6 386.8 962.5 388 964.1 389.8C965.7 391.6 966.5 393.7 967.3 395.9C972 408.9 975.2 422.7 979.1 436L1001.4 511.4L1076.6 766.2L1094.7 827.3C1097.3 836.5 1099.6 846 1103 854.9C1105.9 862.4 1110.2 869.3 1115.6 875.1C1119.7 879.5 1124.5 883.3 1129.6 886.3C1152.1 899.5 1176.4 910 1199.6 921.9L1335.3 990.9C1338.2 992.4 1346.6 995.6 1348.2 998.1C1348.9 999.1 1348.6 999.9 1348.9 1000.9Z'
+    size: 635,
+    cx: 317.5,
+    cy: 329.5,
+    outer: 'M574.5,644.6C608.5,634.3 630.6,608.0 634.0,573.9C634.7,567.0 635.0,482.7 634.8,322.5L634.5,81.5L632.3,73.5C623.6,42.7 598.5,19.1 568.9,14.0C564.4,13.2 491.0,13.0 313.5,13.2L64.5,13.5L57.5,15.8C26.5,26.2 5.9,50.1 1.1,80.8C-0.7,92.2 -0.4,571.1 1.4,581.0C7.1,613.0 32.0,638.4 64.5,645.3C76.3,647.9 566.0,647.2 574.5,644.6Z',
+    sky: 'M591.0,364.6C533.0,305.2 517.4,289.3 516.0,288.4C515.2,287.9 505.2,287.3 493.9,287.0L473.3,286.5L460.4,275.1C342.5,170.8 346.4,174.1 341.7,174.0C337.6,174.0 336.7,174.6 312.6,194.4C300.4,204.4 275.4,224.9 257.0,240.0C238.6,255.1 211.8,277.1 197.5,288.8C183.2,300.6 170.2,310.8 168.6,311.7C163.9,314.1 160.4,312.6 144.6,301.5C129.1,290.5 126.7,289.4 122.5,290.4C120.1,291.0 102.6,305.3 46.5,352.8L20.5,374.8L20.2,232.4C20.0,73.3 19.6,82.3 27.0,67.3C36.8,47.4 55.7,35.1 79.5,32.9C85.4,32.3 186.2,32.1 325.0,32.2C546.3,32.5 560.9,32.6 566.5,34.3C589.5,41.0 605.8,57.0 612.6,79.6C614.3,85.1 614.5,94.5 614.7,236.8C614.9,319.9 614.7,387.9 614.3,387.9C613.8,387.8 603.4,377.3 591.0,364.6Z',
+    facet: 'M242.0,479.9C242.0,479.2 248.5,468.1 256.4,455.1C341.9,314.4 339.8,318.1 338.6,309.3C337.3,299.4 332.1,293.6 317.8,286.0C303.5,278.4 299.2,272.3 302.2,263.7C304.4,257.4 342.4,192.1 344.2,191.5C347.0,190.5 340.2,184.6 424.9,261.4C457.8,291.1 455.8,288.8 451.8,293.4C448.1,297.5 243.7,481.0 242.8,481.0C242.4,481.0 242.0,480.5 242.0,479.9Z'
   };
 
   // Category icons (24x24 stroke paths) in category order, from assets/content/data.json.
@@ -38,7 +38,9 @@
     { id: 'technology', icon: 'cpu', paths: ['M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z'] },
     { id: 'human-capital', icon: 'users', paths: ['M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z'] },
     { id: 'hospitality', icon: 'concierge-bell', paths: ['M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z'] },
-    { id: 'investment', icon: 'trending-up', paths: ['M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z'] }
+    { id: 'investment', icon: 'trending-up', paths: ['M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z'] },
+    { id: 'organization', icon: 'heart', paths: ['M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'] },
+    { id: 'founder', icon: 'user', paths: ['M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'] }
   ];
 
   /* ------------------------------------------------------------------ */
@@ -233,7 +235,7 @@
     g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.fillStyle = grd; g.fill();
     // brass hairline
     g.lineWidth = px * 0.012;
-    g.strokeStyle = dark ? 'rgba(201,169,110,0.95)' : 'rgba(168,139,90,0.75)';
+    g.strokeStyle = dark ? 'rgba(242, 239, 232,0.95)' : 'rgba(30, 45, 45,0.75)';
     g.beginPath(); g.arc(c, c, R - px * 0.012, 0, Math.PI * 2); g.stroke();
     // inner top highlight
     g.lineWidth = px * 0.008; g.strokeStyle = 'rgba(255,255,255,0.9)';
@@ -265,13 +267,16 @@
         'varying vec3 vDir;',
         'void main(){',
         '  float y = vDir.y;',
-        '  vec3 top = vec3(0.92,0.92,0.90);',
-        '  vec3 hor = vec3(0.42,0.41,0.38);',
-        '  vec3 bot = vec3(0.05,0.06,0.06);',
-        '  vec3 c = y > 0.0 ? mix(hor, top, smoothstep(0.0, 0.9, y)) : mix(hor, bot, smoothstep(0.0, 0.55, -y));',
-        // keep the direction the flat faces mirror (toward the viewer) calm and dim
-        '  float front = smoothstep(0.55, 1.0, vDir.z);',
-        '  c *= mix(1.0, 0.45, front);',
+        '  vec3 top = vec3(0.16,0.42,0.88);',
+        '  vec3 mid = vec3(0.52,0.73,0.97);',
+        '  vec3 hor = vec3(0.96,0.92,0.84);',
+        '  vec3 bot = vec3(0.14,0.26,0.44);',
+        '  vec3 c = y > 0.0 ? mix(hor, mix(mid, top, smoothstep(0.35,0.95,y)), smoothstep(0.0,0.4,y)) : mix(hor, bot, smoothstep(0.0,0.42,-y));',
+        // soft cloud banks so the metal picks up white shapes as it turns
+        '  float cl = smoothstep(0.55,1.0, sin(vDir.x*5.0+1.3)*sin(vDir.y*7.0+vDir.z*3.0)*0.5+0.5);',
+        '  c = mix(c, vec3(1.0), cl*0.22*smoothstep(-0.1,0.45,y));',
+        '  float front = smoothstep(0.6,1.0,vDir.z);',
+        '  c *= mix(1.0,0.9,front);',
         '  gl_FragColor = vec4(c, 1.0);',
         '  #include <encodings_fragment>',
         '}'
@@ -310,7 +315,7 @@
     var pointer = opts.pointer || null;
     var disposeList = [];
     function track(o) { disposeList.push(o); return o; }
-    function toWorld(p) { return new THREE.Vector2((p[0] - LOGO.size / 2) * S, (LOGO.size / 2 - p[1]) * S); }
+    function toWorld(p) { return new THREE.Vector2((p[0] - LOGO.cx) * S, (LOGO.cy - p[1]) * S); }
 
     var group = new THREE.Group();
     group.name = 'SindyanHero3D';
@@ -328,61 +333,61 @@
     var envMap = envRT ? envRT.texture : null;
 
     /* ---------- materials ---------- */
+    // slab = the polished chrome frame and mountain; mountain = the glass face behind it (names kept from earlier rounds)
     var M = {
-      slab: track(new THREE.MeshPhysicalMaterial({ color: 0x1E2D2D, roughness: 0.46, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.2, envMap: envMap, envMapIntensity: 1.0 })),
-      facet: track(new THREE.MeshPhysicalMaterial({ color: 0x15201F, roughness: 0.72, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.5, envMap: envMap, envMapIntensity: 0.6 })),
-      ring: track(new THREE.MeshPhysicalMaterial({ color: 0x31413F, roughness: 0.3, metalness: 0.35, clearcoat: 1.0, clearcoatRoughness: 0.12, envMap: envMap, envMapIntensity: 1.2 })),
-      mountain: track(new THREE.MeshPhysicalMaterial({ color: 0xEDEAE3, roughness: 0.36, metalness: 0.0, clearcoat: 0.6, clearcoatRoughness: 0.22, envMap: envMap, envMapIntensity: 0.9 }))
+      slab: track(new THREE.MeshPhysicalMaterial({ color: 0xE4E9F0, roughness: 0.14, metalness: 1.0, clearcoat: 0.25, clearcoatRoughness: 0.1, envMap: envMap, envMapIntensity: 1.25 })),
+      facet: track(new THREE.MeshPhysicalMaterial({ color: 0x15201F, roughness: 0.72, metalness: 0.0, envMap: envMap, envMapIntensity: 0.6 })),
+      ring: track(new THREE.MeshPhysicalMaterial({ color: 0x31413F, roughness: 0.3, metalness: 0.35, envMap: envMap, envMapIntensity: 1.2 })),
+      mountain: track(new THREE.MeshPhysicalMaterial({ color: 0xFFF4E6, roughness: 0.06, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.04, envMap: envMap, envMapIntensity: 1.7 }))
     };
+    M.mountain.userData.maxOp = 0.5;
     var logoMats = [M.slab, M.facet, M.ring, M.mountain];
     logoMats.forEach(function (m) { m.transparent = true; m.opacity = 1; m.depthWrite = true; });
+    M.mountain.depthWrite = false;   // glass: never hides what is behind or inside it
 
-    /* ---------- slab ---------- */
-    var SLAB_DEPTH = 4.6, SLAB_BEVEL = 2.2;
-    var slabShape = new THREE.Shape(roundedRectPoints(WIDTH / 2, LOGO.slabRadius * S, 14).map(function (p) { return new THREE.Vector2(p[0], p[1]); }));
-    var slabGeo = track(new THREE.ExtrudeGeometry(slabShape, {
-      depth: SLAB_DEPTH, bevelEnabled: true, bevelThickness: SLAB_BEVEL, bevelSize: SLAB_BEVEL, bevelOffset: -SLAB_BEVEL, bevelSegments: 6, curveSegments: 1
+    /* ---------- plate: the white face behind the frame ---------- */
+    var SLAB_DEPTH = 5.4, SLAB_BEVEL = 2.2;
+    var spin = new THREE.Group(); logo.add(spin);   // drag-to-rotate turns this, about the middle of the logo
+    var outerPts = parsePathToPolylines(LOGO.outer, 7)[0].map(toWorld);
+    var skyPts = parsePathToPolylines(LOGO.sky, 7)[0].map(toWorld);
+    var facetPts = parsePathToPolylines(LOGO.facet, 5)[0].map(toWorld);
+    var slabGeo = track(new THREE.ExtrudeGeometry(new THREE.Shape(outerPts), {
+      depth: SLAB_DEPTH, bevelEnabled: true, bevelThickness: SLAB_BEVEL, bevelSize: SLAB_BEVEL, bevelOffset: -SLAB_BEVEL, bevelSegments: 10, curveSegments: 1
     }));
     slabGeo.translate(0, 0, -(SLAB_DEPTH + SLAB_BEVEL));      // front cap at z = 0
     smoothNormals(THREE, slabGeo, 42);
-    var slab = new THREE.Mesh(slabGeo, M.slab); slab.renderOrder = 10;
-    logo.add(slab);
+    var slab = new THREE.Mesh(slabGeo, M.mountain); slab.renderOrder = 10;
+    spin.add(slab);
 
-    /* ---------- inner ring (raised hairline rim) ---------- */
-    var ringHalf = (LOGO.size / 2 - LOGO.ringInset) * S, ringR = LOGO.ringRadius * S, RW = 0.55;
-    var ringShape = new THREE.Shape(roundedRectPoints(ringHalf + RW, ringR + RW, 18).map(function (p) { return new THREE.Vector2(p[0], p[1]); }));
-    ringShape.holes.push(new THREE.Path(roundedRectPoints(ringHalf - RW, ringR - RW, 18).map(function (p) { return new THREE.Vector2(p[0], p[1]); })));
-    var RING_BEVEL = 0.32;
-    var ringGeo = track(new THREE.ExtrudeGeometry(ringShape, {
-      depth: 0.4, bevelEnabled: true, bevelThickness: RING_BEVEL, bevelSize: RING_BEVEL, bevelOffset: -RING_BEVEL, bevelSegments: 4, curveSegments: 1
-    }));
-    ringGeo.translate(0, 0, -0.35);
-    smoothNormals(THREE, ringGeo, 50);
-    var ring = new THREE.Mesh(ringGeo, M.ring); ring.renderOrder = 11;
-    logo.add(ring);
-
-    /* ---------- mountain (with the facet cut through it) ---------- */
-    var mPolys = parsePathToPolylines(LOGO.mountain, 7);
-    var fPolys = parsePathToPolylines(LOGO.facet, 5);
-    var mountainShape = new THREE.Shape(mPolys[0].map(toWorld));
-    var facetPts = fPolys[0].map(toWorld);
+    /* ---------- frame + mountain: one raised dark piece, sky and bolt cut out ---------- */
+    var mountainShape = new THREE.Shape(outerPts);
+    mountainShape.holes.push(new THREE.Path(skyPts));
     mountainShape.holes.push(new THREE.Path(facetPts));
-    var M_DEPTH = 3.3, M_BEVEL_T = 1.5, M_BEVEL_S = 0.95;
+    var M_DEPTH = 6.2, M_BEVEL_T = 2.5, M_BEVEL_S = 0.95;
     var mountainGeo = track(new THREE.ExtrudeGeometry(mountainShape, {
-      depth: M_DEPTH, bevelEnabled: true, bevelThickness: M_BEVEL_T, bevelSize: M_BEVEL_S, bevelOffset: -M_BEVEL_S, bevelSegments: 6, curveSegments: 1
+      depth: M_DEPTH, bevelEnabled: true, bevelThickness: M_BEVEL_T, bevelSize: M_BEVEL_S, bevelOffset: -M_BEVEL_S, bevelSegments: 12, curveSegments: 1
     }));
     mountainGeo.translate(0, 0, -0.25);
     smoothNormals(THREE, mountainGeo, 46);
-    var mountain = new THREE.Mesh(mountainGeo, M.mountain); mountain.renderOrder = 13;
-    logo.add(mountain);
-
-    // facet floor: a matte cut sitting a hair above the slab face
-    var facetGeo = track(new THREE.ShapeGeometry(new THREE.Shape(facetPts)));
-    facetGeo.translate(0, 0, 0.03);
-    var facet = new THREE.Mesh(facetGeo, M.facet); facet.renderOrder = 12;
-    logo.add(facet);
+    // the flat chrome faces get a slight dome, so the sky above and the dark ground below slide across them like polished metal
+    (function (geo) {
+      var pos = geo.attributes.position, nor = geo.attributes.normal;
+      for (var i = 0; i < nor.count; i++) {
+        var nz = nor.getZ(i);
+        if (nz > 0.8) {
+          var nx = nor.getX(i) + pos.getX(i) * 0.0055, ny = nor.getY(i) + pos.getY(i) * 0.0105;
+          var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+          nor.setXYZ(i, nx / len, ny / len, nz / len);
+        }
+      }
+      nor.needsUpdate = true;
+    })(mountainGeo);
+    var mountain = new THREE.Mesh(mountainGeo, M.slab); mountain.renderOrder = 13;
+    spin.add(mountain);
 
     var MOUNTAIN_TOP = M_DEPTH - 0.25 + M_BEVEL_T;
+    var ZMIN = -(SLAB_DEPTH + SLAB_BEVEL * 2), ZMID = (ZMIN + MOUNTAIN_TOP) / 2;
+    slab.position.z = -ZMID; mountain.position.z = -ZMID; spin.position.z = ZMID;   // front of the glass still sits at z = 0
 
     // soft shadow cast on the page behind the slab (grounds the object)
     var shCv = document.createElement('canvas');
@@ -402,7 +407,7 @@
     var shadow = new THREE.Mesh(track(new THREE.PlaneGeometry(WIDTH * 1.75, WIDTH * 1.75)), shMat);
     shadow.position.set(3, -9, -SLAB_DEPTH - SLAB_BEVEL * 2 - 10);
     shadow.renderOrder = 5;
-    logo.add(shadow);
+    pivot.add(shadow);   // the shadow stays behind the logo while the logo turns
 
     /* ---------- lights ---------- */
     var hemi = new THREE.HemisphereLight(0xFFFFFF, 0x26302D, 0.55);
@@ -420,8 +425,8 @@
     /* ---------- orbits ---------- */
     var orbitDefs = [
       { r: 98, tilt: 66, roll: -24, period: 21, phase: 0.15, icons: [0, 3, 6] },
-      { r: 108, tilt: 70, roll: 38, period: 24, phase: 1.9, icons: [1, 4] },
-      { r: 88, tilt: 62, roll: 96, period: 19, phase: 3.4, icons: [2, 5] }
+      { r: 108, tilt: 70, roll: 38, period: 24, phase: 1.9, icons: [1, 4, 7] },
+      { r: 88, tilt: 62, roll: 96, period: 19, phase: 3.4, icons: [2, 5, 8] }
     ];
     var CHIP = 20.5;
     var chipTex = { light: [], dark: [] };
@@ -520,20 +525,18 @@
       if (dark === isDark) return;
       isDark = dark;
       if (dark) {
-        M.slab.color.set(0x1E2D2D); M.slab.envMapIntensity = 0.8; M.slab.roughness = 0.42;
+        M.slab.color.set(0xD8D3CB); M.slab.envMapIntensity = 1.05; M.slab.roughness = 0.17;
         M.facet.color.set(0x162120);
-        M.ring.color.set(0xB8975C); M.ring.metalness = 0.95; M.ring.roughness = 0.34; M.ring.envMapIntensity = 0.75;
-        M.mountain.color.set(0xE8E9E5); M.mountain.envMapIntensity = 0.5; M.mountain.emissive.set(0x242421);
+        M.mountain.color.set(0xFFE3C2); M.mountain.envMapIntensity = 1.2; M.mountain.emissive.set(0x1C1006); M.mountain.userData.maxOp = 0.4;
         hemi.color.set(0xD9E2E0); hemi.groundColor.set(0x0E1514); hemi.intensity = 0.26;
         key.color.set(0xFFF6EA); key.intensity = 0.62;
         rim.color.set(0xE2C48A); rim.intensity = 0.9;
         fill.intensity = 0.1;
         themeK.line = 0.07; themeK.trail = 0.2;
       } else {
-        M.slab.color.set(0x1E2D2D); M.slab.envMapIntensity = 0.9; M.slab.roughness = 0.44;
+        M.slab.color.set(0xE4E9F0); M.slab.envMapIntensity = 1.25; M.slab.roughness = 0.15;
         M.facet.color.set(0x15201F);
-        M.ring.color.set(0x56645F); M.ring.metalness = 0.6; M.ring.roughness = 0.24; M.ring.envMapIntensity = 1.3;
-        M.mountain.color.set(0xEEF1F0); M.mountain.envMapIntensity = 0.5; M.mountain.emissive.set(0x1C1C1A);
+        M.mountain.color.set(0xFFF4E6); M.mountain.envMapIntensity = 1.7; M.mountain.emissive.set(0x000000); M.mountain.userData.maxOp = 0.5;
         hemi.color.set(0xFFFFFF); hemi.groundColor.set(0x26302D); hemi.intensity = 0.3;
         key.color.set(0xFFF9F2); key.intensity = 0.64;
         rim.color.set(0xDDE7FF); rim.intensity = 0.55;
@@ -541,11 +544,75 @@
         themeK.line = 0.055; themeK.trail = 0.18;
       }
       orbits.forEach(function (o) {
-        o.line.material.uniforms.uColor.value.set(dark ? 0xC9A96E : 0x1E2D2D);
+        o.line.material.uniforms.uColor.value.set(dark ? 0xF2EFE8 : 0x1E2D2D);
         o.chips.forEach(function (sp) { sp.material.map = (dark ? chipTex.dark : chipTex.light)[sp.userData.iconIndex]; sp.material.needsUpdate = true; });
       });
     }
     setTheme(!!opts.dark);
+
+    /* ---------- drag to turn the logo: up to a half turn each way, tilt limited so it never goes upside down ---------- */
+    var drag = { active: false, yaw: 0, pitch: 0, vy: 0, vp: 0, idle: 0, lx: 0, ly: 0, lt: 0, touch: null };
+    var curAppear = 0, camRef = null, hovering = false;
+    var raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    mountain.onBeforeRender = function (r, sc, cam) { camRef = cam; };
+    var canvasEl = renderer && renderer.domElement;
+    function hitLogo(cx, cy) {
+      if (!canvasEl || !camRef || curAppear < 0.88 || !logo.visible) return false;
+      var rc = canvasEl.getBoundingClientRect();
+      if (!rc.width || !rc.height) return false;
+      ndc.set(((cx - rc.left) / rc.width) * 2 - 1, -((cy - rc.top) / rc.height) * 2 + 1);
+      raycaster.setFromCamera(ndc, camRef);
+      return raycaster.intersectObjects([mountain, slab], false).length > 0;
+    }
+    function setCursor(c) { if (canvasEl) canvasEl.style.cursor = c; }
+    function dragBy(dx, dy, ts, yawOnly) {
+      var dts = Math.max(0.008, (ts - drag.lt) / 1000); drag.lt = ts;
+      var ay = dx * 0.012, ap = yawOnly ? 0 : dy * 0.006;
+      drag.yaw += ay; drag.pitch += ap; drag.idle = 0;
+      drag.vy = drag.vy * 0.5 + (ay / dts) * 0.5; drag.vp = drag.vp * 0.5 + (ap / dts) * 0.5;
+    }
+    if (canvasEl && !opts.noDrag) {
+      canvasEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        if (!hitLogo(e.clientX, e.clientY)) return;
+        drag.active = true; drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = e.timeStamp; drag.vy = drag.vp = 0;
+        setCursor('grabbing');
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (drag.active) {
+          dragBy(e.clientX - drag.lx, e.clientY - drag.ly, e.timeStamp, false);
+          drag.lx = e.clientX; drag.ly = e.clientY;
+        } else if (curAppear >= 0.88) {
+          var h = hitLogo(e.clientX, e.clientY);
+          if (h !== hovering) { hovering = h; setCursor(h ? 'grab' : ''); }
+        } else if (hovering) { hovering = false; setCursor(''); }
+      }, { passive: true });
+      var endDrag = function () { if (drag.active) { drag.active = false; setCursor(hovering ? 'grab' : ''); } };
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      // touch: a sideways swipe that starts on the logo turns it; a vertical swipe still scrolls the page
+      canvasEl.addEventListener('touchstart', function (e) {
+        var t0 = e.touches[0];
+        drag.touch = (e.touches.length === 1 && hitLogo(t0.clientX, t0.clientY)) ? { x: t0.clientX, y: t0.clientY, on: false } : null;
+        if (drag.touch) { drag.lt = e.timeStamp; drag.vy = drag.vp = 0; }
+      }, { passive: true });
+      canvasEl.addEventListener('touchmove', function (e) {
+        var d = drag.touch; if (!d) return;
+        var t0 = e.touches[0], dx = t0.clientX - d.x, dy = t0.clientY - d.y;
+        if (!d.on) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          if (Math.abs(dx) < Math.abs(dy) * 1.1) { drag.touch = null; return; }
+          d.on = true; drag.active = true;
+        }
+        e.preventDefault();
+        dragBy(dx, 0, e.timeStamp, true);
+        d.x = t0.clientX; d.y = t0.clientY;
+      }, { passive: false });
+      var endTouch = function () { drag.touch = null; drag.active = false; };
+      canvasEl.addEventListener('touchend', endTouch);
+      canvasEl.addEventListener('touchcancel', endTouch);
+    }
 
     /* ---------- per-frame ---------- */
     var par = { x: 0, y: 0 }, lastT = null;
@@ -559,6 +626,7 @@
       var dt = lastT === null ? 0 : Math.min(0.1, Math.max(0, t - lastT));
       lastT = t;
 
+      curAppear = appear;
       group.visible = appear > 0.001;
       if (!group.visible) return;
 
@@ -575,13 +643,28 @@
       pivot.rotation.y = 0.16 + Math.sin(t * Math.PI * 2 / 14) * 0.07 * motion + par.x * 0.2;
       pivot.rotation.z = Math.sin(t * Math.PI * 2 / 17) * 0.012 * motion;
 
+      // drag-to-rotate: inertia after release, then a slow return to the resting pose
+      if (!drag.active) {
+        if (Math.abs(drag.vy) > 1e-4 || Math.abs(drag.vp) > 1e-4) {
+          drag.yaw += drag.vy * dt; drag.pitch += drag.vp * dt;
+          var fr = Math.exp(-dt * 3.6); drag.vy *= fr; drag.vp *= fr;
+        } else drag.idle += dt;
+        if (drag.idle > 3.2) {
+          var kb = 1 - Math.exp(-dt * 1.4);
+          drag.yaw += (0 - drag.yaw) * kb; drag.pitch += (0 - drag.pitch) * kb;
+        }
+      }
+      drag.yaw = Math.max(-Math.PI, Math.min(Math.PI, drag.yaw));
+      drag.pitch = Math.max(-0.5, Math.min(0.5, drag.pitch));
+      spin.rotation.y = drag.yaw; spin.rotation.x = drag.pitch;
+
       // entrance: logo first, orbits slightly after
       var la = easeOutCubic(range(appear, 0.0, 0.62));
       var ls = lerp(0.85, 1, easeOutQuint(range(appear, 0.0, 0.7)));
       logo.scale.setScalar(ls);
       logo.position.z = lerp(-26, 0, easeOutCubic(range(appear, 0, 0.75)));
       logo.rotation.y = lerp(-0.32, 0, easeInOut(range(appear, 0, 0.8)));
-      logoMats.forEach(function (m) { m.opacity = la; });
+      logoMats.forEach(function (m) { m.opacity = la * (m.userData.maxOp || 1); });
       shMat.opacity = la * (isDark ? 0.5 : 0.24);
       logo.visible = la > 0.001;
 
@@ -656,9 +739,10 @@
       // extras for tuning
       icons: ICONS.map(function (i) { return i.id; }),
       logoTopZ: MOUNTAIN_TOP,
-      setReducedMotion: function (v) { reduced = !!v; }
+      setReducedMotion: function (v) { reduced = !!v; },
+      isDragging: function () { return drag.active; }
     };
   }
 
-  window.SindyanHero3D = { create: create, LOGO_PATHS: { mountain: LOGO.mountain, facet: LOGO.facet } };
+  window.SindyanHero3D = { create: create, LOGO_PATHS: { outer: LOGO.outer, sky: LOGO.sky, facet: LOGO.facet } };
 })();

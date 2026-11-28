@@ -10,8 +10,8 @@
   --card: #FFFFFF;
   --card-soft: #EFECE4;
   --line: rgba(30, 45, 45, .12);
-  --brass: #A88B5A;
-  --brass-ink: #7D6640;   /* brass for small label text: AA on ivory and white */
+  --brass: #1E2D2D;
+  --brass-ink: #5E6B69;   /* brass for small label text: AA on ivory and white */
   --sky-top: #BBD5E6;
   --sky-mid: #D9E7EE;
   --cloud: rgba(255, 255, 255, .9);
@@ -28,8 +28,8 @@ html.dark {
   --card: #121C1B;
   --card-soft: #182322;
   --line: rgba(242, 239, 232, .12);
-  --brass: #C9A96E;
-  --brass-ink: #C9A96E;
+  --brass: #F2EFE8;
+  --brass-ink: #A3ADA9;
   --sky-top: #0C1B24;
   --sky-mid: #0F1F22;
   --cloud: rgba(150, 185, 195, .10);
@@ -59,8 +59,8 @@ body.pg {
 :where(.pg) :where(a) { color: inherit; text-decoration: none; }
 :where(.pg) :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
 :where(.pg) :where(img) { display: block; max-width: 100%; }
-:where(.pg main, .pg-foot) :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
-::selection { background: rgba(168, 139, 90, .28); }
+:where(.pg main, .pg-foot) :focus-visible { outline: 2px solid var(--focus, #2E6FDB); outline-offset: 3px; }
+::selection { background: rgba(30, 45, 45, .28); }
 
 /* -------------------------------------------------------------- reveals */
 html.js .rv {
@@ -219,7 +219,7 @@ html.dark .pg-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
 .pg-card:hover {
   translate: 0 -6px;
   box-shadow: var(--lift);
-  border-color: rgba(168, 139, 90, .45);
+  border-color: rgba(30, 45, 45, .45);
 }
 .pg-card__n {
   font: 600 .72rem/1 "Inter", sans-serif;
@@ -345,10 +345,10 @@ html.dark .pg-sector:hover { background: var(--card-soft); }
   transform: translate(-50%, -50%);
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(168, 139, 90, .14), transparent);
+  background: radial-gradient(closest-side, rgba(30, 45, 45, .14), transparent);
   pointer-events: none;
 }
-html.dark .pg-close__glow { background: radial-gradient(closest-side, rgba(201, 169, 110, .10), transparent); }
+html.dark .pg-close__glow { background: radial-gradient(closest-side, rgba(242, 239, 232, .10), transparent); }
 .pg-close__t {
   margin-top: 24px;
   font-family: "Inter", "Inter", sans-serif;

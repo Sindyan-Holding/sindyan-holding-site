@@ -31,7 +31,7 @@ html.preview-categories-mode .section_zerofluff {
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sindyan Holding — 21 platforms, 7 sectors</title>
+    <title>Sindyan Holding</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -2497,10 +2497,10 @@ html.preview-categories-mode .section_zerofluff {
         /* ================================================================== */
         /* Round 7: royal, editorial: ivory paper, logo green-black ink, brass */
         /* ================================================================== */
-        :root { --page: #F7F5F0; --haze: #F7F5F0; --ink: #1E2D2D; --ink-soft: #5E6B69; --card: #FFFFFF; --card-soft: #EFECE4; --line: rgba(30, 45, 45, 0.12); --brass: #A88B5A; --accent: #1E2D2D; --hero-em: #5E6B69;
-            --sec1-color: #9A7B4F; --sec2-color: #2F5D8A; --sec3-color: #B4583A; --sec4-color: #2C7A7B; --sec5-color: #3D7A4F; --sec6-color: #7A4A6E; --sec7-color: #23544A; }
-        html.dark { --page: #0B1312; --haze: #0B1312; --ink: #F2EFE8; --ink-soft: #A3ADA9; --card: #121C1B; --card-soft: #182322; --line: rgba(242, 239, 232, 0.12); --brass: #C9A96E; --accent: #F2EFE8; --hero-em: #A3ADA9;
-            --sec1-color: #C8A675; --sec2-color: #7FA7D1; --sec3-color: #DE8A6C; --sec4-color: #6FB7B5; --sec5-color: #7DBB8E; --sec6-color: #C08BB3; --sec7-color: #79B3A3; }
+        :root { --page: #F7F5F0; --haze: #F7F5F0; --ink: #1E2D2D; --ink-soft: #5E6B69; --card: #FFFFFF; --card-soft: #EFECE4; --line: rgba(30, 45, 45, 0.12); --brass: #1E2D2D; --accent: #1E2D2D; --hero-em: #5E6B69;
+            --sec1-color: #9A7B4F; --sec2-color: #2F5D8A; --sec3-color: #B4583A; --sec4-color: #2C7A7B; --sec5-color: #3D7A4F; --sec6-color: #7A4A6E; --sec7-color: #23544A; --sec8-color: #4F63A8; --sec9-color: #8A4747; }
+        html.dark { --page: #0B1312; --haze: #0B1312; --ink: #F2EFE8; --ink-soft: #A3ADA9; --card: #121C1B; --card-soft: #182322; --line: rgba(242, 239, 232, 0.12); --brass: #F2EFE8; --accent: #F2EFE8; --hero-em: #A3ADA9;
+            --sec1-color: #C8A675; --sec2-color: #7FA7D1; --sec3-color: #DE8A6C; --sec4-color: #6FB7B5; --sec5-color: #7DBB8E; --sec6-color: #C08BB3; --sec7-color: #79B3A3; --sec8-color: #8FA0DB; --sec9-color: #CF8F8F; }
         body { background: var(--page); }
         .hero-section-wrapper { height: 345vh; background: var(--page); }
         /* the sky melts into the ivory page instead of ending on an edge */
@@ -2522,7 +2522,7 @@ html.preview-categories-mode .section_zerofluff {
         @keyframes slogIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
         .slog__close { all: unset; position: absolute; top: 1rem; right: 1rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ink-soft); }
         .slog__close:hover { background: var(--card-soft); color: var(--ink); }
-        .slog__mark { width: 44px; height: 44px; border-radius: 12px; }
+        .slog__mark { width: auto; height: 46px; align-self: flex-start; }
         .slog__title { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.035em; }
         .slog__sub { margin: -0.4rem 0 0.3rem; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
         .slog__field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
@@ -2543,10 +2543,18 @@ html.preview-categories-mode .section_zerofluff {
     <script src="assets/js/sindyan-hero3d.js"></script>
     <script src="assets/js/i18n.js"></script>
     <link rel="stylesheet" href="assets/css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
     <link rel="stylesheet" href="assets/css/round8.css">
     <link rel="stylesheet" href="assets/css/footer.css">
     <link rel="stylesheet" href="assets/css/theme.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/round12.css">
+    <link rel="stylesheet" href="assets/css/round14.css">
+    <link rel="stylesheet" href="assets/css/round18.css">
+    <link rel="stylesheet" href="assets/css/round24.css">
+    <link rel="stylesheet" href="assets/css/round25.css">
+    <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
 
@@ -2564,21 +2572,23 @@ html.preview-categories-mode .section_zerofluff {
   <div class="snav__bar">
     <div class="snav__left">
       <a class="snav__logo" href="#hero-fold" aria-label="Sindyan Holding, back to top">
-        <img src="assets/brand/sindyan-logo.png" width="40" height="40" alt="">
+        <img class="lg lg--dark" src="assets/brand/sindyan-mark.svg" width="40" height="40" alt=""><img class="lg lg--light" src="assets/brand/sindyan-mark-light.svg" width="40" height="40" alt="">
       </a>
     </div>
 
     <nav class="snav__links" aria-label="Primary">
       <span class="snav__hl" aria-hidden="true"></span>
       <a class="snav__link" href="about.html"><span data-copy="nav.about">About</span></a>
-      <button class="snav__link snav__trigger" id="snav-sectors" type="button" aria-expanded="false" aria-controls="snav-mega"><span data-copy="nav.sectors">Sectors</span> <svg class="snav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
-      <a class="snav__link" href="csr.html"><span data-copy="nav.csr">CSR</span></a>
+      <button class="snav__link snav__trigger" id="snav-sectors" type="button" aria-expanded="false" aria-controls="snav-mega"><span data-copy="nav.sectors">Categories</span> <svg class="snav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <a class="snav__link" href="foundation.html"><span data-copy="nav.foundation">Foundation</span></a>
+      <a class="snav__link" href="team.html"><span data-copy="nav.team">Team</span></a>
+      <a class="snav__link" href="founder.html"><span data-copy="nav.founder">Founder</span></a>
     </nav>
 
     <div class="snav__right">
       <button class="snav__lang snav__mag" type="button" data-lang-toggle lang="ar" aria-label="Switch to Arabic">العربية</button>
       <button class="snav__icon-btn snav__mag" id="snav-theme" type="button" data-snav-theme aria-label="Switch to dark mode" aria-pressed="false"><svg class="snav__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="snav__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
-      <button class="snav__login snav__mag" type="button" data-snav-login id="snav-login"><span>Log in</span><svg class="snav__login-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
+      <button class="snav__login snav__mag" type="button" data-snav-login id="snav-login"><span data-copy="nav.login">Sign in</span><svg class="snav__login-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
       <button class="snav__user snav__mag" type="button" data-snav-user hidden aria-label="Your account"><span class="snav__avatar" aria-hidden="true">S</span><span class="snav__user-name"></span></button>
       <button class="snav__burger" id="snav-burger" type="button" aria-expanded="false" aria-controls="snav-sheet" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -2586,43 +2596,53 @@ html.preview-categories-mode .section_zerofluff {
 
   <div class="snav__mega" id="snav-mega" role="region" aria-labelledby="snav-sectors">
     <div class="snav__mega-list">
-      <p class="snav__eyebrow"><span>Our sectors</span><span class="snav__eyebrow-n">07</span></p>
+      <p class="snav__eyebrow"><span data-copy="nav.menuTitle">Our categories</span></p>
       <div class="snav__items-wrap">
         <span class="snav__list-hl" aria-hidden="true"></span>
         <ul class="snav__items">
-          <li><a class="snav__item is-active" href="#sector-manufacturing" data-idx="0" data-short="Goods for the home and wardrobe">
+          <li><a class="snav__item is-active" href="#sector-manufacturing" data-idx="0" data-short="Industrial equipment and parking">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 21V10.5l6 3.2V10.5l6 3.2V3h5v18H2Z M4.5 16h2.5v2.5H4.5Z M9.5 16H12v2.5H9.5Z M15.25 16h2.5v2.5h-2.5Z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Manufacturing &amp; Distribution</span><span class="snav__item-sub">Goods for the home and wardrobe</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Manufacturing &amp; Distribution</span><span class="snav__item-sub">Industrial equipment and parking</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
-          <li><a class="snav__item" href="#sector-education" data-idx="1" data-short="Learning and professional training">
+          <li><a class="snav__item" href="#sector-education" data-idx="1" data-short="Training and learning">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Education &amp; Professional Training</span><span class="snav__item-sub">Learning and professional training</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Education &amp; Professional Training</span><span class="snav__item-sub">Training and learning</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
-          <li><a class="snav__item" href="#sector-entrepreneurship" data-idx="2" data-short="Ideas into ventures">
+          <li><a class="snav__item" href="#sector-entrepreneurship" data-idx="2" data-short="Ideas, capital and startups">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 2.5c2.9 2.3 4.4 5.6 4.4 9.6V16H7.6v-3.9c0-4 1.5-7.3 4.4-9.6Z M12 7.2a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 1 0 0-3.8Z M7.6 11.6 4.6 14.8V19l3-1.8Z M16.4 11.6l3 3.2V19l-3-1.8Z M9.8 17.2h4.4L12 21.8Z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Entrepreneurship</span><span class="snav__item-sub">Ideas into ventures</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Entrepreneurship</span><span class="snav__item-sub">Ideas, capital and startups</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
-          <li><a class="snav__item" href="#sector-technology" data-idx="3" data-short="Software, mobility and voice">
+          <li><a class="snav__item" href="#sector-technology" data-idx="3" data-short="Admissions, research and records">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Advanced Solutions &amp; Technology</span><span class="snav__item-sub">Software, mobility and voice</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Advanced Solutions &amp; Technology</span><span class="snav__item-sub">Admissions, research and records</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
-          <li><a class="snav__item" href="#sector-human-capital" data-idx="4" data-short="People, work and community">
+          <li><a class="snav__item" href="#sector-human-capital" data-idx="4" data-short="Networks, jobs and creators">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Business &amp; Human Capital Empowerment</span><span class="snav__item-sub">People, work and community</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Business &amp; Human Capital Empowerment</span><span class="snav__item-sub">Networks, jobs and creators</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
-          <li><a class="snav__item" href="#sector-hospitality" data-idx="5" data-short="Expos, heritage and gratitude">
+          <li><a class="snav__item" href="#sector-hospitality" data-idx="5" data-short="Hotel and coffee">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Hospitality &amp; Entertainment</span><span class="snav__item-sub">Expos, heritage and gratitude</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Hospitality &amp; Entertainment</span><span class="snav__item-sub">Hotel and coffee</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
-          <li><a class="snav__item" href="#sector-investment" data-idx="6" data-short="Governance and long-term capital">
+          <li><a class="snav__item" href="#sector-investment" data-idx="6" data-short="Property and trade">
             <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span>
-            <span class="snav__item-text"><span class="snav__item-title">Investment &amp; Trading</span><span class="snav__item-sub">Governance and long-term capital</span></span>
+            <span class="snav__item-text"><span class="snav__item-title">Investment &amp; Trading</span><span class="snav__item-sub">Property and trade</span></span>
+            <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a></li>
+          <li><a class="snav__item" href="#sector-organization" data-idx="7" data-short="Community and public service">
+            <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+            <span class="snav__item-text"><span class="snav__item-title">Sindyan Organization</span><span class="snav__item-sub">Community and public service</span></span>
+            <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a></li>
+          <li><a class="snav__item" href="#sector-founder" data-idx="8" data-short="Books, ideas and initiatives">
+            <span class="snav__item-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+            <span class="snav__item-text"><span class="snav__item-title">The Founder</span><span class="snav__item-sub">Books, ideas and initiatives</span></span>
             <svg class="snav__item-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a></li>
         </ul>
@@ -2637,47 +2657,59 @@ html.preview-categories-mode .section_zerofluff {
           <img class="snav__shot" data-idx="4" data-src="https://images.unsplash.com/photo-1593526613712-7b4b9a707330?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" decoding="async">
           <img class="snav__shot" data-idx="5" data-src="https://images.unsplash.com/photo-1558985040-ed4d5029dd50?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" decoding="async">
           <img class="snav__shot" data-idx="6" data-src="https://images.unsplash.com/photo-1763196211159-b8001f89c0b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" decoding="async">
+          <img class="snav__shot" data-idx="7" data-src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" decoding="async">
+          <img class="snav__shot" data-idx="8" data-src="https://images.unsplash.com/photo-1749661368537-729b6de42864?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" decoding="async">
       </div>
       <div class="snav__caps">
           <div class="snav__cap is-active" data-idx="0">
-            <p class="snav__cap-meta"><span>01</span><span>2 platforms</span></p>
+            <p class="snav__cap-meta"><span>01</span><span data-copy="categories.manufacturing.short">Industrial equipment and parking</span></p>
             <p class="snav__cap-title">Manufacturing &amp; Distribution</p>
-            <p class="snav__cap-desc" title="Balcoona, Dazzledin">Outdoor furniture and a marketplace for jewelry and fashion. We bring physical goods to the people who will live with them.</p>
+            <p class="snav__cap-desc" title="Brüder, Raknty">Companies that supply industrial pumps, valves and fire protection equipment from Cairo, and plan and run smart parking sites.</p>
           </div>
           <div class="snav__cap" data-idx="1">
-            <p class="snav__cap-meta"><span>02</span><span>4 platforms</span></p>
+            <p class="snav__cap-meta"><span>02</span><span data-copy="categories.education.short">Training and learning</span></p>
             <p class="snav__cap-title">Education &amp; Professional Training</p>
-            <p class="snav__cap-desc" title="ArabNoor Academy, Mawrid, Fikrapedia, CFDP UK">Executive diplomas, finance training, academic repositories and an open Arab encyclopedia, helping students, researchers and professionals keep learning.</p>
+            <p class="snav__cap-desc" title="CFDP UK, Youneer, ArabNoor Academy, Speaku">Companies that teach: online courses, diplomas and an MBA, training in factory digitalization, and English modules for different goals.</p>
           </div>
           <div class="snav__cap" data-idx="2">
-            <p class="snav__cap-meta"><span>03</span><span>3 platforms</span></p>
+            <p class="snav__cap-meta"><span>03</span><span data-copy="categories.entrepreneurship.short">Ideas, capital and startups</span></p>
             <p class="snav__cap-title">Entrepreneurship</p>
-            <p class="snav__cap-desc" title="Ideas 100, Startup 100, Naspire">From a first idea to a working business. We help people develop and patent ideas, mentor founders and support young companies.</p>
+            <p class="snav__cap-desc" title="Fikrapedia, Startup 100, Dazzledin">Companies that help new ventures begin: a marketplace for investment ideas, a startup degree and a talent business.</p>
           </div>
           <div class="snav__cap" data-idx="3">
-            <p class="snav__cap-meta"><span>04</span><span>3 platforms</span></p>
+            <p class="snav__cap-meta"><span>04</span><span data-copy="categories.technology.short">Admissions, research and records</span></p>
             <p class="snav__cap-title">Advanced Solutions &amp; Technology</p>
-            <p class="snav__cap-desc" title="Zeyoo App, Raknty, Speaku">Mobile apps, smart parking and real-time voice and chat. We build practical software that makes everyday tasks simpler.</p>
+            <p class="snav__cap-desc" title="Signature Central, Addmission, Researchefy">Software for students and institutions: university admissions, an AI research studio and verified academic records.</p>
           </div>
           <div class="snav__cap" data-idx="4">
-            <p class="snav__cap-meta"><span>05</span><span>4 platforms</span></p>
+            <p class="snav__cap-meta"><span>05</span><span data-copy="categories.human-capital.short">Networks, jobs and creators</span></p>
             <p class="snav__cap-title">Business &amp; Human Capital Empowerment</p>
-            <p class="snav__cap-desc" title="Job 50, Youneer, Signature Central, Sindyan Org">Job matching, youth leadership, philanthropy and community welfare. We help people find work, grow as leaders and support their communities.</p>
+            <p class="snav__cap-desc" title="Kingdom Expo, Job 50, Naspire, Zeyoo App">Companies for people and business: a referral network, a career guide, creator marketing and events.</p>
           </div>
           <div class="snav__cap" data-idx="5">
-            <p class="snav__cap-meta"><span>06</span><span>3 platforms</span></p>
+            <p class="snav__cap-meta"><span>06</span><span data-copy="categories.hospitality.short">Hotel and coffee</span></p>
             <p class="snav__cap-title">Hospitality &amp; Entertainment</p>
-            <p class="snav__cap-desc" title="Kingdom Expo, Bani Jordan, Thank You Jordan">Trade expos, cultural pavilions, heritage work and civic recognition. We bring people together and thank those who serve their communities.</p>
+            <p class="snav__cap-desc" title="Rawaa Hotel, Passcode Coffee">Rawaa Hotel and Passcode Coffee, the group's hospitality businesses.</p>
           </div>
           <div class="snav__cap" data-idx="6">
-            <p class="snav__cap-meta"><span>07</span><span>2 platforms</span></p>
+            <p class="snav__cap-meta"><span>07</span><span data-copy="categories.investment.short">Property and trade</span></p>
             <p class="snav__cap-title">Investment &amp; Trading</p>
-            <p class="snav__cap-desc" title="Sindyan Holding Core, Irbid Charter">The group's own governance, and the Irbid Charter for regional development. We take the long view so every platform grows on steady ground.</p>
+            <p class="snav__cap-desc" title="Balcoona, Mawrid">A property marketplace for buyers and real estate companies, and a business-to-business marketplace for suppliers and sellers.</p>
+          </div>
+          <div class="snav__cap" data-idx="7">
+            <p class="snav__cap-meta"><span>08</span><span data-copy="categories.organization.short">Community and public service</span></p>
+            <p class="snav__cap-title">Sindyan Organization</p>
+            <p class="snav__cap-desc" title="Thank You Jordan, Bani Jordan, Irbid Charter, Ideas 100">The group's community arm: a national thank-you program, a community network, Irbid Charter and an ideas competition.</p>
+          </div>
+          <div class="snav__cap" data-idx="8">
+            <p class="snav__cap-meta"><span>09</span><span data-copy="categories.founder.short">Books, ideas and initiatives</span></p>
+            <p class="snav__cap-title">The Founder</p>
+            <p class="snav__cap-desc" title="Tomorrow and Forever, Thank You Linda, Map for Good, Mateen Ameen">The founder's books and projects, together with his personal site, DrMash.net.</p>
           </div>
       </div>
     </div>
     <div class="snav__mega-foot">
-      <span>21 platforms<i class="snav__dot"></i>7 sectors</span>
+      <span data-copy="nav.megaFoot">The Sindyan group of companies</span>
       <span class="snav__mega-oak" lang="ar">سنديان</span>
     </div>
   </div>
@@ -2685,7 +2717,7 @@ html.preview-categories-mode .section_zerofluff {
   <div class="snav__sheet" id="snav-sheet" role="dialog" aria-modal="true" aria-label="Menu">
     <nav class="snav__sheet-nav" aria-label="Mobile">
       <a class="snav__sheet-link" href="about.html">About</a>
-      <button class="snav__sheet-link snav__acc-btn" type="button" aria-expanded="false" aria-controls="snav-acc">Sectors<span class="snav__plus" aria-hidden="true"></span></button>
+      <button class="snav__sheet-link snav__acc-btn" type="button" aria-expanded="false" aria-controls="snav-acc"><span data-copy="nav.sectors">Categories</span><span class="snav__plus" aria-hidden="true"></span></button>
       <div class="snav__acc" id="snav-acc">
         <div class="snav__acc-inner">
           <ul class="snav__acc-list">
@@ -2696,15 +2728,19 @@ html.preview-categories-mode .section_zerofluff {
             <li><a class="snav__acc-item" href="#sector-human-capital"><span class="snav__acc-num">05</span><span class="snav__acc-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span><span class="snav__acc-name">Business &amp; Human Capital Empowerment</span></a></li>
             <li><a class="snav__acc-item" href="#sector-hospitality"><span class="snav__acc-num">06</span><span class="snav__acc-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z"/></svg></span><span class="snav__acc-name">Hospitality &amp; Entertainment</span></a></li>
             <li><a class="snav__acc-item" href="#sector-investment"><span class="snav__acc-num">07</span><span class="snav__acc-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span><span class="snav__acc-name">Investment &amp; Trading</span></a></li>
+            <li><a class="snav__acc-item" href="#sector-organization"><span class="snav__acc-num">08</span><span class="snav__acc-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><span class="snav__acc-name">Sindyan Organization</span></a></li>
+            <li><a class="snav__acc-item" href="#sector-founder"><span class="snav__acc-num">09</span><span class="snav__acc-icon"><svg class="snav__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span><span class="snav__acc-name">The Founder</span></a></li>
           </ul>
         </div>
       </div>
-      <a class="snav__sheet-link" href="csr.html">CSR</a>
+      <a class="snav__sheet-link" href="foundation.html" data-copy="nav.foundation">Foundation</a>
+      <a class="snav__sheet-link" href="team.html" data-copy="nav.team">Team</a>
+      <a class="snav__sheet-link" href="founder.html" data-copy="nav.founder">Founder</a>
     </nav>
     <div class="snav__sheet-foot">
-      <p class="snav__sheet-meta">21 platforms<i class="snav__dot"></i>7 sectors</p>
+      <p class="snav__sheet-meta"><span data-copy="nav.megaFoot">The Sindyan group of companies</span></p>
       <div class="snav__sheet-actions">
-        <button class="snav__login snav__login--block" type="button" data-snav-login><span>Log in</span><svg class="snav__login-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
+        <button class="snav__login snav__login--block" type="button" data-snav-login><span data-copy="nav.login">Sign in</span><svg class="snav__login-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
         <button class="snav__user snav__user--block" type="button" data-snav-user hidden aria-label="Your account"><span class="snav__avatar" aria-hidden="true">S</span><span class="snav__user-name"></span></button>
         <button class="snav__icon-btn" type="button" data-snav-theme aria-label="Switch to dark mode" aria-pressed="false"><svg class="snav__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="snav__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
       </div>
@@ -2714,7 +2750,7 @@ html.preview-categories-mode .section_zerofluff {
 
     <button id="login-open-btn" hidden aria-hidden="true" tabindex="-1" style="display:none" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--text-color--text-primary)] text-[#ffffff] hover:opacity-90 transition-all shadow-sm">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
-                <span>Login</span>
+                <span>Sign in</span>
             </button>
 
     <!-- 2. HERO — a pale sky: cards float, then gather into one -->
@@ -2725,29 +2761,31 @@ html.preview-categories-mode .section_zerofluff {
             <div class="hero-clouds" aria-hidden="true"><div class="cloud-layer far"></div><div class="cloud-layer near"></div></div>
 
             <!-- 3D orbit: fills the whole viewport so the stacked card lands on the exact centre line -->
-            <div id="webgl-canvas-container" tabindex="0" title="Click a card to open it. Drag to revolve. Scroll to descend."></div>
+            <div id="webgl-canvas-container" tabindex="0" title="Drag the logo to turn it. Scroll to go on."></div>
 
             <div class="hero-top" id="hero-top">
                 <div class="hero-heading-stage">
                     <h1 class="hero-monumental-headline" id="monumental-title" aria-label="Sindyan Holding">
                         <span class="headline-line headline-one">Sindyan <em>Holding</em></span>
                     </h1>
-                    <p class="hero-tagline">Twenty-one platforms, seven sectors. We help each one grow at its own pace.</p>
+                    <p class="hero-tagline">A group of companies working across industry, education, technology, enterprise and hospitality. Rooted like an oak, each one is built to grow patiently and to last.</p>
                 </div>
                 <nav class="category-tab-bar" id="category-tabs" role="tablist">
-                <button class="cat-pill active" data-cat="0" role="tab"><span class="cat-dot" style="background:var(--ink-soft)"></span><span>All</span><span class="text-[10px] opacity-70">(21)</span></button>
-                <button class="cat-pill" data-cat="1" role="tab"><span class="cat-dot" style="background:var(--sec1-color)"></span><span>Manufacturing</span><span class="text-[10px] opacity-70">(2)</span></button>
-                <button class="cat-pill" data-cat="2" role="tab"><span class="cat-dot" style="background:var(--sec2-color)"></span><span>Education</span><span class="text-[10px] opacity-70">(4)</span></button>
-                <button class="cat-pill" data-cat="3" role="tab"><span class="cat-dot" style="background:var(--sec3-color)"></span><span>Entrepreneurship</span><span class="text-[10px] opacity-70">(3)</span></button>
-                <button class="cat-pill" data-cat="4" role="tab"><span class="cat-dot" style="background:var(--sec4-color)"></span><span>Technology</span><span class="text-[10px] opacity-70">(3)</span></button>
-                <button class="cat-pill" data-cat="5" role="tab"><span class="cat-dot" style="background:var(--sec5-color)"></span><span>Human Capital</span><span class="text-[10px] opacity-70">(4)</span></button>
-                <button class="cat-pill" data-cat="6" role="tab"><span class="cat-dot" style="background:var(--sec6-color)"></span><span>Hospitality</span><span class="text-[10px] opacity-70">(3)</span></button>
-                <button class="cat-pill" data-cat="7" role="tab"><span class="cat-dot" style="background:var(--sec7-color)"></span><span>Investment</span><span class="text-[10px] opacity-70">(2)</span></button>
+                <button class="cat-pill active" data-cat="0" role="tab"><span class="cat-dot" style="background:var(--ink-soft)"></span><span>All</span></button>
+                <button class="cat-pill" data-cat="1" role="tab"><span class="cat-dot" style="background:var(--sec1-color)"></span><span>Manufacturing</span></button>
+                <button class="cat-pill" data-cat="2" role="tab"><span class="cat-dot" style="background:var(--sec2-color)"></span><span>Education</span></button>
+                <button class="cat-pill" data-cat="3" role="tab"><span class="cat-dot" style="background:var(--sec3-color)"></span><span>Entrepreneurship</span></button>
+                <button class="cat-pill" data-cat="4" role="tab"><span class="cat-dot" style="background:var(--sec4-color)"></span><span>Technology</span></button>
+                <button class="cat-pill" data-cat="5" role="tab"><span class="cat-dot" style="background:var(--sec5-color)"></span><span>Human Capital</span></button>
+                <button class="cat-pill" data-cat="6" role="tab"><span class="cat-dot" style="background:var(--sec6-color)"></span><span>Hospitality</span></button>
+                <button class="cat-pill" data-cat="7" role="tab"><span class="cat-dot" style="background:var(--sec7-color)"></span><span>Investment</span></button>
+                <button class="cat-pill" data-cat="8" role="tab"><span class="cat-dot" style="background:var(--sec8-color)"></span><span>Organization</span></button>
+                <button class="cat-pill" data-cat="9" role="tab"><span class="cat-dot" style="background:var(--sec9-color)"></span><span>Founder</span></button>
             </nav>
             </div>
 
-            <div class="hero-caption" id="hero-caption-stack" aria-hidden="true"><span>Seven sectors, grown from one root.</span></div>
-            <div class="scroll-cue" id="scroll-cue" aria-hidden="true"><span>Scroll to explore</span><i></i></div>
+            <div class="hero-caption" id="hero-caption-stack" aria-hidden="true"><span>Many companies, one root.</span><small class="hero-drag-hint" data-copy="hero.dragHint">Drag the logo to turn it</small></div>
+            <div class="scroll-cue" id="scroll-cue" aria-hidden="true"><span>Scroll down to the roots</span><i></i></div>
         </div>
     </section>
 
@@ -2762,10 +2800,10 @@ html.preview-categories-mode .section_zerofluff {
 <section class="ssx" id="sectors" aria-labelledby="ssx-title">
   <div class="ssx-pin">
     <header class="ssx-head">
-      <p class="ssx-eyebrow" data-copy="sectors.eyebrow">Sectors</p>
-      <h2 class="ssx-title" id="ssx-title" data-copy="sectors.title">Where our platforms <em>take root</em></h2>
-      <p class="ssx-sub ssx-sub--ring" data-copy="sectors.sub">Scroll to browse the sectors. Pause or click to open one.</p>
-      <p class="ssx-sub ssx-sub--static" data-copy="sectors.subStatic">Choose a sector to see its platforms.</p>
+      <p class="ssx-eyebrow" data-copy="sectors.eyebrow">Categories</p>
+      <h2 class="ssx-title" id="ssx-title" data-copy="sectors.title">Where our companies <em>take root</em></h2>
+      <p class="ssx-sub ssx-sub--ring" data-copy="sectors.sub">Each category is its own ground. Scroll to browse, pause to open one.</p>
+      <p class="ssx-sub ssx-sub--static" data-copy="sectors.subStatic">Each category is its own ground. Choose one to see its companies.</p>
     </header>
     <div class="ssx-stage">
       <div class="ssx-ring">
@@ -2780,9 +2818,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Manufacturing &amp; Distribution</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">2 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.manufacturing.short">Industrial equipment and parking</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -2790,31 +2828,31 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1504383633899-a17806f7e9ad?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 01 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 21V10.5l6 3.2V10.5l6 3.2V3h5v18H2Z M4.5 16h2.5v2.5H4.5Z M9.5 16H12v2.5H9.5Z M15.25 16h2.5v2.5h-2.5Z"/></svg></span>2 platforms</span>
+                <span class="ssx-d-label">Category 01</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 21V10.5l6 3.2V10.5l6 3.2V3h5v18H2Z M4.5 16h2.5v2.5H4.5Z M9.5 16H12v2.5H9.5Z M15.25 16h2.5v2.5h-2.5Z"/></svg></span><span data-copy="categories.manufacturing.short">Industrial equipment and parking</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Manufacturing &amp; Distribution</h3>
-            <p class="ssx-d-brief" data-copy="categories.manufacturing.brief">Outdoor furniture and a marketplace for jewelry and fashion. We bring physical goods to the people who will live with them.</p>
+            <p class="ssx-d-brief" data-copy="categories.manufacturing.brief">Companies that supply industrial pumps, valves and fire protection equipment from Cairo, and plan and run smart parking sites.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
-              <p data-copy="categories.manufacturing.mandate">Offer goods that are well made, honestly described and worth keeping.</p>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.manufacturing.mandate">Supply dependable equipment and keep it running well.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n2" aria-label="Manufacturing &amp; Distribution platforms">
-            <li class="ssx-plat" data-platform="balcoona"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n2" aria-label="Manufacturing &amp; Distribution companies">
+            <li class="ssx-plat" data-platform="brudertc"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=balcoona" data-platform="balcoona">Balcoona</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.balcoona.tagline">Outdoor furniture for the home</p>
-              <p class="ssx-plat-desc" data-copy="platforms.balcoona.desc">A direct-to-consumer brand of architectural garden furniture and pieces for the modern home.</p>
-              <a class="ssx-plat-link" href="platform.html?id=balcoona"><span>balcoona.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=brudertc" data-platform="brudertc">Brüder</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.brudertc.tagline">Industrial pumps, valves and fire protection</p>
+              <p class="ssx-plat-desc" data-copy="platforms.brudertc.desc">Supplies industrial pumps, valves, flow meters and fire pumps from Cairo.</p>
+              <a class="ssx-plat-link" href="platform.html?id=brudertc"><span>brudertc.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="dazzledin"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="raknty"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">02</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=dazzledin" data-platform="dazzledin">Dazzledin</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.dazzledin.tagline">Bespoke jewelry and luxury fashion</p>
-              <p class="ssx-plat-desc" data-copy="platforms.dazzledin.desc">An online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces from around the world.</p>
-              <a class="ssx-plat-link" href="platform.html?id=dazzledin"><span>dazzledin.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=raknty" data-platform="raknty">Raknty</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.raknty.tagline">Smart parking and urban mobility</p>
+              <p class="ssx-plat-desc" data-copy="platforms.raknty.desc">Plans, builds and runs smart parking, with an app for bookings and payment.</p>
+              <a class="ssx-plat-link" href="platform.html?id=raknty"><span>raknty.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -2830,9 +2868,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Education &amp; Professional Training</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">4 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.education.short">Training and learning</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -2840,45 +2878,45 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1591951425600-d09958978584?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 02 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>4 platforms</span>
+                <span class="ssx-d-label">Category 02</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span><span data-copy="categories.education.short">Training and learning</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Education &amp; Professional Training</h3>
-            <p class="ssx-d-brief" data-copy="categories.education.brief">Executive diplomas, finance training, academic repositories and an open Arab encyclopedia, helping students, researchers and professionals keep learning.</p>
+            <p class="ssx-d-brief" data-copy="categories.education.brief">Companies that teach: online courses, diplomas and an MBA, training in factory digitalization, and English modules for different goals.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
-              <p data-copy="categories.education.mandate">Keep knowledge accurate, open and useful to the people who need it.</p>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.education.mandate">Keep learning practical, clear and within reach.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n4" aria-label="Education &amp; Professional Training platforms">
-            <li class="ssx-plat" data-platform="arabnoor"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n4" aria-label="Education &amp; Professional Training companies">
+            <li class="ssx-plat" data-platform="cfdp"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=cfdp" data-platform="cfdp">CFDP UK</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.cfdp.tagline">Digital transformation for factories</p>
+              <p class="ssx-plat-desc" data-copy="platforms.cfdp.desc">Online training in digital transformation for factories and exporters.</p>
+              <a class="ssx-plat-link" href="platform.html?id=cfdp"><span>cfdp.co.uk</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="youneer"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">02</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=youneer" data-platform="youneer">Youneer</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.youneer.tagline">An education company, not live yet</p>
+              <p class="ssx-plat-desc" data-copy="platforms.youneer.desc">An education company in the group. Its website is not live yet.</p>
+              <a class="ssx-plat-link" href="platform.html?id=youneer"><span>youneer.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="arabnoor"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">03</span>
               <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=arabnoor" data-platform="arabnoor">ArabNoor Academy</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.arabnoor.tagline">Executive diplomas and professional upskilling</p>
-              <p class="ssx-plat-desc" data-copy="platforms.arabnoor.desc">An online academy of accredited executive diplomas, masterclasses and certified courses for working professionals.</p>
+              <p class="ssx-plat-tag" data-copy="platforms.arabnoor.tagline">Online courses, diplomas and an MBA</p>
+              <p class="ssx-plat-desc" data-copy="platforms.arabnoor.desc">An online academy with courses, diplomas, freelancing tracks and an MBA.</p>
               <a class="ssx-plat-link" href="platform.html?id=arabnoor"><span>arabnoor.academy</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="mawrid"><div class="ssx-plat-in">
-              <span class="ssx-plat-idx">02</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=mawrid" data-platform="mawrid">Mawrid</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.mawrid.tagline">Academic content and knowledge repositories</p>
-              <p class="ssx-plat-desc" data-copy="platforms.mawrid.desc">A gateway to educational content and knowledge repositories for institutions, researchers and students.</p>
-              <a class="ssx-plat-link" href="platform.html?id=mawrid"><span>mawrid.net</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            </div></li>
-            <li class="ssx-plat" data-platform="fikrapedia"><div class="ssx-plat-in">
-              <span class="ssx-plat-idx">03</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=fikrapedia" data-platform="fikrapedia">Fikrapedia</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.fikrapedia.tagline">Open-access Arab digital encyclopedia</p>
-              <p class="ssx-plat-desc" data-copy="platforms.fikrapedia.desc">A digital encyclopedia and archive of verified research that keeps Arab knowledge open to every reader.</p>
-              <a class="ssx-plat-link" href="platform.html?id=fikrapedia"><span>fikrapedia.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            </div></li>
-            <li class="ssx-plat" data-platform="cfdp"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="speaku"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">04</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=cfdp" data-platform="cfdp">CFDP UK</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.cfdp.tagline">Accredited finance and banking training</p>
-              <p class="ssx-plat-desc" data-copy="platforms.cfdp.desc">Professional training in finance and banking, delivered to accredited international standards.</p>
-              <a class="ssx-plat-link" href="platform.html?id=cfdp"><span>cfdp.co.uk</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=speaku" data-platform="speaku">Speaku</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.speaku.tagline">English learning, one module at a time</p>
+              <p class="ssx-plat-desc" data-copy="platforms.speaku.desc">English modules for different goals, from everyday phrases to IELTS.</p>
+              <a class="ssx-plat-link" href="platform.html?id=speaku"><span>speaku.net</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -2894,9 +2932,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Entrepreneurship</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">3 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.entrepreneurship.short">Ideas, capital and startups</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -2904,38 +2942,38 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1630218891212-fa9fbaf4c218?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 03 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 2.5c2.9 2.3 4.4 5.6 4.4 9.6V16H7.6v-3.9c0-4 1.5-7.3 4.4-9.6Z M12 7.2a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 1 0 0-3.8Z M7.6 11.6 4.6 14.8V19l3-1.8Z M16.4 11.6l3 3.2V19l-3-1.8Z M9.8 17.2h4.4L12 21.8Z"/></svg></span>3 platforms</span>
+                <span class="ssx-d-label">Category 03</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 2.5c2.9 2.3 4.4 5.6 4.4 9.6V16H7.6v-3.9c0-4 1.5-7.3 4.4-9.6Z M12 7.2a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 1 0 0-3.8Z M7.6 11.6 4.6 14.8V19l3-1.8Z M16.4 11.6l3 3.2V19l-3-1.8Z M9.8 17.2h4.4L12 21.8Z"/></svg></span><span data-copy="categories.entrepreneurship.short">Ideas, capital and startups</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Entrepreneurship</h3>
-            <p class="ssx-d-brief" data-copy="categories.entrepreneurship.brief">From a first idea to a working business. We help people develop and patent ideas, mentor founders and support young companies.</p>
+            <p class="ssx-d-brief" data-copy="categories.entrepreneurship.brief">Companies that help new ventures begin: a marketplace for investment ideas, a startup degree and a talent business.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
               <p data-copy="categories.entrepreneurship.mandate">Give new ideas patient support, honest advice and room to grow.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n3" aria-label="Entrepreneurship platforms">
-            <li class="ssx-plat" data-platform="ideas100"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n3" aria-label="Entrepreneurship companies">
+            <li class="ssx-plat" data-platform="fikrapedia"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=ideas100" data-platform="ideas100">Ideas 100</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.ideas100.tagline">From new ideas to patents</p>
-              <p class="ssx-plat-desc" data-copy="platforms.ideas100.desc">A crowdsourced incubator that helps people develop original concepts, patent them and turn them into products.</p>
-              <a class="ssx-plat-link" href="platform.html?id=ideas100"><span>ideas100.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=fikrapedia" data-platform="fikrapedia">Fikrapedia</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.fikrapedia.tagline">Investment ideas meet investors</p>
+              <p class="ssx-plat-desc" data-copy="platforms.fikrapedia.desc">A place to share investment ideas and meet investors.</p>
+              <a class="ssx-plat-link" href="platform.html?id=fikrapedia"><span>fikrapedia.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
             <li class="ssx-plat" data-platform="startup100"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">02</span>
               <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=startup100" data-platform="startup100">Startup 100</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.startup100.tagline">Venture building and founder mentoring</p>
-              <p class="ssx-plat-desc" data-copy="platforms.startup100.desc">A venture builder that mentors early founders and helps young startups grow.</p>
+              <p class="ssx-plat-tag" data-copy="platforms.startup100.tagline">A program to build a startup</p>
+              <p class="ssx-plat-desc" data-copy="platforms.startup100.desc">A Micro Bachelor's Degree for building and launching a startup.</p>
               <a class="ssx-plat-link" href="platform.html?id=startup100"><span>startup100.io</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="naspire"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="dazzledin"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">03</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=naspire" data-platform="naspire">Naspire</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.naspire.tagline">Incubation and operations for growing companies</p>
-              <p class="ssx-plat-desc" data-copy="platforms.naspire.desc">Helps growing companies with operations, corporate incubation and commercial work across borders.</p>
-              <a class="ssx-plat-link" href="platform.html?id=naspire"><span>naspire.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=dazzledin" data-platform="dazzledin">Dazzledin</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.dazzledin.tagline">Connecting talent with opportunity</p>
+              <p class="ssx-plat-desc" data-copy="platforms.dazzledin.desc">A business that connects talent with opportunity. Its website is a simple landing page for now.</p>
+              <a class="ssx-plat-link" href="platform.html?id=dazzledin"><span>dazzledin.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -2951,9 +2989,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Advanced Solutions &amp; Technology</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">3 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.technology.short">Admissions, research and records</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -2961,38 +2999,38 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1587845323226-bad89242c735?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 04 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg></span>3 platforms</span>
+                <span class="ssx-d-label">Category 04</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg></span><span data-copy="categories.technology.short">Admissions, research and records</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Advanced Solutions &amp; Technology</h3>
-            <p class="ssx-d-brief" data-copy="categories.technology.brief">Mobile apps, smart parking and real-time voice and chat. We build practical software that makes everyday tasks simpler.</p>
+            <p class="ssx-d-brief" data-copy="categories.technology.brief">Software for students and institutions: university admissions, an AI research studio and verified academic records.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
-              <p data-copy="categories.technology.mandate">Build technology that is useful, dependable and respectful of its users.</p>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.technology.mandate">Build software that is simple to use and dependable.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n3" aria-label="Advanced Solutions &amp; Technology platforms">
-            <li class="ssx-plat" data-platform="zeyoo"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n3" aria-label="Advanced Solutions &amp; Technology companies">
+            <li class="ssx-plat" data-platform="signaturecentral"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=zeyoo" data-platform="zeyoo">Zeyoo App</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.zeyoo.tagline">Smart software for everyday mobile use</p>
-              <p class="ssx-plat-desc" data-copy="platforms.zeyoo.desc">Mobile apps and smart software, built to make everyday tasks on the phone simpler.</p>
-              <a class="ssx-plat-link" href="platform.html?id=zeyoo"><span>zeyoo.app</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=signaturecentral" data-platform="signaturecentral">Signature Central</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.signaturecentral.tagline">Verified academic records</p>
+              <p class="ssx-plat-desc" data-copy="platforms.signaturecentral.desc">A hub where institutions issue and verify academic records.</p>
+              <a class="ssx-plat-link" href="platform.html?id=signaturecentral"><span>signaturecentral.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="raknty"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="addmission"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">02</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=raknty" data-platform="raknty">Raknty</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.raknty.tagline">Smart parking and urban mobility</p>
-              <p class="ssx-plat-desc" data-copy="platforms.raknty.desc">A smart parking and urban mobility platform that automates how parking and city transit are managed.</p>
-              <a class="ssx-plat-link" href="platform.html?id=raknty"><span>raknty.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=addmission" data-platform="addmission">Addmission</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.addmission.tagline">One application for many universities</p>
+              <p class="ssx-plat-desc" data-copy="platforms.addmission.desc">One profile, many universities, from matching to enrollment.</p>
+              <a class="ssx-plat-link" href="platform.html?id=addmission"><span>addmission.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="speaku"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="researchefy"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">03</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=speaku" data-platform="speaku">Speaku</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.speaku.tagline">Real-time voice and team chat</p>
-              <p class="ssx-plat-desc" data-copy="platforms.speaku.desc">A platform for real-time voice calls and team chat, so teams can work in one place.</p>
-              <a class="ssx-plat-link" href="platform.html?id=speaku"><span>speaku.net</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=researchefy" data-platform="researchefy">Researchefy</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.researchefy.tagline">An AI research workspace for students</p>
+              <p class="ssx-plat-desc" data-copy="platforms.researchefy.desc">A workspace where students plan, research, write, cite and improve academic work.</p>
+              <a class="ssx-plat-link" href="platform.html?id=researchefy"><span>researchefy.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -3008,9 +3046,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Business &amp; Human Capital Empowerment</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">4 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.human-capital.short">Networks, jobs and creators</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -3018,45 +3056,45 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1593526613712-7b4b9a707330?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 05 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>4 platforms</span>
+                <span class="ssx-d-label">Category 05</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span><span data-copy="categories.human-capital.short">Networks, jobs and creators</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Business &amp; Human Capital Empowerment</h3>
-            <p class="ssx-d-brief" data-copy="categories.human-capital.brief">Job matching, youth leadership, philanthropy and community welfare. We help people find work, grow as leaders and support their communities.</p>
+            <p class="ssx-d-brief" data-copy="categories.human-capital.brief">Companies for people and business: a referral network, a career guide, creator marketing and events.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
-              <p data-copy="categories.human-capital.mandate">Invest in people, and stay close to the communities we serve.</p>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.human-capital.mandate">Help people find work, customers and each other.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n4" aria-label="Business &amp; Human Capital Empowerment platforms">
-            <li class="ssx-plat" data-platform="job50"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n4" aria-label="Business &amp; Human Capital Empowerment companies">
+            <li class="ssx-plat" data-platform="kingdomexpo"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=kingdomexpo" data-platform="kingdomexpo">Kingdom Expo</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.kingdomexpo.tagline">Expos and events</p>
+              <p class="ssx-plat-desc" data-copy="platforms.kingdomexpo.desc">The group's expo and events business. Its website is not reachable at the moment.</p>
+              <a class="ssx-plat-link" href="platform.html?id=kingdomexpo"><span>kingdomexpo.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="job50"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">02</span>
               <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=job50" data-platform="job50">Job 50</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.job50.tagline">Talent matching and job placement</p>
-              <p class="ssx-plat-desc" data-copy="platforms.job50.desc">A careers platform that matches job seekers with employers and supports placement into work across the country.</p>
+              <p class="ssx-plat-tag" data-copy="platforms.job50.tagline">A guide to finding the right job</p>
+              <p class="ssx-plat-desc" data-copy="platforms.job50.desc">An Arabic guide, step by step, to work that fits your qualifications.</p>
               <a class="ssx-plat-link" href="platform.html?id=job50"><span>job50.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="youneer"><div class="ssx-plat-in">
-              <span class="ssx-plat-idx">02</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=youneer" data-platform="youneer">Youneer</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.youneer.tagline">Youth leadership and creative skills</p>
-              <p class="ssx-plat-desc" data-copy="platforms.youneer.desc">Hands-on leadership and creative training that prepares young people to lead in their communities and careers.</p>
-              <a class="ssx-plat-link" href="platform.html?id=youneer"><span>youneer.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            </div></li>
-            <li class="ssx-plat" data-platform="signaturecentral"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="naspire"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">03</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=signaturecentral" data-platform="signaturecentral">Signature Central</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.signaturecentral.tagline">Leadership network and philanthropic grants</p>
-              <p class="ssx-plat-desc" data-copy="platforms.signaturecentral.desc">A network of executive leaders and a philanthropic foundation, working toward lasting social impact.</p>
-              <a class="ssx-plat-link" href="platform.html?id=signaturecentral"><span>signaturecentral.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=naspire" data-platform="naspire">Naspire</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.naspire.tagline">Business referrals and networking</p>
+              <p class="ssx-plat-desc" data-copy="platforms.naspire.desc">A network where professionals and business owners exchange referrals and find jobs.</p>
+              <a class="ssx-plat-link" href="platform.html?id=naspire"><span>naspire.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="sindyanorg"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="zeyoo"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">04</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=sindyanorg" data-platform="sindyanorg">Sindyan Org</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.sindyanorg.tagline">Community welfare and youth support</p>
-              <p class="ssx-plat-desc" data-copy="platforms.sindyanorg.desc">A non-profit trust that supports young people, community welfare and social development.</p>
-              <a class="ssx-plat-link" href="platform.html?id=sindyanorg"><span>sindyan.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=zeyoo" data-platform="zeyoo">Zeyoo App</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.zeyoo.tagline">Creator marketing, paid by views</p>
+              <p class="ssx-plat-desc" data-copy="platforms.zeyoo.desc">A marketplace that connects brands and creators. Brands pay for verified views.</p>
+              <a class="ssx-plat-link" href="platform.html?id=zeyoo"><span>zeyoo.app</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -3072,9 +3110,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Hospitality &amp; Entertainment</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">3 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.hospitality.short">Hotel and coffee</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -3082,38 +3120,31 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1558985040-ed4d5029dd50?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 06 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z"/></svg></span>3 platforms</span>
+                <span class="ssx-d-label">Category 06</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z"/></svg></span><span data-copy="categories.hospitality.short">Hotel and coffee</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Hospitality &amp; Entertainment</h3>
-            <p class="ssx-d-brief" data-copy="categories.hospitality.brief">Trade expos, cultural pavilions, heritage work and civic recognition. We bring people together and thank those who serve their communities.</p>
+            <p class="ssx-d-brief" data-copy="categories.hospitality.brief">Rawaa Hotel and Passcode Coffee, the group's hospitality businesses.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
-              <p data-copy="categories.hospitality.mandate">Create places to meet, and honor the people who hold communities together.</p>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.hospitality.mandate">Welcome people warmly and make every visit easy.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n3" aria-label="Hospitality &amp; Entertainment platforms">
-            <li class="ssx-plat" data-platform="kingdomexpo"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n2" aria-label="Hospitality &amp; Entertainment companies">
+            <li class="ssx-plat" data-platform="rawaahotel"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=kingdomexpo" data-platform="kingdomexpo">Kingdom Expo</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.kingdomexpo.tagline">Trade summits and cultural expos</p>
-              <p class="ssx-plat-desc" data-copy="platforms.kingdomexpo.desc">Organizes international trade summits, cultural pavilions and large expos where businesses and cultures meet.</p>
-              <a class="ssx-plat-link" href="platform.html?id=kingdomexpo"><span>kingdomexpo.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=rawaahotel" data-platform="rawaahotel">Rawaa Hotel</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.rawaahotel.tagline">Hotel and hospitality</p>
+              <p class="ssx-plat-desc" data-copy="platforms.rawaahotel.desc">The group's hotel business. Its website is not reachable at the moment.</p>
+              <a class="ssx-plat-link" href="platform.html?id=rawaahotel"><span>rawaahotel.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
-            <li class="ssx-plat" data-platform="banijordan"><div class="ssx-plat-in">
+            <li class="ssx-plat" data-platform="passcode"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">02</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=banijordan" data-platform="banijordan">Bani Jordan</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.banijordan.tagline">Heritage and cultural preservation</p>
-              <p class="ssx-plat-desc" data-copy="platforms.banijordan.desc">Documents and preserves cultural heritage, and supports the grassroots community groups that keep it alive.</p>
-              <a class="ssx-plat-link" href="platform.html?id=banijordan"><span>banijordan.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            </div></li>
-            <li class="ssx-plat" data-platform="thankyoujordan"><div class="ssx-plat-in">
-              <span class="ssx-plat-idx">03</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=thankyoujordan" data-platform="thankyoujordan">Thank You Jordan</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.thankyoujordan.tagline">Civic recognition and community gratitude</p>
-              <p class="ssx-plat-desc" data-copy="platforms.thankyoujordan.desc">A national platform that honors community champions and encourages a culture of gratitude and civic pride.</p>
-              <a class="ssx-plat-link" href="platform.html?id=thankyoujordan"><span>thankyoujordan.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=passcode" data-platform="passcode">Passcode Coffee</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.passcode.tagline">Coffee</p>
+              <p class="ssx-plat-desc" data-copy="platforms.passcode.desc">The group's coffee brand. Its website is not reachable at the moment.</p>
+              <a class="ssx-plat-link" href="platform.html?id=passcode"><span>passcode.coffee</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -3129,9 +3160,9 @@ html.preview-categories-mode .section_zerofluff {
             <span class="ssx-face-text">
               <span class="ssx-face-name">Investment &amp; Trading</span>
               <span class="ssx-face-rule"></span>
-              <span class="ssx-face-count">2 platforms</span>
+              <span class="ssx-face-count" data-copy="categories.investment.short">Property and trade</span>
             </span>
-            <span class="ssx-face-hint" data-copy="sectors.openHint">Click to open</span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
           </span>
         </button>
         <div class="ssx-detail">
@@ -3139,31 +3170,161 @@ html.preview-categories-mode .section_zerofluff {
             <div class="ssx-d-top">
               <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1763196211159-b8001f89c0b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
               <div class="ssx-d-meta">
-                <span class="ssx-d-label">Sector 07 <span class="ssx-d-of">/ 07</span></span>
-                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span>2 platforms</span>
+                <span class="ssx-d-label">Category 07</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span><span data-copy="categories.investment.short">Property and trade</span></span>
               </div>
             </div>
             <h3 class="ssx-d-title">Investment &amp; Trading</h3>
-            <p class="ssx-d-brief" data-copy="categories.investment.brief">The group's own governance, and the Irbid Charter for regional development. We take the long view so every platform grows on steady ground.</p>
+            <p class="ssx-d-brief" data-copy="categories.investment.brief">A property marketplace for buyers and real estate companies, and a business-to-business marketplace for suppliers and sellers.</p>
             <div class="ssx-d-mandate">
-              <span class="ssx-d-mlabel">Mandate</span>
-              <p data-copy="categories.investment.mandate">Invest for the long term, and govern with care and openness.</p>
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.investment.mandate">Build marketplaces where buyers and sellers can see what they get.</p>
             </div>
           </div>
-          <ul class="ssx-plats ssx-plats--n2" aria-label="Investment &amp; Trading platforms">
-            <li class="ssx-plat" data-platform="sindyanholding"><div class="ssx-plat-in">
+          <ul class="ssx-plats ssx-plats--n2" aria-label="Investment &amp; Trading companies">
+            <li class="ssx-plat" data-platform="balcoona"><div class="ssx-plat-in">
               <span class="ssx-plat-idx">01</span>
-              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=sindyanholding" data-platform="sindyanholding">Sindyan Holding Core</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.sindyanholding.tagline">Group direction and governance</p>
-              <p class="ssx-plat-desc" data-copy="platforms.sindyanholding.desc">The group's headquarters, which sets portfolio direction and governance standards for every platform.</p>
-              <a class="ssx-plat-link" href="platform.html?id=sindyanholding"><span>sindyan.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=balcoona" data-platform="balcoona">Balcoona</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.balcoona.tagline">Real estate, connected in one place</p>
+              <p class="ssx-plat-desc" data-copy="platforms.balcoona.desc">A property marketplace to find homes, meet verified companies and join buyer groups.</p>
+              <a class="ssx-plat-link" href="platform.html?id=balcoona"><span>balcoona.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="mawrid"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">02</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=mawrid" data-platform="mawrid">Mawrid</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.mawrid.tagline">Dropshipping for suppliers and sellers</p>
+              <p class="ssx-plat-desc" data-copy="platforms.mawrid.desc">B2B dropshipping that links sellers with verified suppliers. In beta.</p>
+              <a class="ssx-plat-link" href="platform.html?id=mawrid"><span>mawrid.net</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ssx-card" id="sector-organization" data-index="7" aria-label="Sindyan Organization">
+        <button class="ssx-face" type="button" tabindex="-1" aria-label="Show Sindyan Organization">
+          <img class="ssx-face-img" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async">
+          <span class="ssx-face-shade"></span>
+          <span class="ssx-face-veil" aria-hidden="true"></span>
+          <span class="ssx-face-ui">
+            <span class="ssx-face-num">08</span>
+            <span class="ssx-face-icon"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+            <span class="ssx-face-text">
+              <span class="ssx-face-name">Sindyan Organization</span>
+              <span class="ssx-face-rule"></span>
+              <span class="ssx-face-count" data-copy="categories.organization.short">Community and public service</span>
+            </span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
+          </span>
+        </button>
+        <div class="ssx-detail">
+          <div class="ssx-d-main">
+            <div class="ssx-d-top">
+              <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
+              <div class="ssx-d-meta">
+                <span class="ssx-d-label">Category 08</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><span data-copy="categories.organization.short">Community and public service</span></span>
+                <a class="ssx-d-site" href="platform.html?id=sindyan-organization"><span data-copy="sectors.groupSite">Website</span><b>sindyan.org</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              </div>
+            </div>
+            <h3 class="ssx-d-title">Sindyan Organization</h3>
+            <p class="ssx-d-brief" data-copy="categories.organization.brief">The group's community arm: a national thank-you program, a community network, Irbid Charter and an ideas competition.</p>
+            <div class="ssx-d-mandate">
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.organization.mandate">Serve communities first, and share what we learn.</p>
+            </div>
+          </div>
+          <ul class="ssx-plats ssx-plats--n4" aria-label="Sindyan Organization companies">
+            <li class="ssx-plat" data-platform="thankyoujordan"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">01</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=thankyoujordan" data-platform="thankyoujordan">Thank You Jordan</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.thankyoujordan.tagline">A national thank-you to Jordan</p>
+              <p class="ssx-plat-desc" data-copy="platforms.thankyoujordan.desc">A national program through which people give Jordan a personal thank-you.</p>
+              <a class="ssx-plat-link" href="platform.html?id=thankyoujordan"><span>thankyoujordan.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="banijordan"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">02</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=banijordan" data-platform="banijordan">Bani Jordan</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.banijordan.tagline">A community network for Jordan</p>
+              <p class="ssx-plat-desc" data-copy="platforms.banijordan.desc">A community network with forums, groups, a marketplace, courses, jobs and events.</p>
+              <a class="ssx-plat-link" href="platform.html?id=banijordan"><span>banijordan.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
             <li class="ssx-plat" data-platform="irbidcharter"><div class="ssx-plat-in">
-              <span class="ssx-plat-idx">02</span>
+              <span class="ssx-plat-idx">03</span>
               <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=irbidcharter" data-platform="irbidcharter">Irbid Charter</a></h4>
-              <p class="ssx-plat-tag" data-copy="platforms.irbidcharter.tagline">Regional economic and urban development</p>
-              <p class="ssx-plat-desc" data-copy="platforms.irbidcharter.desc">A regional economic charter and consortium that supports municipal growth and urban development.</p>
+              <p class="ssx-plat-tag" data-copy="platforms.irbidcharter.tagline">Launching soon</p>
+              <p class="ssx-plat-desc" data-copy="platforms.irbidcharter.desc">Its website is a landing page and contact form for now.</p>
               <a class="ssx-plat-link" href="platform.html?id=irbidcharter"><span>irbidcharter.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="ideas100"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">04</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=ideas100" data-platform="ideas100">Ideas 100</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.ideas100.tagline">Share an idea, win a prize</p>
+              <p class="ssx-plat-desc" data-copy="platforms.ideas100.desc">Backs small startup ideas. People vote, and the best idea wins a prize.</p>
+              <a class="ssx-plat-link" href="platform.html?id=ideas100"><span>ideas100.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ssx-card" id="sector-founder" data-index="8" aria-label="The Founder">
+        <button class="ssx-face" type="button" tabindex="-1" aria-label="Show The Founder">
+          <img class="ssx-face-img" src="https://images.unsplash.com/photo-1749661368537-729b6de42864?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async">
+          <span class="ssx-face-shade"></span>
+          <span class="ssx-face-veil" aria-hidden="true"></span>
+          <span class="ssx-face-ui">
+            <span class="ssx-face-num">09</span>
+            <span class="ssx-face-icon"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+            <span class="ssx-face-text">
+              <span class="ssx-face-name">The Founder</span>
+              <span class="ssx-face-rule"></span>
+              <span class="ssx-face-count" data-copy="categories.founder.short">Books, ideas and initiatives</span>
+            </span>
+            <span class="ssx-face-hint" data-copy="sectors.openHint">Open</span>
+          </span>
+        </button>
+        <div class="ssx-detail">
+          <div class="ssx-d-main">
+            <div class="ssx-d-top">
+              <figure class="ssx-d-pic"><img src="https://images.unsplash.com/photo-1749661368537-729b6de42864?w=1200&amp;auto=format&amp;fit=crop&amp;q=80" alt="" loading="lazy" decoding="async"></figure>
+              <div class="ssx-d-meta">
+                <span class="ssx-d-label">Category 09</span>
+                <span class="ssx-d-count"><span class="ssx-d-ico"><svg class="ssx-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span><span data-copy="categories.founder.short">Books, ideas and initiatives</span></span>
+                <a class="ssx-d-site" href="platform.html?id=the-founder"><span data-copy="sectors.groupSite">Website</span><b>drmash.net</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+              </div>
+            </div>
+            <h3 class="ssx-d-title">The Founder</h3>
+            <p class="ssx-d-brief" data-copy="categories.founder.brief">The founder's books and projects, together with his personal site, DrMash.net.</p>
+            <div class="ssx-d-mandate">
+              <span class="ssx-d-mlabel" data-copy="ui.common.mandate">Our commitment</span>
+              <p data-copy="categories.founder.mandate">Share ideas and experience that help people live and work well.</p>
+            </div>
+          </div>
+          <ul class="ssx-plats ssx-plats--n4" aria-label="The Founder companies">
+            <li class="ssx-plat" data-platform="tomorrowandforever"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">01</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=tomorrowandforever" data-platform="tomorrowandforever">Tomorrow and Forever</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.tomorrowandforever.tagline">Golden rules for a balanced life</p>
+              <p class="ssx-plat-desc" data-copy="platforms.tomorrowandforever.desc">A book by the founder with practical rules for a balanced life.</p>
+              <a class="ssx-plat-link" href="platform.html?id=tomorrowandforever"><span>tomorrowandforever.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="thankyoulinda"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">02</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=thankyoulinda" data-platform="thankyoulinda">Thank You Linda</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.thankyoulinda.tagline">Approaches to family life</p>
+              <p class="ssx-plat-desc" data-copy="platforms.thankyoulinda.desc">A husband's thank-you to his wife, shared as approaches to family life.</p>
+              <a class="ssx-plat-link" href="platform.html?id=thankyoulinda"><span>thankyoulinda.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="mapforgood"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">03</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=mapforgood" data-platform="mapforgood">Map for Good</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.mapforgood.tagline">The founder's plan for doing good</p>
+              <p class="ssx-plat-desc" data-copy="platforms.mapforgood.desc">The founder's plan for doing good. Its website is not live yet.</p>
+              <a class="ssx-plat-link" href="platform.html?id=mapforgood"><span>mapforgood.org</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            </div></li>
+            <li class="ssx-plat" data-platform="mateenameen"><div class="ssx-plat-in">
+              <span class="ssx-plat-idx">04</span>
+              <h4 class="ssx-plat-name"><a class="ssx-plat-open" href="platform.html?id=mateenameen" data-platform="mateenameen">Mateen Ameen</a></h4>
+              <p class="ssx-plat-tag" data-copy="platforms.mateenameen.tagline">The founder's training project</p>
+              <p class="ssx-plat-desc" data-copy="platforms.mateenameen.desc">The founder's training project. Its website is not live yet.</p>
+              <a class="ssx-plat-link" href="platform.html?id=mateenameen"><span>mateenameen.com</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div></li>
           </ul>
         </div>
@@ -3172,11 +3333,11 @@ html.preview-categories-mode .section_zerofluff {
       <div class="ssx-edge ssx-edge--l" aria-hidden="true"></div>
       <div class="ssx-edge ssx-edge--r" aria-hidden="true"></div>
     </div>
-    <nav class="ssx-progress" aria-label="Sectors">
-      <span class="ssx-p-num"><b class="ssx-p-cur">01</b><span class="ssx-p-sep">/</span>07</span>
+    <nav class="ssx-progress" aria-label="Categories">
+      <span class="ssx-p-num"><b class="ssx-p-cur">01</b></span>
       <span class="ssx-p-name">Manufacturing &amp; Distribution</span>
       <span class="ssx-p-track">
-        <span class="ssx-dots"><button class="ssx-dot is-active" type="button" data-goto="0" aria-label="01 Manufacturing &amp; Distribution"><span></span></button><button class="ssx-dot" type="button" data-goto="1" aria-label="02 Education &amp; Professional Training"><span></span></button><button class="ssx-dot" type="button" data-goto="2" aria-label="03 Entrepreneurship"><span></span></button><button class="ssx-dot" type="button" data-goto="3" aria-label="04 Advanced Solutions &amp; Technology"><span></span></button><button class="ssx-dot" type="button" data-goto="4" aria-label="05 Business &amp; Human Capital Empowerment"><span></span></button><button class="ssx-dot" type="button" data-goto="5" aria-label="06 Hospitality &amp; Entertainment"><span></span></button><button class="ssx-dot" type="button" data-goto="6" aria-label="07 Investment &amp; Trading"><span></span></button></span>
+        <span class="ssx-dots"><button class="ssx-dot is-active" type="button" data-goto="0" aria-label="01 Manufacturing &amp; Distribution"><span></span></button><button class="ssx-dot" type="button" data-goto="1" aria-label="02 Education &amp; Professional Training"><span></span></button><button class="ssx-dot" type="button" data-goto="2" aria-label="03 Entrepreneurship"><span></span></button><button class="ssx-dot" type="button" data-goto="3" aria-label="04 Advanced Solutions &amp; Technology"><span></span></button><button class="ssx-dot" type="button" data-goto="4" aria-label="05 Business &amp; Human Capital Empowerment"><span></span></button><button class="ssx-dot" type="button" data-goto="5" aria-label="06 Hospitality &amp; Entertainment"><span></span></button><button class="ssx-dot" type="button" data-goto="6" aria-label="07 Investment &amp; Trading"><span></span></button><button class="ssx-dot" type="button" data-goto="7" aria-label="08 Sindyan Organization"><span></span></button><button class="ssx-dot" type="button" data-goto="8" aria-label="09 The Founder"><span></span></button></span>
         <span class="ssx-p-line"><span class="ssx-p-fill"></span></span>
       </span>
     </nav>
@@ -3190,11 +3351,11 @@ html.preview-categories-mode .section_zerofluff {
     <!-- 3. THE GROUND — a real photograph of misty mountains over a still pond; the footer is written on the water -->
     <!-- ========================================== -->
     <section class="statement sfoot-sheet" id="statement" aria-labelledby="statement-title">
-        <img class="statement_mark" src="assets/brand/sindyan-logo.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+        <img class="statement_mark lg lg--dark" src="assets/brand/sindyan-logo-full.svg" alt="" width="184" height="60" loading="lazy" decoding="async"><img class="statement_mark lg lg--light" src="assets/brand/sindyan-logo-full-light.svg" alt="" width="184" height="60" loading="lazy" decoding="async">
         <div class="ls_statement">
             <span class="ls_badge">Sindyan, the oak</span>
             <h2 class="ls_heading" id="statement-title">Like the oak, we grow <em>for good.</em></h2>
-            <p class="ls_desc">Sindyan is Arabic for the oak. It roots deeply, grows patiently and stands through hard seasons. We try to work the same way, and give every platform the time and ground it needs.</p>
+            <p class="ls_desc">Sindyan is Arabic for the oak: a tree that holds its ground through storms and dry years, and keeps growing season after season. We build our companies the same way, roots first, then steady growth.</p>
             <a href="about.html" class="ls_cta"><span>Read our story</span><span aria-hidden="true">→</span></a>
         </div>
     </section>
@@ -3207,8 +3368,8 @@ html.preview-categories-mode .section_zerofluff {
     <footer class="sfoot__in" id="ls-pond">
       <div class="sfoot__top">
         <div class="sfoot__brand">
-          <a class="sfoot__logo" href="index.html" aria-label="Sindyan Holding, home"><img src="assets/brand/sindyan-logo.png" width="52" height="52" alt="" loading="lazy" decoding="async"></a>
-          <p class="sfoot__blurb" data-copy="footer.blurb">Twenty-one platforms in seven sectors, held with care for the long term.</p>
+          <a class="sfoot__logo" href="index.html" aria-label="Sindyan Holding, home"><img src="assets/brand/sindyan-logo-full-light.svg" width="160" height="52" alt="" loading="lazy" decoding="async"></a>
+          <p class="sfoot__blurb" data-copy="footer.blurb">Companies grown with care and held with patience.</p>
           <form class="sfoot__form" onsubmit="event.preventDefault(); this.classList.add('is-sent'); this.reset();">
             <label class="sfoot__label" data-copy="footer.newsletterLabel" for="sfoot-email">Occasional updates from the group</label>
             <div class="sfoot__pill">
@@ -3217,43 +3378,51 @@ html.preview-categories-mode .section_zerofluff {
             </div>
           </form>
         </div>
-        <nav class="sfoot__dir" aria-label="Our platforms">
-          <p class="sfoot__h" data-copy="footer.directoryLabel">Our platforms</p>
+        <nav class="sfoot__dir" aria-label="Our companies">
+          <p class="sfoot__h" data-copy="footer.directoryLabel">Our companies</p>
           <div class="sfoot__cols">
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 21V10.5l6 3.2V10.5l6 3.2V3h5v18H2Z M4.5 16h2.5v2.5H4.5Z M9.5 16H12v2.5H9.5Z M15.25 16h2.5v2.5h-2.5Z"/></svg><span data-copy="categories.manufacturing.shortName">Manufacturing</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=balcoona">Balcoona</a></li><li><a class="sfoot__a" href="platform.html?id=dazzledin">Dazzledin</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=brudertc">Brüder</a></li><li><a class="sfoot__a" href="platform.html?id=raknty">Raknty</a></li></ul>
             </div>
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg><span data-copy="categories.education.shortName">Education</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=arabnoor">ArabNoor Academy</a></li><li><a class="sfoot__a" href="platform.html?id=mawrid">Mawrid</a></li><li><a class="sfoot__a" href="platform.html?id=fikrapedia">Fikrapedia</a></li><li><a class="sfoot__a" href="platform.html?id=cfdp">CFDP UK</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=cfdp">CFDP UK</a></li><li><a class="sfoot__a" href="platform.html?id=youneer">Youneer</a></li><li><a class="sfoot__a" href="platform.html?id=arabnoor">ArabNoor Academy</a></li><li><a class="sfoot__a" href="platform.html?id=speaku">Speaku</a></li></ul>
             </div>
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 2.5c2.9 2.3 4.4 5.6 4.4 9.6V16H7.6v-3.9c0-4 1.5-7.3 4.4-9.6Z M12 7.2a1.9 1.9 0 1 0 0 3.8a1.9 1.9 0 1 0 0-3.8Z M7.6 11.6 4.6 14.8V19l3-1.8Z M16.4 11.6l3 3.2V19l-3-1.8Z M9.8 17.2h4.4L12 21.8Z"/></svg><span data-copy="categories.entrepreneurship.shortName">Entrepreneurship</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=ideas100">Ideas 100</a></li><li><a class="sfoot__a" href="platform.html?id=startup100">Startup 100</a></li><li><a class="sfoot__a" href="platform.html?id=naspire">Naspire</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=fikrapedia">Fikrapedia</a></li><li><a class="sfoot__a" href="platform.html?id=startup100">Startup 100</a></li><li><a class="sfoot__a" href="platform.html?id=dazzledin">Dazzledin</a></li></ul>
             </div>
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg><span data-copy="categories.technology.shortName">Technology</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=zeyoo">Zeyoo App</a></li><li><a class="sfoot__a" href="platform.html?id=raknty">Raknty</a></li><li><a class="sfoot__a" href="platform.html?id=speaku">Speaku</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=signaturecentral">Signature Central</a></li><li><a class="sfoot__a" href="platform.html?id=addmission">Addmission</a></li><li><a class="sfoot__a" href="platform.html?id=researchefy">Researchefy</a></li></ul>
             </div>
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span data-copy="categories.human-capital.shortName">Human Capital</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=job50">Job 50</a></li><li><a class="sfoot__a" href="platform.html?id=youneer">Youneer</a></li><li><a class="sfoot__a" href="platform.html?id=signaturecentral">Signature Central</a></li><li><a class="sfoot__a" href="platform.html?id=sindyanorg">Sindyan Org</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=kingdomexpo">Kingdom Expo</a></li><li><a class="sfoot__a" href="platform.html?id=job50">Job 50</a></li><li><a class="sfoot__a" href="platform.html?id=naspire">Naspire</a></li><li><a class="sfoot__a" href="platform.html?id=zeyoo">Zeyoo App</a></li></ul>
             </div>
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 17h20v2H2z M13.84 7.79c.1-.24.16-.51.16-.79 0-1.1-.9-2-2-2s-2 .9-2 2c0 .28.06.55.16.79C6.25 8.6 3.27 11.93 3 16h18c-.27-4.07-3.25-7.4-7.16-8.21z"/></svg><span data-copy="categories.hospitality.shortName">Hospitality</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=kingdomexpo">Kingdom Expo</a></li><li><a class="sfoot__a" href="platform.html?id=banijordan">Bani Jordan</a></li><li><a class="sfoot__a" href="platform.html?id=thankyoujordan">Thank You Jordan</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=rawaahotel">Rawaa Hotel</a></li><li><a class="sfoot__a" href="platform.html?id=passcode">Passcode Coffee</a></li></ul>
             </div>
             <div class="sfoot__col">
               <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg><span data-copy="categories.investment.shortName">Investment</span></p>
-              <ul><li><a class="sfoot__a" href="platform.html?id=sindyanholding">Sindyan Holding Core</a></li><li><a class="sfoot__a" href="platform.html?id=irbidcharter">Irbid Charter</a></li></ul>
+              <ul><li><a class="sfoot__a" href="platform.html?id=balcoona">Balcoona</a></li><li><a class="sfoot__a" href="platform.html?id=mawrid">Mawrid</a></li></ul>
+            </div>
+            <div class="sfoot__col">
+              <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span data-copy="categories.organization.shortName">Organization</span></p>
+              <ul><li><a class="sfoot__a" href="platform.html?id=thankyoujordan">Thank You Jordan</a></li><li><a class="sfoot__a" href="platform.html?id=banijordan">Bani Jordan</a></li><li><a class="sfoot__a" href="platform.html?id=irbidcharter">Irbid Charter</a></li><li><a class="sfoot__a" href="platform.html?id=ideas100">Ideas 100</a></li></ul>
+            </div>
+            <div class="sfoot__col">
+              <p class="sfoot__col-t"><svg class="sfoot__glyph is-filled" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span data-copy="categories.founder.shortName">The Founder</span></p>
+              <ul><li><a class="sfoot__a" href="platform.html?id=tomorrowandforever">Tomorrow and Forever</a></li><li><a class="sfoot__a" href="platform.html?id=thankyoulinda">Thank You Linda</a></li><li><a class="sfoot__a" href="platform.html?id=mapforgood">Map for Good</a></li><li><a class="sfoot__a" href="platform.html?id=mateenameen">Mateen Ameen</a></li></ul>
             </div>
           </div>
         </nav>
       </div>
       <div class="sfoot__base">
         <p class="sfoot__legal" data-copy="footer.legal">© 2026 Sindyan Holding. All rights reserved.</p>
-        <nav class="sfoot__links" aria-label="Footer"><a href="about.html" data-copy="nav.about">About</a><a href="index.html#sectors" data-copy="nav.sectors">Sectors</a><a href="csr.html" data-copy="nav.csr">CSR</a></nav>
+        <nav class="sfoot__links" aria-label="Footer"><a href="about.html" data-copy="nav.about">About</a><a href="index.html#sectors" data-copy="nav.sectors">Categories</a><a href="foundation.html" data-copy="nav.foundation">Foundation</a><a href="team.html" data-copy="nav.team">Team</a><a href="founder.html" data-copy="nav.founder">Founder</a></nav>
         <p class="sfoot__sign" data-copy="footer.signoff">Rooted. Patient. Enduring.</p>
       </div>
       <p class="sfoot__mark" aria-hidden="true"><span data-copy="footer.wordmark">SINDYAN HOLDING</span></p>
@@ -3265,9 +3434,9 @@ html.preview-categories-mode .section_zerofluff {
     <div class="login-overlay" id="login-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="slog-title">
         <form class="slog" id="slog-form" autocomplete="on">
             <button type="button" class="slog__close" id="login-close-btn" aria-label="Close">✕</button>
-            <img class="slog__mark" src="assets/brand/sindyan-logo.png" alt="" width="44" height="44">
+            <img class="slog__mark lg lg--dark" src="assets/brand/sindyan-logo-full.svg" alt="Sindyan Holding" width="154" height="50"><img class="slog__mark lg lg--light" src="assets/brand/sindyan-logo-full-light.svg" alt="" width="154" height="50">
             <h2 class="slog__title" id="slog-title">Sign in</h2>
-            <p class="slog__sub">Sign in with the email linked to your Sindyan account.</p>
+            <p class="slog__sub">Sign-in is not open yet. Check back soon.</p>
             <label class="slog__field"><span>Email address</span><input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
             <label class="slog__field"><span>Password</span><input type="password" name="password" required autocomplete="current-password" placeholder="••••••••"></label>
             <button type="submit" class="slog__submit">Sign in</button>
@@ -3306,381 +3475,45 @@ html.preview-categories-mode .section_zerofluff {
             { id: 4, key: "technology", name: "Advanced Solutions & Technology", short: "Technology", borderCol: "#2C7A7B", rgb: "44, 122, 123", hex: "#2C7A7B", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#2C7A7B" },
             { id: 5, key: "human-capital", name: "Business & Human Capital Empowerment", short: "Human Capital", borderCol: "#3D7A4F", rgb: "61, 122, 79", hex: "#3D7A4F", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#3D7A4F" },
             { id: 6, key: "hospitality", name: "Hospitality & Entertainment", short: "Hospitality", borderCol: "#7A4A6E", rgb: "122, 74, 110", hex: "#7A4A6E", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#7A4A6E" },
-            { id: 7, key: "investment", name: "Investment & Trading", short: "Investment", borderCol: "#23544A", rgb: "35, 84, 74", hex: "#23544A", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#23544A" }
+            { id: 7, key: "investment", name: "Investment & Trading", short: "Investment", borderCol: "#23544A", rgb: "35, 84, 74", hex: "#23544A", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#23544A" },
+            { id: 8, key: "organization", name: "Sindyan Organization", short: "Organization", borderCol: "#4F63A8", rgb: "79, 99, 168", hex: "#4F63A8", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#4F63A8" },
+            { id: 9, key: "founder", name: "The Founder", short: "Founder", borderCol: "#8A4747", rgb: "138, 71, 71", hex: "#8A4747", lightBg: "#F3EFE6", darkBg: "#121C1B", textCol: "#8A4747" }
         ];
 
         // 21 Conglomerate Platforms with strong, verified imagery
         const WEBSITES = [
-            // Sector 1: Technology & Digital Solutions (5) - Navy Blue Tint
-            { 
-                id: "zeyoo", 
-                name: "Zeyoo App", 
-                url: "https://zeyoo.app/", 
-                sectorId: 1, 
-                domain: "zeyoo.app", 
-                desc: "Next-gen digital application and smart software solutions ecosystem powering mobile experiences.",
-                specialization: "Smart Software & Mobile AI",
-                overview: "Zeyoo App serves as the flagship digital product development engine within Sindyan Holding. Specializing in rapid mobile software engineering, user-centric interface design, and intelligent automation systems, Zeyoo powers intuitive everyday digital solutions for regional and global consumer markets.",
-                capabilities: [
-                    "High-performance cross-platform iOS & Android engineering",
-                    "Integrated predictive AI recommendation algorithms",
-                    "Scalable cloud microservice backends with sub-50ms latency"
-                ],
-                monogram: "Z",
-                img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "raknty", 
-                name: "Raknty", 
-                url: "https://raknty.com/index.php?lang=en", 
-                sectorId: 1, 
-                domain: "raknty.com", 
-                desc: "Smart parking & urban mobility tech management platform automating urban transit.",
-                specialization: "Smart City Infrastructure & IoT",
-                overview: "Raknty transforms parking congestion in metropolitan centres through smart sensor telemetry and connected navigation algorithms. The platform delivers real-time occupancy monitoring, automated space reservations, and seamless contact-free payments.",
-                capabilities: [
-                    "IoT ultrasonic & computer vision occupancy sensing",
-                    "Dynamic pricing and municipal traffic flow distribution",
-                    "Automated license plate recognition (ALPR) entry gateways"
-                ],
-                monogram: "R",
-                img: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "speaku", 
-                name: "Speaku", 
-                url: "https://www.speaku.net/", 
-                sectorId: 1, 
-                domain: "speaku.net", 
-                desc: "Next-generation communication, real-time voice, and enterprise chat collaboration platform.",
-                specialization: "Real-Time VoIP & Collaboration",
-                overview: "Speaku builds resilient, encrypted audio communication and enterprise messaging tools. Connecting teams and client communities across distributed geographies, Speaku features low-bandwidth optimization and high-definition voice clarity.",
-                capabilities: [
-                    "WebRTC voice spectrum with dynamic noise cancellation",
-                    "End-to-end encrypted messaging channels and document vaults",
-                    "Zero-configuration multi-party audio conferences"
-                ],
-                monogram: "S",
-                img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "ideas100", 
-                name: "Ideas 100", 
-                url: "https://ideas100.com/", 
-                sectorId: 1, 
-                domain: "ideas100.com", 
-                desc: "Crowdsourced innovation incubator & patent pipeline engine transforming novel concepts into products.",
-                specialization: "Innovation Incubation & IP Pipeline",
-                overview: "Ideas 100 connects inventors, designers, and enterprise problem-solvers to crowdsource and incubate high-potential technological concepts. Ideas undergo algorithmic vetting, mentor sprints, and rapid prototyping before entering patenting.",
-                capabilities: [
-                    "Crowdsourced concept submission and collaborative peer voting",
-                    "Venture assessment matrices and patent viability screening",
-                    "Rapid prototyping grant pipelines for early-stage inventors"
-                ],
-                monogram: "100",
-                img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "startup100", 
-                name: "Startup 100", 
-                url: "https://startup100.io", 
-                sectorId: 1, 
-                domain: "startup100.io", 
-                desc: "Venture builder and startup growth acceleration platform mentoring emerging founders.",
-                specialization: "Venture Acceleration & Seed Capital",
-                overview: "Startup 100 acts as Sindyan Holding's venture studio and growth catalyst. It provides ambitious tech founders with institutional seed capital, market access, operational governance, and hands-on growth advisory to reach product-market fit.",
-                capabilities: [
-                    "Tailored 16-week venture growth acceleration cohorts",
-                    "Direct investor matchmaking with tier-1 regional venture capitals",
-                    "Centralized corporate legal, compliance, and product operations"
-                ],
-                monogram: "S1",
-                img: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=80"
-            },
-
-            // Sector 2: Training, Education & Knowledge (6) - Warm Amber / Yellow Tint
-            { 
-                id: "arabnoor", 
-                name: "ArabNoor Academy", 
-                url: "https://www.arabnoor.academy", 
-                sectorId: 2, 
-                domain: "arabnoor.academy", 
-                desc: "Premier digital academy offering accredited executive diplomas, masterclasses, and certified upskilling.",
-                specialization: "Executive Education & Upskilling",
-                overview: "ArabNoor Academy leads Middle Eastern digital upskilling by providing verified professional certifications, executive diplomas, and interactive cohorts. Programs are created with global universities and industry leaders.",
-                capabilities: [
-                    "Live interactive video masterclasses taught by senior executives",
-                    "Blockchain-verified digital micro-credentials and badges",
-                    "Career mentorship tracks spanning AI, Finance, and Management"
-                ],
-                monogram: "AN",
-                img: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "mawrid", 
-                name: "Mawrid", 
-                url: "https://www.mawrid.net/en", 
-                sectorId: 2, 
-                domain: "mawrid.net", 
-                desc: "Comprehensive educational content gateway & institutional knowledge repositories for academia.",
-                specialization: "Academic Content Repositories",
-                overview: "Mawrid curates comprehensive educational resource gateways for educational institutions, school districts, and university scholars. Its digital library organizes peer-reviewed scholarly textbooks, lesson kits, and academic media.",
-                capabilities: [
-                    "Searchable academic catalog spanning K-12 to post-graduate studies",
-                    "Institutional licensing and classroom distribution tools",
-                    "Multi-lingual pedagogical translations and curriculum alignment"
-                ],
-                monogram: "M",
-                img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "fikrapedia", 
-                name: "Fikrapedia", 
-                url: "https://fikrapedia.com/en", 
-                sectorId: 2, 
-                domain: "fikrapedia.com", 
-                desc: "Leading digital encyclopedia, verified research archives, and open-access Arab knowledge base.",
-                specialization: "Digital Encyclopedia & Research",
-                overview: "Fikrapedia is a digital open-knowledge repository dedicated to expanding verified Arabic reference material across science, history, philosophy, and technology. It ensures accurate, culturally nuanced information.",
-                capabilities: [
-                    "Peer-reviewed encyclopedia entries by verified domain scholars",
-                    "Dynamic semantic knowledge graphs linking historical concepts",
-                    "Open academic citation archive with primary source verification"
-                ],
-                monogram: "F",
-                img: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "job50", 
-                name: "Job 50", 
-                url: "https://job50.org/", 
-                sectorId: 2, 
-                domain: "job50.org", 
-                desc: "Next-generation career acceleration, talent matchmaking, and national employment placement hub.",
-                specialization: "Talent Matchmaking & Job Hub",
-                overview: "Job 50 bridges the gap between top corporate employers and emerging graduates. Using skills-based matching algorithms rather than static resumes, Job 50 expedites career placement in high-growth digital sectors.",
-                capabilities: [
-                    "AI-driven skill compatibility scoring and candidate assessment",
-                    "Verified candidate portfolio showcases with technical evaluations",
-                    "Direct corporate interview scheduling and hiring pipelines"
-                ],
-                monogram: "J5",
-                img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "cfdp", 
-                name: "CFDP UK", 
-                url: "https://cfdp.co.uk/", 
-                sectorId: 2, 
-                domain: "cfdp.co.uk", 
-                desc: "Centre for Finance & Development Professional training programs with accredited international standards.",
-                specialization: "Financial Certifications & Banking",
-                overview: "CFDP UK delivers British-accredited diplomas in corporate finance, fintech regulations, sustainable ESG investing, and central banking practices. Its faculty brings real-world City of London financial expertise.",
-                capabilities: [
-                    "Accredited professional certifications recognised across Europe and MENA",
-                    "Executive compliance courses covering AML, Basel III, and ESG",
-                    "Case-study driven financial modeling and valuation simulations"
-                ],
-                monogram: "CF",
-                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "youneer", 
-                name: "Youneer", 
-                url: "https://youneer.com/", 
-                sectorId: 2, 
-                domain: "youneer.com", 
-                desc: "Youth leadership incubation, creative skills mastery, and experiential future leadership training.",
-                specialization: "Youth Leadership & Innovation",
-                overview: "Youneer inspires tomorrow's changemakers through experiential leadership academies, creative design camps, and digital citizenship workshops. It equips young individuals with resilience, public speaking, and strategic thinking.",
-                capabilities: [
-                    "Interactive youth innovation hackathons and community challenges",
-                    "Creative digital arts, storytelling, and media production workshops",
-                    "Youth leadership mentorship networks linking students to founders"
-                ],
-                monogram: "Y",
-                img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&auto=format&fit=crop&q=80"
-            },
-
-            // Sector 3: E-Commerce, Retail & Lifestyle (2) - Terracotta / Wine Crimson Tint
-            { 
-                id: "balcoona", 
-                name: "Balcoona", 
-                url: "https://balcoona.com/", 
-                sectorId: 3, 
-                domain: "balcoona.com", 
-                desc: "Modern home lifestyle, outdoor living, and architectural garden furniture direct-to-consumer brand.",
-                specialization: "Architectural Outdoor Furniture",
-                overview: "Balcoona designs contemporary outdoor furniture and patio living essentials that blend Scandinavian minimalism with weather-resistant durability. Balcoona delivers architectural style straight to residential and hospitality spaces.",
-                capabilities: [
-                    "Sustainably harvested teak, all-weather rope, and powder-coated alloys",
-                    "Direct-to-consumer digital showroom with augmented reality preview",
-                    "B2B hospitality supply contracts for luxury resorts and villas"
-                ],
-                monogram: "B",
-                img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "dazzledin", 
-                name: "Dazzledin", 
-                url: "https://dazzledin.com/", 
-                sectorId: 3, 
-                domain: "dazzledin.com", 
-                desc: "Luxury fashion, bespoke jewelry, and premier lifestyle digital marketplace curating global elegance.",
-                specialization: "Bespoke Jewelry & Luxury Fashion",
-                overview: "Dazzledin is a digital luxury destination offering curated fine jewelry, certified gemstones, and limited-edition artisan couture. The platform pairs bespoke customer consultations with trusted verification protocols.",
-                capabilities: [
-                    "GIA & IGI diamond certification tracking with 360-degree imagery",
-                    "Private concierge appointment booking for custom atelier commissions",
-                    "White-glove global insured shipping and authentication guarantees"
-                ],
-                monogram: "D",
-                img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&auto=format&fit=crop&q=80"
-            },
-
-            // Sector 4: Community Development & Social Impact (5) - Dark Forest Green Tint
-            { 
-                id: "thankyoujordan", 
-                name: "Thank You Jordan", 
-                url: "https://www.thankyoujordan.com/", 
-                sectorId: 4, 
-                domain: "thankyoujordan.com", 
-                desc: "National gratitude, social appreciation, and civic pride platform honoring community champions.",
-                specialization: "Civic Recognition & Social Gratitude",
-                overview: "Thank You Jordan celebrates everyday heroes, community volunteers, medical staff, and national champions who enrich society. Citizens nominate inspiring individuals whose stories are documented on this civic appreciation platform.",
-                capabilities: [
-                    "Community nomination engine with verified story documentation",
-                    "Annual national civic excellence awards and public exhibitions",
-                    "Civic engagement initiatives inspiring youth community volunteerism"
-                ],
-                monogram: "TJ",
-                img: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "banijordan", 
-                name: "Bani Jordan", 
-                url: "https://banijordan.org/", 
-                sectorId: 4, 
-                domain: "banijordan.org", 
-                desc: "Heritage preservation, cultural documentation, and grassroots community organization.",
-                specialization: "Heritage & Cultural Preservation",
-                overview: "Bani Jordan champions cultural heritage preservation, folkloric storytelling, and tribal historical archives across the Kingdom. It ensures traditions, crafts, and ancestral values remain accessible to upcoming generations.",
-                capabilities: [
-                    "Oral history digital preservation project and archival recordings",
-                    "Support for traditional artisanal handicraft cooperatives",
-                    "Cultural heritage festivals celebrating folklore, poetry, and culinary arts"
-                ],
-                monogram: "BJ",
-                img: "https://images.unsplash.com/photo-1548786811-dd6e453ccca7?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "irbidcharter", 
-                name: "Irbid Charter", 
-                url: "https://irbidcharter.com/", 
-                sectorId: 4, 
-                domain: "irbidcharter.com", 
-                desc: "Regional economic charter, municipal growth initiative, and urban development consortium.",
-                specialization: "Regional Economic Development",
-                overview: "Irbid Charter mobilizes public-private coalitions to accelerate Northern Jordan's economic modernization, tech cluster growth, and municipal sustainability. It serves as a strategic blueprint for regional civic pride.",
-                capabilities: [
-                    "Regional economic roundtables connecting universities and industry",
-                    "Municipal urban revitalization frameworks and green energy charters",
-                    "Local entrepreneurship hubs nurturing provincial startups"
-                ],
-                monogram: "IC",
-                img: "https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "signaturecentral", 
-                name: "Signature Central", 
-                url: "https://signaturecentral.org/", 
-                sectorId: 4, 
-                domain: "signaturecentral.org", 
-                desc: "Executive leadership network and philanthropic foundation driving sustainable social impact.",
-                specialization: "Philanthropic Grants & Leadership",
-                overview: "Signature Central convenes prominent regional business executives, family offices, and philanthropists to fund high-impact social initiatives in education, clean water access, and healthcare enablement.",
-                capabilities: [
-                    "Strategic philanthropic grant allocation with measurable KPI reporting",
-                    "Executive donor roundtables tackling systemic community challenges",
-                    "Long-term endowment funds supporting healthcare and poverty relief"
-                ],
-                monogram: "SC",
-                img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "sindyanorg", 
-                name: "Sindyan Org", 
-                url: "https://sindyan.org/", 
-                sectorId: 4, 
-                domain: "sindyan.org", 
-                desc: "Non-profit community welfare, youth enablement, and social development trust.",
-                specialization: "Social Welfare & Youth Enablement",
-                overview: "Sindyan Org acts as the non-profit welfare arm of Sindyan Holding. It executes community food security programs, university scholarship grants, and disaster relief aid, reflecting the holding group's commitment to social equity.",
-                capabilities: [
-                    "University scholarship funds for underprivileged high-achieving youth",
-                    "Emergency community welfare and seasonal family support baskets",
-                    "Local community center workshops fostering digital literacy"
-                ],
-                monogram: "SO",
-                img: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
-            },
-
-            // Sector 5: Operations, Ventures & Global Expos (3) - Royal Amethyst / Deep Indigo Tint
-            { 
-                id: "kingdomexpo", 
-                name: "Kingdom Expo", 
-                url: "https://kingdomexpo.org/", 
-                sectorId: 5, 
-                domain: "kingdomexpo.org", 
-                desc: "Global trade summits, international cultural pavilions, and premier mega-expo organizing body.",
-                specialization: "Mega-Expos & Trade Summits",
-                overview: "Kingdom Expo organizes world-class international exhibitions, bilateral commercial pavilions, and multi-day economic summits. The organization brings together heads of state, sovereign funds, and industry leaders.",
-                capabilities: [
-                    "Multi-hall exhibition management and VIP diplomatic protocols",
-                    "Interactive trade pavilion architecture and immersive multimedia setups",
-                    "B2B matchmaking suites driving cross-border commercial partnerships"
-                ],
-                monogram: "KE",
-                img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "naspire", 
-                name: "Naspire", 
-                url: "https://naspire.org/en", 
-                sectorId: 5, 
-                domain: "naspire.org", 
-                desc: "Strategic operational management, corporate incubation, and cross-border commercial execution.",
-                specialization: "Corporate Incubation & Operational Governance",
-                overview: "Naspire provides holding-level operational advisory, restructuring expertise, and shared management services for emerging enterprises across the EMEA region, maximizing operational synergy.",
-                capabilities: [
-                    "Enterprise ERP implementation and shared administrative services",
-                    "Corporate governance frameworks and compliance audit oversight",
-                    "International market expansion strategy and joint venture coordination"
-                ],
-                monogram: "N",
-                img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80"
-            },
-            { 
-                id: "sindyanholding", 
-                name: "Sindyan Holding Core", 
-                url: "https://sindyan.com/", 
-                sectorId: 5, 
-                domain: "sindyan.com", 
-                desc: "Executive headquarters, portfolio direction, sovereign wealth partnerships, and master governance.",
-                specialization: "Master Portfolio Governance",
-                overview: "The central directorate of Sindyan Holding coordinates strategic vision, capital allocation, sovereign wealth relationships, and executive board governance for all 21 conglomerate ventures.",
-                capabilities: [
-                    "Master capital allocation and multi-sector investment oversight",
-                    "Sovereign wealth and institutional investor relations",
-                    "Group-wide ESG stewardship and digital transformation roadmap"
-                ],
-                monogram: "SH",
-                img: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&auto=format&fit=crop&q=80"
-            }
+            {"id": "brudertc", "name": "Brüder", "url": "https://www.brudertc.com/", "sectorId": 1, "domain": "brudertc.com", "desc": "Supplies industrial pumps, valves, flow meters and fire pumps from Cairo.", "specialization": "Industrial pumps and fluid handling", "overview": "Brüder is based in Cairo. Its engineers match pumps and valves to each customer's duty point, and it supplies UL and FM listed fire pumps.", "capabilities": ["Pumps and valves chosen by engineers", "Flow meters and water treatment", "UL and FM fire protection equipment"], "monogram": "B", "img": "https://images.unsplash.com/photo-1698031610493-c19fa20dfeab?w=800&auto=format&fit=crop&q=80"},
+            {"id": "raknty", "name": "Raknty", "url": "https://raknty.com/index.php?lang=en", "sectorId": 1, "domain": "raknty.com", "desc": "Plans, builds and runs smart parking, with an app for bookings and payment.", "specialization": "Smart parking solutions", "overview": "Raknty handles studies, planning, installation and daily operation of parking sites, and offers an app for bookings and electronic payment.", "capabilities": ["Studies, planning and installation", "Operation and analysis of parking sites", "App for bookings and electronic payment"], "monogram": "R", "img": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=800&auto=format&fit=crop&q=80"},
+            {"id": "cfdp", "name": "CFDP UK", "url": "https://cfdp.co.uk/", "sectorId": 2, "domain": "cfdp.co.uk", "desc": "Online training in digital transformation for factories and exporters.", "specialization": "Factory digitalization training", "overview": "The program covers e-commerce, digital marketing, supply chains and Lean Six Sigma, and leads to a professional certification.", "capabilities": ["Core areas of digital transformation", "Flexible tracks, fully online", "Professional certification in factory digitalization"], "monogram": "C", "img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80"},
+            {"id": "youneer", "name": "Youneer", "url": "https://youneer.com/", "sectorId": 2, "domain": "youneer.com", "desc": "An education company in the group. Its website is not live yet.", "specialization": "Education", "overview": "Youneer is listed under education in the group's structure. Its website is not live yet, so details will be added when it opens.", "capabilities": [], "monogram": "Y", "img": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&auto=format&fit=crop&q=80"},
+            {"id": "arabnoor", "name": "ArabNoor Academy", "url": "https://www.arabnoor.academy", "sectorId": 2, "domain": "arabnoor.academy", "desc": "An online academy with courses, diplomas, freelancing tracks and an MBA.", "specialization": "Online courses and diplomas", "overview": "Learners subscribe for courses, take specialist diplomas and freelancing tracks, or follow an MBA with a partner university.", "capabilities": ["Subscription access to online courses", "Specialist diplomas and freelancing tracks", "MBA program with a partner university"], "monogram": "A", "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&auto=format&fit=crop&q=80"},
+            {"id": "speaku", "name": "Speaku", "url": "https://www.speaku.net/", "sectorId": 2, "domain": "speaku.net", "desc": "English modules for different goals, from everyday phrases to IELTS.", "specialization": "English learning", "overview": "SpeakU helps learners find the right English module for their goals. It offers a free level check and modules from everyday phrases to IELTS preparation.", "capabilities": ["Free level check", "English modules for different goals", "Months of access"], "monogram": "S", "img": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&auto=format&fit=crop&q=80"},
+            {"id": "fikrapedia", "name": "Fikrapedia", "url": "https://fikrapedia.com/en", "sectorId": 3, "domain": "fikrapedia.com", "desc": "A place to share investment ideas and meet investors.", "specialization": "Investment collaboration", "overview": "Fikrapedia is a marketplace for investment ideas. Innovators present their ideas, and investors and syndicates discover opportunities and fund them.", "capabilities": ["Share and discover investment ideas", "Connect innovators with investors and syndicates", "Available in Arabic and English"], "monogram": "F", "img": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&auto=format&fit=crop&q=80"},
+            {"id": "startup100", "name": "Startup 100", "url": "https://startup100.io", "sectorId": 3, "domain": "startup100.io", "desc": "A Micro Bachelor's Degree for building and launching a startup.", "specialization": "Entrepreneurship education", "overview": "Startup 100 offers a Micro Bachelor's Degree in entrepreneurship. Students learn, build, pitch and launch their own startups with the help of mentors.", "capabilities": ["Micro Bachelor's Degree in entrepreneurship", "Mentors and a practical curriculum", "Learn, build, pitch and launch"], "monogram": "S", "img": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=80"},
+            {"id": "dazzledin", "name": "Dazzledin", "url": "https://dazzledin.com/", "sectorId": 3, "domain": "dazzledin.com", "desc": "A business that connects talent with opportunity. Its website is a simple landing page for now.", "specialization": "Talent and opportunity", "overview": "Dazzledin presents itself as a business that connects talent with opportunity. Its website is a simple landing page with a contact form for now.", "capabilities": [], "monogram": "D", "img": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&auto=format&fit=crop&q=80"},
+            {"id": "signaturecentral", "name": "Signature Central", "url": "https://signaturecentral.org/", "sectorId": 4, "domain": "signaturecentral.org", "desc": "A hub where institutions issue and verify academic records.", "specialization": "Academic records and verification", "overview": "Institutions issue digital academic records that can be verified in seconds.", "capabilities": ["Digitally secure academic records", "Verification in seconds", "One regional hub for institutions"], "monogram": "S", "img": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80"},
+            {"id": "addmission", "name": "Addmission", "url": "https://www.addmission.org/en", "sectorId": 4, "domain": "addmission.org", "desc": "One profile, many universities, from matching to enrollment.", "specialization": "University admission service", "overview": "Students get free smart matching and initial approvals, then pay one application fee from admission to enrollment.", "capabilities": ["Free smart matching to universities and majors", "Initial approvals before a full application", "One application fee, from admission to enrollment"], "monogram": "A", "img": "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=800&auto=format&fit=crop&q=80"},
+            {"id": "researchefy", "name": "Researchefy", "url": "https://www.researchefy.com/", "sectorId": 4, "domain": "researchefy.com", "desc": "A workspace where students plan, research, write, cite and improve academic work.", "specialization": "AI research studio for students", "overview": "An AI research studio for university students, from a first essay to a doctoral thesis. It helps them plan, research, write, cite and improve.", "capabilities": ["Planning, research and writing in one workspace", "Citations and guides for academic work", "Templates and plans for students and universities"], "monogram": "R", "img": "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=800&auto=format&fit=crop&q=80"},
+            {"id": "kingdomexpo", "name": "Kingdom Expo", "url": "https://kingdomexpo.org/", "sectorId": 5, "domain": "kingdomexpo.org", "desc": "The group's expo and events business. Its website is not reachable at the moment.", "specialization": "Expos and events", "overview": "Kingdom Expo is the group's expo and events business. Its website is not reachable at the moment, so details will be added once it is live.", "capabilities": [], "monogram": "K", "img": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80"},
+            {"id": "job50", "name": "Job 50", "url": "https://job50.org/", "sectorId": 5, "domain": "job50.org", "desc": "An Arabic guide, step by step, to work that fits your qualifications.", "specialization": "Career guidance", "overview": "Job 50 is an Arabic guide to finding a job, step by step. Visitors see where they are in the search, from finding their goal to applying and interviewing, and get the next step to take.", "capabilities": ["Steps from goal to interview", "Reminders to help you keep going", "Written in Arabic"], "monogram": "J", "img": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80"},
+            {"id": "naspire", "name": "Naspire", "url": "https://naspire.org/en", "sectorId": 5, "domain": "naspire.org", "desc": "A network where professionals and business owners exchange referrals and find jobs.", "specialization": "Referral and opportunity network", "overview": "Naspire is a business referral and opportunity network. Members join a local chapter, exchange qualified referrals, learn in the academy and find jobs and events in one place.", "capabilities": ["Local chapters", "Qualified business referrals", "An academy, events and jobs"], "monogram": "N", "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80"},
+            {"id": "zeyoo", "name": "Zeyoo App", "url": "https://zeyoo.app/", "sectorId": 5, "domain": "zeyoo.app", "desc": "A marketplace that connects brands and creators. Brands pay for verified views.", "specialization": "Creator marketing", "overview": "Zeyoo connects brands and creators around one metric, verified views. Brands launch a campaign and set a rate, and creators earn for the views their posts bring.", "capabilities": ["Campaigns for brands and creators", "Payment for verified views", "Payouts to a creator wallet"], "monogram": "Z", "img": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&auto=format&fit=crop&q=80"},
+            {"id": "rawaahotel", "name": "Rawaa Hotel", "url": "https://rawaahotel.com/", "sectorId": 6, "domain": "rawaahotel.com", "desc": "The group's hotel business. Its website is not reachable at the moment.", "specialization": "Hotel and hospitality", "overview": "Rawaa Hotel is the group's hotel business. Its website is not reachable at the moment, so details will be added once it is live.", "capabilities": [], "monogram": "R", "img": "https://images.unsplash.com/photo-1621293954908-907159247fc8?w=800&auto=format&fit=crop&q=80"},
+            {"id": "passcode", "name": "Passcode Coffee", "url": "https://passcode.coffee/", "sectorId": 6, "domain": "passcode.coffee", "desc": "The group's coffee brand. Its website is not reachable at the moment.", "specialization": "Coffee", "overview": "Passcode is the group's coffee brand. Its website is not reachable at the moment, so details will be added once it is live.", "capabilities": [], "monogram": "P", "img": "https://images.unsplash.com/photo-1608552265244-2641402dac92?w=800&auto=format&fit=crop&q=80"},
+            {"id": "balcoona", "name": "Balcoona", "url": "https://balcoona.com/", "sectorId": 7, "domain": "balcoona.com", "desc": "A property marketplace to find homes, meet verified companies and join buyer groups.", "specialization": "Real estate marketplace", "overview": "Balcoona is a real estate marketplace. Buyers discover properties, connect with verified companies and join buyer groups, and sellers reach interested buyers, all in one place.", "capabilities": ["Property search and discovery", "Verified companies", "Buyer groups"], "monogram": "B", "img": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80"},
+            {"id": "mawrid", "name": "Mawrid", "url": "https://www.mawrid.net/", "sectorId": 7, "domain": "mawrid.net", "desc": "B2B dropshipping that links sellers with verified suppliers. In beta.", "specialization": "B2B dropshipping", "overview": "Mawrid is a B2B dropshipping marketplace, now in beta. Sellers list products from verified suppliers and sell them without holding stock, while suppliers reach more sellers.", "capabilities": ["Verified suppliers", "Sell without holding inventory", "Available in Arabic and English"], "monogram": "M", "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80"},
+            {"id": "thankyoujordan", "name": "Thank You Jordan", "url": "https://www.thankyoujordan.com/", "sectorId": 8, "domain": "thankyoujordan.com", "desc": "A national program through which people give Jordan a personal thank-you.", "specialization": "National giving", "overview": "Thank You Jordan is a national program that lets Jordanians, especially those living abroad, give Jordan a personal thank-you through a contribution, such as jobs, community projects, training, scholarships or an endowment.", "capabilities": ["Ways to contribute", "Jobs, training and scholarships", "Community projects and endowments"], "monogram": "T", "img": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&auto=format&fit=crop&q=80"},
+            {"id": "banijordan", "name": "Bani Jordan", "url": "https://banijordan.org/", "sectorId": 8, "domain": "banijordan.org", "desc": "A community network with forums, groups, a marketplace, courses, jobs and events.", "specialization": "Community network", "overview": "Bani Jordan is an online community. Members share updates, join forums and groups, and use pages for a marketplace, courses, jobs and events.", "capabilities": ["Forums and groups", "Marketplace and jobs", "Courses and events"], "monogram": "B", "img": "https://images.unsplash.com/photo-1548786811-dd6e453ccca7?w=800&auto=format&fit=crop&q=80"},
+            {"id": "irbidcharter", "name": "Irbid Charter", "url": "https://irbidcharter.com/", "sectorId": 8, "domain": "irbidcharter.com", "desc": "Its website is a landing page and contact form for now.", "specialization": "Launching soon", "overview": "Irbid Charter promises a comfortable journey. Its website is a landing page with a contact form for now, and says more is launching soon.", "capabilities": [], "monogram": "I", "img": "https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&auto=format&fit=crop&q=80"},
+            {"id": "ideas100", "name": "Ideas 100", "url": "https://ideas100.com/", "sectorId": 8, "domain": "ideas100.com", "desc": "Backs small startup ideas. People vote, and the best idea wins a prize.", "specialization": "Idea competition", "overview": "Ideas 100 supports startup ideas that can begin with a small budget. People submit an idea, the community votes, and the winning idea earns a prize.", "capabilities": ["Submit an idea or vote for one", "A prize backed by sponsors", "Built for small, low-budget projects"], "monogram": "I", "img": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&auto=format&fit=crop&q=80"},
+            {"id": "tomorrowandforever", "name": "Tomorrow and Forever", "url": "https://www.tomorrowandforever.com/", "sectorId": 9, "domain": "tomorrowandforever.com", "desc": "A book by the founder with practical rules for a balanced life.", "specialization": "Book", "overview": "Practical rules for this world and the next, written by the founder. Proceeds go to ongoing charity.", "capabilities": ["Rules for this world and the next", "Practical steps and documented examples", "Proceeds given to ongoing charity"], "monogram": "T", "img": "https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=800&auto=format&fit=crop&q=80"},
+            {"id": "thankyoulinda", "name": "Thank You Linda", "url": "https://www.thankyoulinda.com/", "sectorId": 9, "domain": "thankyoulinda.com", "desc": "A husband's thank-you to his wife, shared as approaches to family life.", "specialization": "Book", "overview": "Approaches to family life tied to the Prophet's example, with workshops to apply them. Proceeds support an endowment.", "capabilities": ["Approaches to family life", "Workshops to put each into practice", "Proceeds given as an endowment"], "monogram": "T", "img": "https://images.unsplash.com/photo-1758977404820-e68ed95cd2ed?w=800&auto=format&fit=crop&q=80"},
+            {"id": "mapforgood", "name": "Map for Good", "url": "https://mapforgood.org/", "sectorId": 9, "domain": "mapforgood.org", "desc": "The founder's plan for doing good. Its website is not live yet.", "specialization": "Founder's plan", "overview": "Details will be added here when its website opens.", "capabilities": [], "monogram": "M", "img": "https://images.unsplash.com/photo-1519992599773-1e1d4029929d?w=800&auto=format&fit=crop&q=80"},
+            {"id": "mateenameen", "name": "Mateen Ameen", "url": "https://mateenameen.com/", "sectorId": 9, "domain": "mateenameen.com", "desc": "The founder's training project. Its website is not live yet.", "specialization": "Training", "overview": "Details will be added here when its website opens.", "capabilities": [], "monogram": "M", "img": "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=800&auto=format&fit=crop&q=80"}
         ];
 
         // Round 7: 21 platforms regrouped into 7 categories; the orbit is ordered by category
-        const SINDYAN_CATEGORY_OF = {"balcoona": 1, "dazzledin": 1, "arabnoor": 2, "mawrid": 2, "fikrapedia": 2, "cfdp": 2, "ideas100": 3, "startup100": 3, "naspire": 3, "zeyoo": 4, "raknty": 4, "speaku": 4, "job50": 5, "youneer": 5, "signaturecentral": 5, "sindyanorg": 5, "kingdomexpo": 6, "banijordan": 6, "thankyoujordan": 6, "sindyanholding": 7, "irbidcharter": 7};
+        const SINDYAN_CATEGORY_OF = {"brudertc": 1, "raknty": 1, "cfdp": 2, "youneer": 2, "arabnoor": 2, "speaku": 2, "fikrapedia": 3, "startup100": 3, "dazzledin": 3, "signaturecentral": 4, "addmission": 4, "researchefy": 4, "kingdomexpo": 5, "job50": 5, "naspire": 5, "zeyoo": 5, "rawaahotel": 6, "passcode": 6, "balcoona": 7, "mawrid": 7, "thankyoujordan": 8, "banijordan": 8, "irbidcharter": 8, "ideas100": 8, "tomorrowandforever": 9, "thankyoulinda": 9, "mapforgood": 9, "mateenameen": 9};
         WEBSITES.forEach(w => { w.sectorId = SINDYAN_CATEGORY_OF[w.id] || w.sectorId; });
         WEBSITES.sort((a, b) => a.sectorId - b.sectorId);
         WEBSITES.forEach((w, idx) => {
@@ -3800,7 +3633,7 @@ html.preview-categories-mode .section_zerofluff {
             ctx.shadowBlur = 0;
 
             // 6. Frosted Pill Badge (Apple Precision Minimalist Pill) - Centered
-            const pillText = (window.SindyanI18n && window.SindyanI18n.lang === 'ar') ? window.SindyanI18n.t('categories.' + sec.key + '.name') : sec.name.toUpperCase();
+            const pillText = (window.SindyanI18n && window.SindyanI18n.lang === 'ar') ? window.SindyanI18n.t('categories.' + sec.key + '.shortName') : sec.short.toUpperCase();
             ctx.font = '600 11px "Inter", "IBM Plex Sans Arabic", sans-serif';
             const textMetrics = ctx.measureText(pillText);
             const pillW = textMetrics.width + 24;
@@ -3848,7 +3681,7 @@ html.preview-categories-mode .section_zerofluff {
 
             ctx.fillStyle = "#ffffff";
             ctx.font = '600 14px "Inter", "IBM Plex Sans Arabic", sans-serif';
-            ctx.fillText("@" + site.domain, 86, 622);
+            ctx.fillText(site.domain, 86, 622);
 
             ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
             ctx.font = '400 12px "Inter", "IBM Plex Sans Arabic", sans-serif';
@@ -4164,15 +3997,15 @@ html.preview-categories-mode .section_zerofluff {
             // The number
             ctx.textAlign = 'left'; ctx.fillStyle = P.ink; ctx.font = '600 170px ' + DISPLAY;
             if ('letterSpacing' in ctx) ctx.letterSpacing = '-8px';
-            ctx.fillText('21', 30, 226);
+            ctx.fillText('Oak', 30, 226);
             if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
             ctx.fillStyle = P.soft; ctx.font = '500 16px ' + BODY;
-            ctx.fillText('specialized platforms,', 36, 262);
-            ctx.fillText('five strategic sectors.', 36, 286);
+            ctx.fillText('A group of companies,', 36, 262);
+            ctx.fillText('rooted and built to grow.', 36, 286);
 
             // Sector list
-            const rows = [['Technology & Digital', '5', '--sec1-color'], ['Education & Training', '6', '--sec2-color'], ['E-Commerce & Retail', '2', '--sec3-color'],
-                          ['Community & Impact', '5', '--sec4-color'], ['Operations & Expos', '3', '--sec5-color']];
+            const rows = [['Industry', '', '--sec1-color'], ['Education', '', '--sec2-color'], ['Enterprise', '', '--sec3-color'],
+                          ['Technology', '', '--sec4-color'], ['Investment', '', '--sec5-color']];
             const y0 = 322, rh = 47;
             rows.forEach((r, i) => {
                 const y = y0 + i * rh;
@@ -4868,7 +4701,7 @@ html.preview-categories-mode .section_zerofluff {
                     avEl.style.color = sec.hex;
                 }
                 const domEl = document.getElementById('corner-domain');
-                if (domEl) domEl.innerText = "@" + site.domain;
+                if (domEl) domEl.innerText = site.domain;
                 const subEl = document.getElementById('corner-subtext');
                 if (subEl) subEl.innerText = site.specialization;
             }
@@ -4893,7 +4726,7 @@ html.preview-categories-mode .section_zerofluff {
 
             document.getElementById('detail-page-sector-name').innerText = sec.name;
             document.getElementById('detail-page-specialization').innerText = site.specialization;
-            document.getElementById('detail-page-index-number').innerText = `${site.index + 1 < 10 ? '0' : ''}${site.index + 1} of 21 platforms`;
+            document.getElementById('detail-page-index-number').innerText = `#${site.index + 1 < 10 ? '0' : ''}${site.index + 1} of 21 Entities`;
             document.getElementById('detail-page-overview-text').innerText = site.overview;
 
             const list = document.getElementById('detail-page-capabilities-list');
@@ -5037,7 +4870,7 @@ html.preview-categories-mode .section_zerofluff {
             function cloudTile(seed, count, minS, maxS, W, H) {
                 const c = document.createElement('canvas'); c.width = W; c.height = H;
                 const x = c.getContext('2d'), rnd = mulberry32(seed);
-                if ('filter' in x) x.filter = 'blur(1.6px)';
+                if ('filter' in x) x.filter = 'blur(3.6px)';
                 for (let i = 0; i < count; i++) {
                     const cx = rnd() * W, cy = H * (0.28 + rnd() * 0.46), s = minS + rnd() * (maxS - minS);
                     const puffs = [];
@@ -5050,13 +4883,13 @@ html.preview-categories-mode .section_zerofluff {
                         puffs.forEach(p => {            // cool shadow underside
                             const px = cx + off + p.px, py = cy + p.py + p.r * 0.28;
                             const g = x.createRadialGradient(px, py, 0, px, py, p.r);
-                            g.addColorStop(0, 'rgba(112,142,186,0.42)'); g.addColorStop(1, 'rgba(112,142,186,0)');
+                            g.addColorStop(0, 'rgba(112,142,196,0.26)'); g.addColorStop(1, 'rgba(112,142,186,0)');
                             x.fillStyle = g; x.beginPath(); x.arc(px, py, p.r, 0, Math.PI * 2); x.fill();
                         });
                         puffs.forEach(p => {            // sunlit tops
                             const px = cx + off + p.px, py = cy + p.py;
                             const g = x.createRadialGradient(px - p.r * 0.2, py - p.r * 0.38, 0, px, py, p.r);
-                            g.addColorStop(0, 'rgba(255,255,255,0.96)'); g.addColorStop(0.6, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+                            g.addColorStop(0, 'rgba(255,255,255,0.78)'); g.addColorStop(0.6, 'rgba(255,255,255,0.34)'); g.addColorStop(1, 'rgba(255,255,255,0)');
                             x.fillStyle = g; x.beginPath(); x.arc(px, py, p.r, 0, Math.PI * 2); x.fill();
                         });
                     });
@@ -5065,8 +4898,8 @@ html.preview-categories-mode .section_zerofluff {
             }
             function buildSky() {
                 const far = document.querySelector('.cloud-layer.far'), near = document.querySelector('.cloud-layer.near');
-                if (far) far.style.backgroundImage = 'url(' + cloudTile(7, 7, 190, 300, 1800, 460) + ')';
-                if (near) near.style.backgroundImage = 'url(' + cloudTile(23, 5, 300, 460, 1800, 560) + ')';
+                if (far) far.style.backgroundImage = 'url(' + cloudTile(7, 4, 190, 300, 1800, 460) + ')';
+                if (near) near.style.backgroundImage = 'url(' + cloudTile(23, 3, 300, 460, 1800, 560) + ')';
                 const stars = document.querySelector('.hero-stars');
                 if (stars) {
                     const c = document.createElement('canvas'); c.width = 1600; c.height = 900;
@@ -5224,13 +5057,13 @@ html.preview-categories-mode .section_zerofluff {
         });
     
     </script>
-    <script>window.SINDYAN_PLATFORM_COPY = {"balcoona": {"desc": "A direct-to-consumer brand of architectural garden furniture and pieces for the modern home.", "specialization": "Outdoor and garden furniture", "overview": "Balcoona is a direct-to-consumer brand for outdoor living. It designs architectural garden furniture and pieces for the modern home, made to suit balconies, patios and gardens.", "capabilities": ["Architectural outdoor and garden furniture", "Weather-resistant materials", "Online showroom with direct ordering"]}, "dazzledin": {"desc": "An online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces from around the world.", "specialization": "Jewelry and luxury fashion", "overview": "Dazzledin is an online marketplace for bespoke jewelry, luxury fashion and lifestyle pieces. It curates designs from around the world and offers personal consultations for custom work.", "capabilities": ["Curated jewelry and fashion collections", "Consultations for bespoke pieces", "Certified gemstone information"]}, "arabnoor": {"desc": "An online academy of accredited executive diplomas, masterclasses and certified courses for working professionals.", "specialization": "Executive education and upskilling", "overview": "ArabNoor Academy is an online academy for working professionals. It offers accredited executive diplomas, masterclasses and certified courses for people who want to build new skills.", "capabilities": ["Accredited executive diplomas", "Live online masterclasses", "Certified courses and digital credentials"]}, "mawrid": {"desc": "A gateway to educational content and knowledge repositories for institutions, researchers and students.", "specialization": "Academic content repositories", "overview": "Mawrid is a gateway to educational content and institutional knowledge repositories. It serves schools, universities, researchers and students by organizing academic material so it is easy to find and use.", "capabilities": ["Searchable catalog of academic content", "Institutional knowledge repositories", "Licensing and classroom distribution tools"]}, "fikrapedia": {"desc": "A digital encyclopedia and archive of verified research that keeps Arab knowledge open to every reader.", "specialization": "Digital encyclopedia and research", "overview": "Fikrapedia is a digital encyclopedia and research archive. It keeps Arab knowledge open to every reader, with reference material across science, history, philosophy and technology.", "capabilities": ["Open-access encyclopedia entries", "Archive of verified research", "Arabic reference material across many fields"]}, "cfdp": {"desc": "Professional training in finance and banking, delivered to accredited international standards.", "specialization": "Finance and banking training", "overview": "CFDP UK, the Centre for Finance and Development Professional, trains people working in finance and banking. Its programs follow accredited international standards and focus on practical, job-ready skills.", "capabilities": ["Accredited professional certifications", "Compliance and regulation courses", "Case-based financial modeling practice"]}, "ideas100": {"desc": "A crowdsourced incubator that helps people develop original concepts, patent them and turn them into products.", "specialization": "Innovation incubation and patents", "overview": "Ideas 100 is a crowdsourced innovation incubator. It invites inventors and problem-solvers to share concepts, then helps the strongest ones through review, prototyping and patenting toward real products.", "capabilities": ["Open submission of new concepts", "Patent viability review", "Support with early prototypes"]}, "startup100": {"desc": "A venture builder that mentors early founders and helps young startups grow.", "specialization": "Venture building and mentoring", "overview": "Startup 100 is a venture builder for early founders. It mentors new teams and gives practical help with operations and growth as their companies find their footing.", "capabilities": ["Structured programs for early founders", "Hands-on mentoring and growth advice", "Help with legal and operational setup"]}, "naspire": {"desc": "Helps growing companies with operations, corporate incubation and commercial work across borders.", "specialization": "Corporate incubation and operations", "overview": "Naspire supports growing companies with operational management and corporate incubation. It helps them set up sound governance, run shared services and carry out commercial work across borders.", "capabilities": ["Shared administrative and operational services", "Corporate governance and compliance support", "Planning for cross-border expansion"]}, "zeyoo": {"desc": "Mobile apps and smart software, built to make everyday tasks on the phone simpler.", "specialization": "Mobile apps and smart software", "overview": "Zeyoo builds mobile apps and smart software for everyday use. It designs, develops and maintains products for iOS and Android, with a focus on clear interfaces and useful automation.", "capabilities": ["Mobile apps for iOS and Android", "Clear, user-centered interface design", "Automation for everyday digital tasks"]}, "raknty": {"desc": "A smart parking and urban mobility platform that automates how parking and city transit are managed.", "specialization": "Smart parking and mobility", "overview": "Raknty is a smart parking and urban mobility platform. It helps drivers find space and helps operators manage parking, by automating occupancy tracking, reservations and payment.", "capabilities": ["Real-time parking occupancy tracking", "Advance parking space reservations", "Contact-free parking payments"]}, "speaku": {"desc": "A platform for real-time voice calls and team chat, so teams can work in one place.", "specialization": "Voice calls and team chat", "overview": "Speaku is a communication platform for real-time voice and team chat. It helps organizations and their teams talk, message and meet in one place, wherever their people are.", "capabilities": ["Real-time voice calls", "Secure team and client messaging", "Multi-party audio conferences"]}, "job50": {"desc": "A careers platform that matches job seekers with employers and supports placement into work across the country.", "specialization": "Talent matching and job placement", "overview": "Job 50 is a careers platform that connects job seekers with employers. It matches people to roles by their skills and supports them through to placement.", "capabilities": ["Skills-based candidate matching", "Candidate profiles and portfolios", "Interview scheduling with employers"]}, "youneer": {"desc": "Hands-on leadership and creative training that prepares young people to lead in their communities and careers.", "specialization": "Youth leadership and creative skills", "overview": "Youneer offers hands-on leadership and creative skills training for young people. Its programs help them build confidence, work in teams and prepare to lead in their communities and careers.", "capabilities": ["Youth innovation challenges", "Creative arts and media workshops", "Mentoring for young leaders"]}, "signaturecentral": {"desc": "A network of executive leaders and a philanthropic foundation, working toward lasting social impact.", "specialization": "Leadership network and philanthropy", "overview": "Signature Central is a network of executive leaders and a philanthropic foundation. Its members work together to fund and guide social initiatives with lasting impact.", "capabilities": ["Philanthropic grants for social initiatives", "Roundtables for leaders and donors", "Long-term support for community causes"]}, "sindyanorg": {"desc": "A non-profit trust that supports young people, community welfare and social development.", "specialization": "Community welfare and youth support", "overview": "Sindyan Org is a non-profit trust for community welfare, youth support and social development. It works with local communities on practical help for families and young people.", "capabilities": ["Support for young people's education", "Community welfare programs", "Local skills and digital literacy workshops"]}, "kingdomexpo": {"desc": "Organizes international trade summits, cultural pavilions and large expos where businesses and cultures meet.", "specialization": "Trade expos and summits", "overview": "Kingdom Expo organizes international trade summits, cultural pavilions and large exhibitions. It brings businesses, institutions and cultures together to meet, trade and build partnerships.", "capabilities": ["Exhibition planning and management", "Trade and cultural pavilion design", "Business matchmaking between exhibitors"]}, "banijordan": {"desc": "Documents and preserves cultural heritage, and supports the grassroots community groups that keep it alive.", "specialization": "Heritage and cultural preservation", "overview": "Bani Jordan documents and preserves cultural heritage. It records traditions and stories, and supports the grassroots community groups that keep crafts and customs alive for younger generations.", "capabilities": ["Oral history recording and archiving", "Support for traditional craft groups", "Cultural heritage events"]}, "thankyoujordan": {"desc": "A national platform that honors community champions and encourages a culture of gratitude and civic pride.", "specialization": "Civic recognition and gratitude", "overview": "Thank You Jordan is a national platform that honors community champions. People nominate those who serve others, and their stories are shared to encourage gratitude and civic pride.", "capabilities": ["Public nomination of community champions", "Documented stories of service", "Initiatives that encourage volunteering"]}, "sindyanholding": {"desc": "The group's headquarters, which sets portfolio direction and governance standards for every platform.", "specialization": "Group direction and governance", "overview": "Sindyan Holding Core is the group's headquarters. It sets direction and governance standards for every platform, oversees investment across the seven sectors and supports the people who run each one.", "capabilities": ["Portfolio direction and planning", "Group-wide governance standards", "Oversight of investment across sectors"]}, "irbidcharter": {"desc": "A regional economic charter and consortium that supports municipal growth and urban development.", "specialization": "Regional economic development", "overview": "Irbid Charter is a regional economic charter and development consortium. It brings partners together to support municipal growth, urban development and local enterprise.", "capabilities": ["Roundtables linking universities and industry", "Urban development frameworks", "Support for local entrepreneurs"]}};</script>
+    <script>window.SINDYAN_PLATFORM_COPY = {"brudertc": {"desc": "Supplies industrial pumps, valves, flow meters and fire pumps from Cairo.", "specialization": "Industrial pumps and fluid handling", "overview": "Brüder is based in Cairo. Its engineers match pumps and valves to each customer's duty point, and it supplies UL and FM listed fire pumps.", "capabilities": ["Pumps and valves chosen by engineers", "Flow meters and water treatment", "UL and FM fire protection equipment"]}, "raknty": {"desc": "Plans, builds and runs smart parking, with an app for bookings and payment.", "specialization": "Smart parking solutions", "overview": "Raknty handles studies, planning, installation and daily operation of parking sites, and offers an app for bookings and electronic payment.", "capabilities": ["Studies, planning and installation", "Operation and analysis of parking sites", "App for bookings and electronic payment"]}, "cfdp": {"desc": "Online training in digital transformation for factories and exporters.", "specialization": "Factory digitalization training", "overview": "The program covers e-commerce, digital marketing, supply chains and Lean Six Sigma, and leads to a professional certification.", "capabilities": ["Core areas of digital transformation", "Flexible tracks, fully online", "Professional certification in factory digitalization"]}, "youneer": {"desc": "An education company in the group. Its website is not live yet.", "specialization": "Education", "overview": "Youneer is listed under education in the group's structure. Its website is not live yet, so details will be added when it opens."}, "arabnoor": {"desc": "An online academy with courses, diplomas, freelancing tracks and an MBA.", "specialization": "Online courses and diplomas", "overview": "Learners subscribe for courses, take specialist diplomas and freelancing tracks, or follow an MBA with a partner university.", "capabilities": ["Subscription access to online courses", "Specialist diplomas and freelancing tracks", "MBA program with a partner university"]}, "speaku": {"desc": "English modules for different goals, from everyday phrases to IELTS.", "specialization": "English learning", "overview": "SpeakU helps learners find the right English module for their goals. It offers a free level check and modules from everyday phrases to IELTS preparation.", "capabilities": ["Free level check", "English modules for different goals", "Months of access"]}, "fikrapedia": {"desc": "A place to share investment ideas and meet investors.", "specialization": "Investment collaboration", "overview": "Fikrapedia is a marketplace for investment ideas. Innovators present their ideas, and investors and syndicates discover opportunities and fund them.", "capabilities": ["Share and discover investment ideas", "Connect innovators with investors and syndicates", "Available in Arabic and English"]}, "startup100": {"desc": "A Micro Bachelor's Degree for building and launching a startup.", "specialization": "Entrepreneurship education", "overview": "Startup 100 offers a Micro Bachelor's Degree in entrepreneurship. Students learn, build, pitch and launch their own startups with the help of mentors.", "capabilities": ["Micro Bachelor's Degree in entrepreneurship", "Mentors and a practical curriculum", "Learn, build, pitch and launch"]}, "dazzledin": {"desc": "A business that connects talent with opportunity. Its website is a simple landing page for now.", "specialization": "Talent and opportunity", "overview": "Dazzledin presents itself as a business that connects talent with opportunity. Its website is a simple landing page with a contact form for now."}, "signaturecentral": {"desc": "A hub where institutions issue and verify academic records.", "specialization": "Academic records and verification", "overview": "Institutions issue digital academic records that can be verified in seconds.", "capabilities": ["Digitally secure academic records", "Verification in seconds", "One regional hub for institutions"]}, "addmission": {"desc": "One profile, many universities, from matching to enrollment.", "specialization": "University admission service", "overview": "Students get free smart matching and initial approvals, then pay one application fee from admission to enrollment.", "capabilities": ["Free smart matching to universities and majors", "Initial approvals before a full application", "One application fee, from admission to enrollment"]}, "researchefy": {"desc": "A workspace where students plan, research, write, cite and improve academic work.", "specialization": "AI research studio for students", "overview": "An AI research studio for university students, from a first essay to a doctoral thesis. It helps them plan, research, write, cite and improve.", "capabilities": ["Planning, research and writing in one workspace", "Citations and guides for academic work", "Templates and plans for students and universities"]}, "kingdomexpo": {"desc": "The group's expo and events business. Its website is not reachable at the moment.", "specialization": "Expos and events", "overview": "Kingdom Expo is the group's expo and events business. Its website is not reachable at the moment, so details will be added once it is live."}, "job50": {"desc": "An Arabic guide, step by step, to work that fits your qualifications.", "specialization": "Career guidance", "overview": "Job 50 is an Arabic guide to finding a job, step by step. Visitors see where they are in the search, from finding their goal to applying and interviewing, and get the next step to take.", "capabilities": ["Steps from goal to interview", "Reminders to help you keep going", "Written in Arabic"]}, "naspire": {"desc": "A network where professionals and business owners exchange referrals and find jobs.", "specialization": "Referral and opportunity network", "overview": "Naspire is a business referral and opportunity network. Members join a local chapter, exchange qualified referrals, learn in the academy and find jobs and events in one place.", "capabilities": ["Local chapters", "Qualified business referrals", "An academy, events and jobs"]}, "zeyoo": {"desc": "A marketplace that connects brands and creators. Brands pay for verified views.", "specialization": "Creator marketing", "overview": "Zeyoo connects brands and creators around one metric, verified views. Brands launch a campaign and set a rate, and creators earn for the views their posts bring.", "capabilities": ["Campaigns for brands and creators", "Payment for verified views", "Payouts to a creator wallet"]}, "rawaahotel": {"desc": "The group's hotel business. Its website is not reachable at the moment.", "specialization": "Hotel and hospitality", "overview": "Rawaa Hotel is the group's hotel business. Its website is not reachable at the moment, so details will be added once it is live."}, "passcode": {"desc": "The group's coffee brand. Its website is not reachable at the moment.", "specialization": "Coffee", "overview": "Passcode is the group's coffee brand. Its website is not reachable at the moment, so details will be added once it is live."}, "balcoona": {"desc": "A property marketplace to find homes, meet verified companies and join buyer groups.", "specialization": "Real estate marketplace", "overview": "Balcoona is a real estate marketplace. Buyers discover properties, connect with verified companies and join buyer groups, and sellers reach interested buyers, all in one place.", "capabilities": ["Property search and discovery", "Verified companies", "Buyer groups"]}, "mawrid": {"desc": "B2B dropshipping that links sellers with verified suppliers. In beta.", "specialization": "B2B dropshipping", "overview": "Mawrid is a B2B dropshipping marketplace, now in beta. Sellers list products from verified suppliers and sell them without holding stock, while suppliers reach more sellers.", "capabilities": ["Verified suppliers", "Sell without holding inventory", "Available in Arabic and English"]}, "thankyoujordan": {"desc": "A national program through which people give Jordan a personal thank-you.", "specialization": "National giving", "overview": "Thank You Jordan is a national program that lets Jordanians, especially those living abroad, give Jordan a personal thank-you through a contribution, such as jobs, community projects, training, scholarships or an endowment.", "capabilities": ["Ways to contribute", "Jobs, training and scholarships", "Community projects and endowments"]}, "banijordan": {"desc": "A community network with forums, groups, a marketplace, courses, jobs and events.", "specialization": "Community network", "overview": "Bani Jordan is an online community. Members share updates, join forums and groups, and use pages for a marketplace, courses, jobs and events.", "capabilities": ["Forums and groups", "Marketplace and jobs", "Courses and events"]}, "irbidcharter": {"desc": "Its website is a landing page and contact form for now.", "specialization": "Launching soon", "overview": "Irbid Charter promises a comfortable journey. Its website is a landing page with a contact form for now, and says more is launching soon."}, "ideas100": {"desc": "Backs small startup ideas. People vote, and the best idea wins a prize.", "specialization": "Idea competition", "overview": "Ideas 100 supports startup ideas that can begin with a small budget. People submit an idea, the community votes, and the winning idea earns a prize.", "capabilities": ["Submit an idea or vote for one", "A prize backed by sponsors", "Built for small, low-budget projects"]}, "tomorrowandforever": {"desc": "A book by the founder with practical rules for a balanced life.", "specialization": "Book", "overview": "Practical rules for this world and the next, written by the founder. Proceeds go to ongoing charity.", "capabilities": ["Rules for this world and the next", "Practical steps and documented examples", "Proceeds given to ongoing charity"]}, "thankyoulinda": {"desc": "A husband's thank-you to his wife, shared as approaches to family life.", "specialization": "Book", "overview": "Approaches to family life tied to the Prophet's example, with workshops to apply them. Proceeds support an endowment.", "capabilities": ["Approaches to family life", "Workshops to put each into practice", "Proceeds given as an endowment"]}, "mapforgood": {"desc": "The founder's plan for doing good. Its website is not live yet.", "specialization": "Founder's plan", "overview": "Details will be added here when its website opens."}, "mateenameen": {"desc": "The founder's training project. Its website is not live yet.", "specialization": "Training", "overview": "Details will be added here when its website opens."}, "sindyan-organization": {"desc": "A non-profit that turns the energy of young people into projects and initiatives.", "specialization": "Collaborative entrepreneurship", "overview": "Sindyan Organization is a non-profit that builds an ecosystem for collaborative entrepreneurship. It turns the energy of young people into projects and initiatives, working with civil society and the public and private sectors.", "capabilities": ["Programs and initiatives for young people", "Training and empowerment", "Consulting for projects and programs"]}, "the-founder": {"desc": "The founder's personal site, with his profile, books, ideas, initiatives and talks.", "specialization": "Founder's site", "overview": "DrMash.net is the founder's own site. It covers strategy, performance, project governance and entrepreneurship, and brings together his books, initiatives and public talks.", "capabilities": ["Profile, ideas and perspectives", "Books and initiatives", "Media and speaking"]}};</script>
     <script src="assets/js/nav.js"></script>
     <script src="assets/js/sectors.js"></script>
     <script>
         // Any link to a sector (#sector-<id>, #sectors) glides through the pinned curved section instead of jumping into it
         (function () {
-            const ids = ["manufacturing", "education", "entrepreneurship", "technology", "human-capital", "hospitality", "investment"];
+            const ids = ["manufacturing", "education", "entrepreneurship", "technology", "human-capital", "hospitality", "investment", "organization", "founder"];
             document.addEventListener('click', e => {
                 const a = e.target.closest && e.target.closest('a[href^="#sector"]'); if (!a || !window.SindyanSectors) return;
                 const h = a.getAttribute('href').slice(1), i = h === 'sectors' ? 0 : ids.indexOf(h.replace('sector-', ''));
@@ -5361,5 +5194,6 @@ html.preview-categories-mode .section_zerofluff {
         })();
     </script>
     <script>window.addEventListener('sindyan:lang', function () { if (typeof rebuildHeroCards === 'function') rebuildHeroCards(); });</script>
+    <script src="assets/js/motion.js"></script>
 </body>
 </html>

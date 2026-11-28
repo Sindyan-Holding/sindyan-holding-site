@@ -1,0 +1,21 @@
+/* =====================================================================
+   Sindyan Holding: navbar (round 14). The previous navbar, with one change:
+   at the top of the page the bar runs edge to edge (logo in the left corner, login in the
+   right corner, page links in the middle) with no background at all. Once you scroll it
+   folds into the same floating glass pill as before.
+   ===================================================================== */
+.snav { --snav-pad: clamp(16px, 2vw, 32px); }
+
+/* top of the page: fully transparent (no tint, no blur, no line) */
+.snav:not(.is-collapsed) .snav__glass {
+  opacity: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* platform page only: a light veil and a small drop shadow, so the bar is clear of the frame below it */
+body.plat-page .snav:not(.is-collapsed) .snav__glass {
+  opacity: 1 !important;
+  background: color-mix(in srgb, var(--page) 55%, transparent) !important;
+  box-shadow: 0 10px 22px -16px rgba(20, 32, 32, .38) !important;
+}

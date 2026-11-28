@@ -1,0 +1,142 @@
+/* Round 25: visual polish and colour direction (art direction: one blue family). Loads after round24.css. */
+
+/* ===== 1. tokens: the one blue ===== */
+:root {
+  --blue-work: #1B66EE; --blue-bright: #4A92FF; --blue-hover: #1556D0; --blue-press: #1048B3;
+  --blue-mist: #CFE3FF; --blue-soft: #7DB2FF; --blue-deep: #1B3A90;
+  --blue-wash: rgba(27, 102, 238, .07);
+  --blue-line: rgba(27, 102, 238, .35);
+  --blue: #1B66EE; --blue-hi: #1556D0;
+  --cta-blue: #1B66EE; --cta-blue-hi: #1556D0; --cta-blue-lo: #1048B3; --cta-tint: rgba(27, 102, 238, .12);
+  --focus: #1B66EE;
+  --sky-0: #1B3A90; --sky-1: #1F5FD8; --sky-2: #1F5FD8; --sky-3: #7DB2FF; --sky-4: #CFE3FF; --sky-ink: #fff;
+  --sky-top: #1B3A90; --sky-mid: #1F5FD8;
+}
+html:not(.dark) { --cta-tint: rgba(27, 102, 238, .12); }
+html.dark {
+  --blue-mist: #0F2A52; --blue-soft: #123B8F; --blue-deep: #030B2B;
+  --blue-wash: rgba(74, 146, 255, .14);
+  --blue-line: rgba(74, 146, 255, .45);
+  --blue: #1B66EE; --blue-hi: #2A72F3;
+  --cta-blue-hi: #2A72F3; --cta-blue-lo: #1B66EE; --cta-tint: rgba(74, 146, 255, .22);
+  --focus: #6AA7FF;
+  --sky-0: #030B2B; --sky-1: #08205A; --sky-2: #0A2766; --sky-3: #123B8F; --sky-4: #0F2540; --sky-ink: #CFE3FF;
+  --sky-top: #08205A; --sky-mid: #0A2766;
+}
+
+/* ===== 2. sky: one-blue ramp, same atmosphere (clouds untouched) ===== */
+html:not(.dark) .hero-sticky-viewport {
+  background-color: #1F5FD8 !important;
+  background-image: linear-gradient(180deg, #1B3A90 0%, #1F5FD8 34%, #1F5FD8 44%, #7DB2FF 66%, #CFE3FF 84%, var(--page) 100%) !important;
+}
+html:not(.dark) .pg-sky {
+  background: linear-gradient(180deg, #1B3A90 0%, #1F5FD8 38%, #1F5FD8 58%, #7DB2FF 78%, #CFE3FF 86%, var(--page) 100%) !important;
+}
+html.dark .hero-sticky-viewport {
+  background-color: #0A2766 !important;
+  background-image: linear-gradient(180deg, #030B2B 0%, #0A2766 36%, #123B8F 62%, #0F2540 84%, var(--page) 100%) !important;
+}
+html.dark .pg-sky {
+  background: linear-gradient(180deg, #030B2B 0%, #0A2766 36%, #123B8F 62%, #0F2540 84%, var(--page) 100%) !important;
+}
+html:not(.dark) .hero-monumental-headline .headline-one em { color: #fff !important; }
+html:not(.dark) .snav:not(.is-collapsed) .snav__bar,
+html:not(.dark) .snav:not(.is-collapsed) .snav__glass { --snav-on-ink: #1B3A90; }
+
+/* ===== 3. leftover second blues ===== */
+::selection { background: rgba(27, 102, 238, .22); }
+html.dark ::selection { background: rgba(74, 146, 255, .35); }
+:where(.pg main, .pg-foot) :focus-visible, :focus-visible { outline-color: var(--focus); outline-width: 2px; outline-offset: 2px; }
+.pg-cat:target { outline-color: var(--focus); }
+.pg-btn:not(.pg-btn--ghost), .snav__login:not(.snav__login--block), .snav__login--block, .plat__visit { box-shadow: 0 10px 22px -12px rgba(27, 102, 238, .55) !important; }
+.pg-btn:not(.pg-btn--ghost):hover, .snav__login:hover, .plat__visit:hover { box-shadow: 0 16px 28px -14px rgba(27, 102, 238, .65) !important; background: var(--cta-blue-hi) !important; }
+.pg-btn:not(.pg-btn--ghost):focus-visible, .snav__login:focus-visible, .plat__visit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(27, 102, 238, .35) !important; }
+html.dark .pg-btn:not(.pg-btn--ghost), html.dark .snav__login, html.dark .plat__visit { box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6) !important; }
+.snav__hl { background: var(--blue-wash); }
+html.dark .snav__cur { background: var(--blue-work); }
+.pg-link { background-image: linear-gradient(var(--blue-work), var(--blue-work)); }
+html.dark .pg-link { background-image: linear-gradient(var(--blue-bright), var(--blue-bright)); }
+.pg-lens__tab:hover:not(.is-on), .pg-chipbtn:hover:not(.is-on) { background: var(--blue-wash); border-color: var(--blue-line); }
+.pg-door:hover .pg-door__cta, .pg-gal:hover .pg-gal__cap { color: var(--blue-work); }
+html.dark .pg-door:hover .pg-door__cta, html.dark .pg-gal:hover .pg-gal__cap { color: var(--blue-bright); }
+/* chips: passive link chips hover as a wash + blue border (round24 makes them solid; client wants neutral at rest, blue on hover: kept) */
+
+/* ===== 4. lens washes (one per viewport, no edge) ===== */
+.pg-sec:has(.pg-rows), .pg-sec:has(.pg-cards) { background: radial-gradient(70% 80% at 88% 38%, rgba(27, 102, 238, .07), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(27, 102, 238, .04), transparent 70%); }
+html.dark .pg-sec:has(.pg-rows), html.dark .pg-sec:has(.pg-cards) { background: radial-gradient(70% 80% at 88% 38%, rgba(74, 146, 255, .14), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(74, 146, 255, .07), transparent 70%); }
+.pg-close { position: relative; isolation: isolate; }
+.pg-close::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 100% at 50% 70%, rgba(27, 102, 238, .05), transparent 70%); }
+html.dark .pg-close::before { background: radial-gradient(60% 100% at 50% 70%, rgba(74, 146, 255, .11), transparent 70%); }
+/* platform page: one faint lens behind the header card only */
+body.plat-page .plat__side { background-image: radial-gradient(50% 80% at 80% 0%, rgba(27, 102, 238, .06), transparent 70%); }
+html.dark body.plat-page .plat__side { background-image: radial-gradient(50% 80% at 80% 0%, rgba(74, 146, 255, .12), transparent 70%); }
+
+/* ===== 5. polish ===== */
+.pg-founder__pic { box-shadow: 0 40px 80px -48px rgba(10, 20, 40, .55), 0 0 0 1px rgba(27, 102, 238, .14); }
+html.dark .pg-founder__pic { box-shadow: 0 40px 80px -48px rgba(0, 0, 0, .8), 0 0 0 1px rgba(74, 146, 255, .22); }
+
+/* ======================================================================
+   Round 26: the "Ways of seeing the work" lenses and the hobby chips are SELECTORS, not buttons:
+   a quiet pill track, the selected option marked by a soft blue gradient and a blue outline (no solid fill)
+   ====================================================================== */
+.pg-lens { grid-template-columns: 1fr !important; gap: clamp(14px, 2vw, 24px); }
+.pg-lens__tabs, .pg-hobby__chips {
+  display: inline-flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 4px !important; padding: 4px;
+  width: max-content; max-width: 100%; margin-bottom: 0;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card-soft, rgba(30, 45, 45, .03));
+}
+.pg-lens__tab, .pg-chipbtn {
+  border-radius: 999px !important; padding: 11px 20px !important; gap: 9px !important;
+  border: 0 !important; background: rgba(30, 45, 45, .09) !important; color: var(--blue-work) !important;
+  font-weight: 600 !important; font-size: .9375rem !important;
+  transition: background-color .2s ease, color .2s ease !important;
+}
+.pg-lens__tab svg, .pg-chipbtn svg { width: 17px; height: 17px; color: inherit; }
+.pg-lens__tab:hover:not(.is-on), .pg-chipbtn:hover:not(.is-on) { background: rgba(27, 102, 238, .14) !important; color: var(--blue-work) !important; }
+.pg-lens__tab.is-on, .pg-chipbtn.is-on { background: var(--blue-work) !important; color: #fff !important; border: 0 !important; }
+.pg-lens__tab.is-on svg, .pg-chipbtn.is-on svg { color: #fff !important; }
+.pg-lens__tab:not(.is-on) .i3d, .pg-chipbtn:not(.is-on) .i3d { opacity: 1; }
+/* dark: a soft light-dark pill with white text; selected turns blue */
+html.dark .pg-lens__tab, html.dark .pg-chipbtn { background: rgba(255, 255, 255, .10) !important; color: #fff !important; }
+html.dark .pg-lens__tab:hover:not(.is-on), html.dark .pg-chipbtn:hover:not(.is-on) { background: rgba(255, 255, 255, .17) !important; color: #fff !important; }
+html.dark .pg-lens__tab.is-on, html.dark .pg-chipbtn.is-on { background: var(--blue-work) !important; color: #fff !important; }
+html.dark .pg-lens__tab.is-on svg, html.dark .pg-chipbtn.is-on svg { color: #fff !important; }
+@media (max-width: 700px) {
+  .pg-lens__tabs, .pg-hobby__chips { display: flex !important; flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .pg-lens__tabs::-webkit-scrollbar, .pg-hobby__chips::-webkit-scrollbar { display: none; }
+  .pg-lens__tab, .pg-chipbtn { flex: none; }
+}
+
+/* ---- 3D icons on the Founder page (Microsoft Fluent Emoji 3D, MIT) ---- */
+.i3d { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(20, 30, 50, .18)); pointer-events: none; user-select: none; }
+.pg-lens__tab .i3d, .pg-chipbtn .i3d { width: 22px; height: 22px; flex: none; filter: none; }
+.pg-lens__tab:not(.is-on) .i3d, .pg-chipbtn:not(.is-on) .i3d { opacity: .8; }
+.pg-lens__big, .pg-hobby__big { opacity: 1 !important; }
+.pg-lens__big .i3d, .pg-hobby__big .i3d { width: clamp(96px, 13vw, 168px); transform: rotate(-6deg); }
+.pg-role__ico .i3d, .pg-door__ico .i3d { width: 100%; }
+.pg-role__ico, .pg-door__ico { width: 52px; height: 52px; display: grid; place-items: center; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.pg-cat__icon:has(.i3d) { background: transparent !important; width: 52px; height: 52px; border-radius: 0; }
+.pg-cat__icon .i3d { width: 52px; height: 52px; }
+@media (prefers-reduced-motion: no-preference) { .pg-lens__panel.is-on .i3d, .pg-hobby__panel.is-on .i3d { animation: i3dIn .5s cubic-bezier(.23, 1, .32, 1) both; } @keyframes i3dIn { from { transform: translateY(8px) rotate(-12deg) scale(.92); opacity: 0; } } }
+
+/* QA fixes: ghost buttons hover/focus (beat the rest rules), focus ring on primary CTAs over ivory */
+.pg-btn--ghost.pg-btn--ghost:hover, .pg-btn--ghost.pg-btn--ghost:focus-visible {
+  background: var(--cta2-out-wash) !important; color: var(--cta2-out-ink) !important; border-color: var(--cta2-out-line) !important;
+}
+.pg-btn--ghost.pg-btn--ghost:hover svg:not(.pg-btn__arrow), .pg-btn--ghost.pg-btn--ghost:focus-visible svg:not(.pg-btn__arrow) { fill: currentColor !important; }
+html:not(.dark) .pg-btn:not(.pg-btn--ghost):focus-visible, html:not(.dark) .plat__visit:focus-visible { outline: 2px solid #1556D0; outline-offset: 2px; box-shadow: none !important; }
+html:not(.dark) .snav:not(.is-collapsed) .snav__login:focus-visible { outline-color: #fff; }
+.pg-site:focus-visible .pg-site__go { outline: 2px solid var(--blue-work); outline-offset: 2px; }
+html.dark .pg-site:focus-visible .pg-site__go { outline-color: #6AA7FF; }
+
+/* Arabic footer: tighter wordmark box and centred, so the footer fits one screen and the shutter reveal keeps working */
+html[dir="rtl"][lang] body .sfoot__mark, html[dir="rtl"][lang] body .sfoot__mark span { line-height: .8 !important; }
+html[dir="rtl"] .sfoot__mark { text-align: center; margin-top: clamp(8px, 1.6vh, 18px); padding-top: clamp(10px, 1.8vh, 22px); }
+html[dir="rtl"] .sfoot__mark > span { display: inline-block; }
+
+/* Arabic footer, second pass: make it no taller than the English footer at the same screen size, so the shutter stays on for the same screens */
+html[dir="rtl"] .sfoot__cols { row-gap: 18px !important; }
+html[dir="rtl"] .sfoot__col-t { padding-bottom: 8px !important; margin-bottom: 8px !important; }
+html[dir="rtl"] .sfoot__base { margin-top: 26px !important; padding-top: 18px !important; }
+html[dir="rtl"] .sfoot__in { padding-top: 28px; }
+html[dir="rtl"] .sfoot__brand { gap: 12px; }

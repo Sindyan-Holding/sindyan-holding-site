@@ -34,7 +34,7 @@
   /* ---------- geometry ---------- */
   function measure() {
     var w = document.documentElement.clientWidth || window.innerWidth;
-    var pillW = Math.min(920, w * 0.92);
+    var pillW = Math.min(1160, w * 0.95);
     root.style.setProperty('--snav-inset', ((w - pillW) / 2).toFixed(1) + 'px');
     if (st.mega) placeListHl(true);
     if (!mq.matches && st.sheet) closeSheet();

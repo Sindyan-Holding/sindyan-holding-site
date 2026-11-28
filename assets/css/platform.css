@@ -4,11 +4,11 @@
    ===================================================================== */
 .plat-page { overflow: hidden; }
 .plat {
-  --plat-top: 96px;
+  --plat-top: 88px;
   --plat-gap: clamp(16px, 1.6vw, 24px);
   --plat-ease: cubic-bezier(.22, 1, .36, 1);
   display: grid;
-  grid-template-columns: minmax(300px, 21%) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 15%) minmax(0, 1fr);
   gap: var(--plat-gap);
   height: 100vh;
   height: 100dvh;
@@ -59,7 +59,7 @@
   letter-spacing: -.02em;
   box-shadow: 0 12px 26px -14px rgba(30, 45, 45, .6);
 }
-.plat__sector { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.plat__sector { display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
 .plat__sector-l {
   font: 600 .72rem/1 var(--font-body, "Inter", sans-serif);
   letter-spacing: .14em;
@@ -78,7 +78,7 @@
   margin: 22px 0 0;
   font-family: var(--font-display, "Inter", sans-serif);
   font-weight: 650;
-  font-size: clamp(1.9rem, 2.3vw, 2.6rem);
+  font-size: clamp(1.55rem, 1.75vw, 2.2rem);
   line-height: 1.04;
   letter-spacing: -.04em;
   color: var(--ink);
@@ -120,7 +120,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--brass, #A88B5A);
+  background: var(--brass, #1E2D2D);
 }
 .plat__visit {
   display: inline-flex;
@@ -137,14 +137,24 @@
   transition: transform .5s var(--plat-ease), opacity .3s ease;
 }
 .plat__visit:hover { transform: translateY(-2px); }
+/* the pager and the "open in a new tab" button sit at the very bottom of the pane, last, and stay in view while the details scroll */
+.plat__foot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 18px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(180deg, transparent 0, var(--page) 18px);
+}
 .plat__pager {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 22px;
+  gap: 6px;
 }
+.plat__foot .plat__visit { margin-top: 0; width: 100%; }
 .plat__pg {
   display: inline-flex;
   align-items: center;
@@ -162,6 +172,7 @@
   letter-spacing: .12em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--ink-soft);
 }
 
@@ -189,8 +200,27 @@ html.dark .plat__frame { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
   border-bottom: 1px solid var(--line);
   background: var(--card-soft);
 }
-.plat__dots { display: inline-flex; gap: 7px; }
-.plat__dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.plat__reload {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  margin: 0 0 0 -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .3s ease, transform .5s var(--plat-ease);
+}
+.plat__reload:hover { background: var(--card); }
+.plat__reload:active { transform: scale(.92); }
+.plat__reload:focus-visible { outline: 2px solid var(--brass, #1E2D2D); outline-offset: 2px; }
+.plat__reload svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.plat__reload.is-spin svg { animation: platSpin .7s linear infinite; }
+.plat__reload[hidden] { display: none; }
 .plat__url {
   flex: 1;
   min-width: 0;
@@ -269,7 +299,7 @@ html.dark .plat__frame { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
   }
   .plat__side { overflow: visible; padding: 0; }
   .plat__id { margin-top: 20px; }
-  .plat__pager { margin-top: 20px; }
+  .plat__foot { position: static; background: none; padding-top: 20px; }
   .plat__frame { height: 78vh; height: 78svh; flex: none; }
   .plat__bar .plat__live { display: none; }
 }
@@ -290,7 +320,7 @@ html.dark .plat__frame { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
   padding: 32px;
   text-align: center;
   background:
-    radial-gradient(60% 50% at 50% 40%, color-mix(in srgb, var(--brass, #A88B5A) 12%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 50% 40%, color-mix(in srgb, var(--brass, #1E2D2D) 12%, transparent), transparent 70%),
     var(--card);
 }
 .plat__fallback[hidden] { display: none; }
@@ -299,3 +329,46 @@ html.dark .plat__frame { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
 .plat__fallback .plat__visit { margin-top: 10px; padding-inline: 22px; }
 .plat__stage.is-fallback .plat__note { visibility: hidden; }
 .plat__stage.is-fallback .plat__live { display: none; }
+
+/* =====================================================================
+   Round 13 (QA): the 15% pane has to fit its text. Full 220px column, smaller type,
+   pager + CTA always last and solid; frame bar centred on a 3-column grid.
+   ===================================================================== */
+.plat__side   { padding: 0 0 4px; }
+.plat__id     { margin-top: 20px; gap: 12px; }
+.plat__mono   { width: 46px; height: 46px; border-radius: 14px; font-size: 1rem; }
+.plat__name   { margin: 18px 0 0; font-size: 1.5rem; line-height: 1.1; }
+.plat__desc   { margin: 10px 0 0; font-size: 1rem; line-height: 1.45; }
+.plat__overview { margin: 10px 0 0; font-size: .875rem; line-height: 1.55; }
+.plat__label  { margin: 20px 0 10px; padding-top: 16px; }
+.plat__caps   { gap: 9px; }
+.plat__caps li { font-size: .9rem; line-height: 1.4; }
+.plat__foot   { padding: 14px 0 0; gap: 10px; background: var(--page); }
+.plat__visit  { padding: 12px 16px; }
+.plat__pg     { font-size: .8125rem; }
+
+@media (min-width: 900px) and (max-height: 800px) {
+  .plat__id       { margin-top: 14px; }
+  .plat__mono     { width: 40px; height: 40px; border-radius: 12px; font-size: .9rem; }
+  .plat__name     { margin: 12px 0 0; font-size: 1.35rem; }
+  .plat__desc     { margin: 8px 0 0; font-size: .9375rem; line-height: 1.4; }
+  .plat__overview { margin: 8px 0 0; font-size: .8125rem; line-height: 1.5;
+                    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .plat__label    { margin: 14px 0 8px; padding-top: 12px; }
+  .plat__caps     { gap: 6px; }
+  .plat__caps li  { font-size: .8125rem; line-height: 1.35; }
+  .plat__foot     { padding-top: 10px; gap: 8px; }
+  .plat__visit    { padding: 10px 14px; }
+}
+@media (max-width: 899px) { .plat__foot { background: none; } }
+
+.plat__bar { display: grid; grid-template-columns: 1fr minmax(0, 460px) 1fr; column-gap: 12px; align-items: center; padding-inline: 10px; }
+.plat__reload { margin: 0; justify-self: start; }
+.plat__url { grid-column: 2; margin: 0; max-width: none; }
+.plat__live, .plat__ext { grid-column: 3; grid-row: 1; }
+.plat__ext { justify-self: end; }
+.plat__live { justify-self: end; margin-inline-end: 44px; }
+@media (max-width: 1199px) { .plat__live { display: none; } }
+
+/* round 18: the offline panel hides its own Visit button (the site is not live) */
+.plat__visit[hidden] { display: none; }
