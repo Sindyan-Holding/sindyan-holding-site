@@ -46,7 +46,9 @@ html.dark .ct-f.is-bad label, html.dark .ct-consent.is-bad span { color: #FF9A90
 .ct-consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: #1B66EE; flex: none; }
 .ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .ct-actions .pg-btn { margin-top: 0; border-style: solid; cursor: pointer; }
-.ct-send[disabled] { opacity: .6; cursor: progress; }
+.ct-send[disabled] { opacity: .45; cursor: not-allowed !important; box-shadow: none !important; translate: none !important; scale: 1 !important; }
+.ct-send[disabled]:hover .pg-btn__arrow { transform: none; }
+html[dir="rtl"] .ct-send[disabled]:hover .pg-btn__arrow { transform: scaleX(-1); }
 .ct-status { margin: 0; font-size: .9375rem; color: #C2362B; max-width: 52ch; }
 html.dark .ct-status { color: #FF9A90; }
 .ct-done { text-align: center; }

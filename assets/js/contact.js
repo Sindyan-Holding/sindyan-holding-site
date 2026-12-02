@@ -57,28 +57,41 @@
     if (box) box.classList.toggle('is-bad', bad);
     if (form.elements[name]) form.elements[name].setAttribute('aria-invalid', bad ? 'true' : 'false');
   }
-  function check() {
-    var f = form.elements, first = null;
-    var rules = {
+  // the required fields; everything else is optional
+  function rules() {
+    var f = form.elements;
+    return {
       name: f.name.value.trim().length > 1,
       phone: (f.phone.value.match(/\d/g) || []).length >= 6,
       email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()),
       need: !!f.need.value,
       consent: f.consent.checked
     };
-    Object.keys(rules).forEach(function (k) { mark(k, !rules[k]); if (!rules[k] && !first) first = f[k]; });
-    if (first) first.focus();
-    return !first;
   }
-  function reset() { form.reset(); picked = []; render(); done.hidden = true; form.hidden = false; status.textContent = ''; }
+  var send = form.querySelector('.ct-send'), sending = false;
+  // Send stays inactive until every required field is filled in properly and the box is ticked
+  function gate() {
+    var r = rules();
+    send.disabled = sending || !Object.keys(r).every(function (k) { return r[k]; });
+  }
+  // a filled-in but wrong value (e.g. a half-typed email) is pointed out when the visitor leaves the field
+  form.addEventListener('focusout', function (e) {
+    var k = e.target.name;
+    if (k in rules() && k !== 'consent' && e.target.value) mark(k, !rules()[k]);
+  });
+  function onEdit(e) { var k = e.target.name, r = rules(); if (r[k]) mark(k, false); gate(); }
+  form.addEventListener('input', onEdit);
+  form.addEventListener('change', onEdit);
+  function reset() { form.reset(); picked = []; render(); done.hidden = true; form.hidden = false; status.textContent = ''; Object.keys(rules()).forEach(function (k) { mark(k, false); }); gate(); }
   $('ct-again').addEventListener('click', function () { reset(); go(); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     status.textContent = '';
-    if (!check()) { status.textContent = text('fields'); return; }
-    var f = form.elements, btn = form.querySelector('.ct-send'), label = btn.querySelector('span'), was = label.textContent;
-    btn.disabled = true; label.textContent = text('sending');
+    var r = rules();
+    if (sending || !Object.keys(r).every(function (k) { return r[k]; })) { Object.keys(r).forEach(function (k) { mark(k, !r[k]); }); status.textContent = text('fields'); return; }
+    var f = form.elements, label = send.querySelector('span'), was = label.textContent;
+    sending = true; gate(); label.textContent = text('sending');
     var body = {
       name: f.name.value, phone: f.phone.value, email: f.email.value, company: f.company.value, need: f.need.value,
       where: f.where.value, message: f.message.value, companies: picked.slice(), consent: f.consent.checked,
@@ -87,11 +100,13 @@
     fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('send ' + r.status); form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); go(); })
       .catch(function () { status.textContent = text('send'); })
-      .then(function () { btn.disabled = false; label.textContent = was; });
+      .then(function () { sending = false; gate(); label.textContent = was; });
   });
 
   window.addEventListener('sindyan:lang', render);
   var q = new URLSearchParams(location.search).get('company');
   if (q) toggle(q, true);
   render();
+  gate();
+  window.addEventListener('pageshow', gate);   // browsers may restore typed values on Back
 })();
