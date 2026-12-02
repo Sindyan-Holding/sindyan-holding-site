@@ -20,7 +20,8 @@
     "megaFoot": "The Sindyan group of companies",
     "closingEyebrow": "Sindyan Holding",
     "founder": "Founder",
-    "foundation": "Foundation"
+    "foundation": "Foundation",
+    "contact": "Contact us"
   },
   "sectors": {
     "eyebrow": "Categories",
@@ -953,5 +954,49 @@
   },
   "catsCommon": {
     "visitSite": "Visit site"
+  },
+  "contact": {
+    "metaTitle": "Contact Sindyan Holding",
+    "eyebrow": "Contact us",
+    "title": "Let's build <em>together</em>",
+    "lede": "Choose the company you want to work with, tell us what you need, and the right people will get back to you.",
+    "pickTitle": "Who would you like to work with?",
+    "pickIntro": "Pick a company to start your inquiry. You can add more in the form.",
+    "all": "All",
+    "cardCta": "Let's collaborate",
+    "cardAdded": "Added to your inquiry",
+    "formTitle": "Tell us what you need",
+    "formIntro": "Fields marked with * are required.",
+    "name": "Full name *",
+    "phone": "Phone number *",
+    "email": "Email address *",
+    "emailHint": "Work email if you have one, otherwise your personal email.",
+    "company": "Your company name",
+    "need": "What are you looking for? *",
+    "needPick": "Select one",
+    "needs": [
+      "Partnership",
+      "Investment",
+      "Products or services",
+      "Training and education",
+      "Media and events",
+      "Something else"
+    ],
+    "products": "Companies you are interested in",
+    "productsAdd": "Add a company",
+    "productsNone": "None selected yet",
+    "remove": "Remove",
+    "where": "Where do you need it?",
+    "whereHint": "Country or city",
+    "message": "Message",
+    "messageHint": "Anything that helps us prepare (optional).",
+    "consent": "I agree that Sindyan Holding may store these details and contact me about this inquiry.",
+    "send": "Send inquiry",
+    "sending": "Sending...",
+    "okTitle": "Thank you. Your inquiry is in.",
+    "okBody": "We will get back to you using the details you gave us.",
+    "again": "Send another inquiry",
+    "errFields": "Please complete the highlighted fields.",
+    "errSend": "We could not send your inquiry just now. Your details are still in the form, so please try again in a little while."
   }
 }

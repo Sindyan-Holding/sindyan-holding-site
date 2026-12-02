@@ -6,6 +6,7 @@
   ],
   "functions": {
     "api/embed.js": { "maxDuration": 30 },
-    "api/frame-check.js": { "maxDuration": 15 }
+    "api/frame-check.js": { "maxDuration": 15 },
+    "api/contact.js": { "maxDuration": 20 }
   }
 }
