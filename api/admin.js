@@ -8,11 +8,48 @@ const FILES = { data: 'assets/content/data.json', en: 'assets/content/copy.json'
 const FOUNDER_PHOTO = 'assets/team/founder-team.webp';
 const HOURS = 8;
 
-const fail = (code, message) => Object.assign(new Error(message), { code });
+const access = require('./_access');
+const history = require('./_history');
+const visits = require('./_visits');
+const FONTS = require('../assets/js/font-list.js');
+const fail = access.fail;
 const sign = (v) => crypto.createHmac('sha256', process.env.ADMIN_PASSWORD + '|' + process.env.GITHUB_TOKEN).update(v).digest('base64url');
 const same = (a, b) => { const h = (v) => crypto.createHash('sha256').update(String(v)).digest(); return crypto.timingSafeEqual(h(a), h(b)); };
-const makeToken = () => { const exp = String(Date.now() + HOURS * 3600e3); return exp + '.' + sign(exp); };
-const validToken = (t) => { const [exp, mac] = String(t).split('.'); return !!mac && same(mac, sign(exp)) && Number(exp) > Date.now(); };
+// token: who (empty = owner), expiry, signature
+const makeToken = (email) => { const v = Buffer.from(email).toString('base64url') + '.' + (Date.now() + HOURS * 3600e3); return v + '.' + sign(v); };
+function readToken(t) {
+  const [who, exp, mac] = String(t).split('.');
+  if (!mac || !same(mac, sign(who + '.' + exp)) || !(Number(exp) > Date.now())) return null;
+  return { email: Buffer.from(who, 'base64url').toString() };
+}
+
+/* ---- the people with access: one encrypted file in the repo (the repo is public, so it is never stored as text) ---- */
+const USERS = '_private/users.enc';
+const LOG = '_private/history.enc';
+const usersOn = () => (process.env.USERS_KEY || '').length >= 32;
+const OFF = 'Inviting people is switched off until USERS_KEY (32 or more characters) is added in Vercel.';
+const key = () => crypto.createHash('sha256').update(process.env.USERS_KEY).digest();
+function seal(obj) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key(), iv); const body = Buffer.concat([c.update(JSON.stringify(obj)), c.final()]); return Buffer.concat([iv, c.getAuthTag(), body]).toString('base64'); }
+function unseal(text) { const b = Buffer.from(text, 'base64'), d = crypto.createDecipheriv('aes-256-gcm', key(), b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString()); }
+async function readSealed(sha, path) {
+  if (!usersOn()) return [];
+  const tree = await gh(`git/trees/${sha}?recursive=1`);
+  const file = tree.tree.find((x) => x.path === path);
+  if (!file) return [];
+  return unseal(Buffer.from((await gh('git/blobs/' + file.sha)).content, 'base64').toString());
+}
+async function commit(sha, files, message) {
+  const parent = await gh('git/commits/' + sha);
+  const made = await gh('git/trees', { base_tree: parent.tree.sha, tree: files });
+  const who = { ...AUTHOR, date: new Date().toISOString() };
+  const c = await gh('git/commits', { message, tree: made.sha, parents: [sha], author: who, committer: who });
+  await gh('git/refs/heads/main', { sha: c.sha, force: false }, 'PATCH');
+  return c.sha;
+}
+const readUsers = (sha) => readSealed(sha, USERS);
+const sealed = (path, value) => ({ path, mode: '100644', type: 'blob', content: seal(value) });
+// the history holds names, and the repository is public, so it is only ever stored encrypted
+const logged = async (sha, who, rows) => (usersOn() && rows.length ? [sealed(LOG, history.record(await readSealed(sha, LOG), who, rows))] : []);
 
 async function gh(path, body, method, raw) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
@@ -24,9 +61,13 @@ async function gh(path, body, method, raw) {
   return r.json();
 }
 const head = async () => (await gh('git/ref/heads/main')).object.sha;
+const FONT_FILE = 'assets/content/fonts.json';
 async function content(sha) {
   const entries = await Promise.all(Object.entries(FILES).map(async ([k, f]) => [k, await gh(`contents/${f}?ref=${sha}`, null, 'GET', true)]));
-  return Object.fromEntries(entries);
+  const all = Object.fromEntries(entries);
+  // the font choice; a site published before this existed uses the original fonts
+  all.fonts = FONTS.clean(await gh(`contents/${FONT_FILE}?ref=${sha}`, null, 'GET', true).catch(() => null));
+  return all;
 }
 
 /* ---- checks: plain text only (one <em> accent is allowed), http addresses, known pictures ---- */
@@ -111,9 +152,10 @@ function merge(cur, inc, uploads) {
   return { data, en, ar };
 }
 
-async function publish(body) {
+async function publish(body, owner, who) {
   const sha = await head();
-  if (body.base !== sha) throw fail(409, 'The website was changed by someone else. Reload this page, then make your change again.');
+  // other commits (such as an access change) are fine as long as the content itself has not moved
+  if (body.base !== sha && !(/^[0-9a-f]{3,40}$/.test(body.base || '') && JSON.stringify(await content(body.base)) === JSON.stringify(await content(sha)))) throw fail(409, 'The website was changed by someone else. Reload this page, then make your change again.');
   if (!body.data || !body.en || !body.ar) throw fail(400, 'Incomplete content. Reload and try again.');
   const uploads = body.uploads || {};
   const pictures = Object.entries(uploads).map(([path, url]) => {
@@ -123,20 +165,26 @@ async function publish(body) {
   });
   const cur = await content(sha);
   const next = merge(cur, body, uploads);
-  const commit = await gh('git/commits/' + sha);
   const tree = [];
+  const fonts = body.fonts ? FONTS.clean(body.fonts) : cur.fonts;
+  if (JSON.stringify(fonts) !== JSON.stringify(cur.fonts)) {
+    if (!owner) throw fail(403, 'Only the owner can change the fonts.');
+    tree.push({ path: FONT_FILE, mode: '100644', type: 'blob', content: JSON.stringify(fonts, null, 2) + '\n' });
+  }
   for (const [k, f] of Object.entries(FILES)) {
     const out = JSON.stringify(next[k], null, k === 'data' ? 1 : 2);
     if (JSON.stringify(next[k]) !== JSON.stringify(cur[k])) tree.push({ path: f, mode: '100644', type: 'blob', content: out });
   }
   for (const p of pictures) tree.push({ path: p.path, mode: '100644', type: 'blob', sha: (await gh('git/blobs', { content: p.base64, encoding: 'base64' })).sha });
   if (!tree.length) return { message: 'Nothing to publish.', base: sha };
-  const made = await gh('git/trees', { base_tree: commit.tree.sha, tree });
-  const who = { ...AUTHOR, date: new Date().toISOString() };
-  const c = await gh('git/commits', { message: 'Dashboard publish', tree: made.sha, parents: [sha], author: who, committer: who });
-  await gh('git/refs/heads/main', { sha: c.sha, force: false }, 'PATCH');
-  return { message: 'Published. The website updates in about 2 minutes.', base: c.sha };
+  const rows = history.diff(cur, { ...next, fonts });
+  if (uploads[FOUNDER_PHOTO]) rows.push({ section: 'Founder page', item: 'Profile', field: 'Photo', before: '', after: 'New photo' });
+  tree.push(...await logged(sha, who, rows));
+  const made = await commit(sha, tree, 'Dashboard publish');
+  return { message: 'Published. The website updates in about 2 minutes.', base: made };
 }
+
+const ownerName = async (sha) => process.env.ADMIN_NAME || (await content(sha)).en.founder.title;
 
 module.exports = async (req, res) => {
   const send = (code, obj) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(obj)); };
@@ -151,13 +199,42 @@ module.exports = async (req, res) => {
     }
     if (body.action === 'login') {
       await new Promise((r) => setTimeout(r, 800)); // slows down guessing
-      if (!same(body.password || '', ADMIN_PASSWORD)) throw fail(401, 'Wrong password.');
-      return send(200, { token: makeToken() });
+      const email = String(body.email || '').trim().toLowerCase();
+      if (!email) { if (!same(body.password || '', ADMIN_PASSWORD)) throw fail(401, 'Wrong password.'); return send(200, { token: makeToken('') }); }
+      access.signIn(await readUsers(await head()), email, body.password);
+      return send(200, { token: makeToken(email) });
     }
-    if (!validToken((req.headers.authorization || '').replace(/^Bearer /, ''))) throw fail(401, 'Please sign in again. Reload the page.');
-    if (req.method === 'POST' && body.action === 'publish') return send(200, await publish(body));
+    if (body.action === 'accept') {
+      await new Promise((r) => setTimeout(r, 800));
+      if (!usersOn()) throw fail(503, OFF);
+      const sha = await head(), users = await readUsers(sha);
+      access.accept(users, body.invite, body.password);
+      await commit(sha, [sealed(USERS, users)], 'Dashboard access updated');
+      return send(200, { ok: true });
+    }
+    const session = readToken((req.headers.authorization || '').replace(/^Bearer /, ''));
+    if (!session) throw fail(401, 'Please sign in again. Reload the page.');
     const sha = await head();
-    return send(200, { ...(await content(sha)), team: [], base: sha });
+    // every request checks the list again, so stopping someone takes effect at once
+    const users = await readUsers(sha);
+    const member = session.email ? users.find((u) => u.email === session.email && u.status === 'active') : null;
+    if (session.email && !member) throw fail(401, 'Your access has been stopped.');
+    if (req.method === 'POST' && body.action === 'publish') return send(200, await publish(body, !member, member ? member.name : await ownerName(sha)));
+    if (req.method === 'POST' && body.action === 'access') {
+      if (member) throw fail(403, 'Only the owner can manage access.');
+      if (!usersOn()) throw fail(503, OFF);
+      const mail = String(body.email || '').trim().toLowerCase(), was = users.find((u) => u.email === mail);
+      const result = access.manage(users, body);
+      const done = { invite: 'Invited', approve: 'Access given', stop: 'Access stopped', remove: 'Removed' }[body.do];
+      const person = was || users.find((u) => u.email === mail);
+      const made = await commit(sha, [sealed(USERS, users), ...await logged(sha, await ownerName(sha), [{ section: 'Team access', item: person.name, field: done, before: '', after: person.email }])], 'Dashboard access updated');
+      // keep the page's version current, unless the content had already moved on
+      return send(200, { ...result, users: access.view(users), ...(body.base === sha && { base: made }) });
+    }
+    const all = await content(sha);
+    const me = member ? { name: member.name, role: member.email, owner: false } : { name: process.env.ADMIN_NAME || all.en.founder.title, role: 'Founder · signed in', owner: true };
+    const visitors = await visits.read().catch(() => ({ off: 'Visitor numbers could not be loaded. Try again.' }));
+    return send(200, { ...all, team: [], base: sha, me, visitors, history: await readSealed(sha, LOG), ...(!usersOn() && { usersOff: OFF }), ...(me.owner && { users: access.view(users) }) });
   } catch (e) { send(e.code || 500, { error: e.code ? e.message : 'Something went wrong. Try again.' }); if (!e.code) console.error(e); }
 };
 module.exports.merge = merge;

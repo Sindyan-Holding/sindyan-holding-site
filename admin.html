@@ -1,36 +1,122 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sindyan Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--page:#F7F5F0;--card:#fff;--ink:#1E2D2D;--soft:#5E6B69;--brass:#7D6640;--line:rgba(30,45,45,.14)}
+/* Sindyan design system: same tokens as assets/css/pages.css, theme.css and round25.css */
+:root{--page:#F7F5F0;--card:#fff;--card-soft:#EFECE4;--ink:#1E2D2D;--soft:#5E6B69;--line:rgba(30,45,45,.12);
+--blue:#1B66EE;--blue-hi:#1556D0;--blue-deep:#1B3A90;--blue-mist:#CFE3FF;--tint:rgba(27,102,238,.12);--tint-hi:rgba(27,102,238,.2);--nav:#0B1312;
+--sans:"Inter","Noto Sans Arabic",system-ui,sans-serif;--accent:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1);
+--lift:0 30px 60px -34px rgba(22,34,34,.32),0 8px 18px -12px rgba(22,34,34,.12)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 14px;background:var(--ink);color:#fff;overflow:auto}
-aside img{width:150px;margin:0 8px 20px}
-aside h3{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:14px 10px 4px}
-nav{display:grid;gap:2px}nav button{border:0;background:none;color:#fff;text-align:left;padding:9px 10px}
-nav button[aria-selected=true]{background:rgba(255,255,255,.16);font-weight:600}
-.foot{margin-top:auto;display:grid;gap:8px;padding-top:16px}
-#status{font-size:12px;opacity:.75;margin:0}
-button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
-button:disabled{opacity:.4;cursor:default}
-#publish{background:var(--brass);border-color:var(--brass);color:#fff;font-weight:600;padding:11px}
-main{width:100%;max-width:980px;padding:28px 32px 60px}
-h2{font-size:22px;margin:0 0 4px}.sub{color:var(--soft);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:16px;display:grid;gap:12px}
-.card.off{border-style:dashed;background:transparent}.card.off>:not(.head){opacity:.45}
-.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.head>strong{font-size:16px;margin-right:auto}
-.head img,summary img{width:64px;height:44px;object-fit:cover;border-radius:6px;background:var(--page)}
-.badge{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;background:#E4EFE6;color:#245C36}.off .badge{background:#EEE7DA;color:var(--brass)}
-details{border:1px solid var(--line);border-radius:10px;background:var(--card)}
-summary{display:flex;gap:12px;align-items:center;padding:8px 12px;cursor:pointer}summary span{margin-left:auto;font-size:12px;color:var(--soft)}
-.body{padding:4px 12px 14px;display:grid;gap:12px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:760px){body{grid-template-columns:1fr}aside{position:static;height:auto}.pair{grid-template-columns:1fr}main{padding:20px 16px}}
-label{display:block;font-size:12px;color:var(--soft)}
-input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--line);border-radius:8px;padding:8px 10px}textarea{resize:vertical;field-sizing:content;min-height:40px}
+body{margin:0;background:var(--card);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+h2,h3,strong{font-weight:650;letter-spacing:-.02em}
+em{font-family:var(--accent);font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.02em}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px 16px;background:var(--nav);color:#F2EFE8}
+aside img{width:156px;margin:0 10px 18px;flex:none}
+.menu{flex:1;overflow:auto;display:grid;align-content:start;gap:0}
+.menu.team{flex:none;overflow:visible;gap:6px;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.menu.team button{justify-content:flex-start;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.22);color:#F2EFE8}
+.menu.team button svg{width:16px;height:16px;flex:none}.menu.team button small{margin-left:auto}.menu.team button::after{content:'\203A';font-size:18px;line-height:1;color:#A3ADA9;margin-left:auto}.menu.team button small+*,.menu.team button:has(small)::after{margin-left:8px}
+.menu.team button[aria-selected=true]{border-color:transparent}
+.menu.team button:first-child+button{margin:0}
+.menu .first{margin-top:0!important;border-top:0!important;padding-top:4px!important}
+.menu button.group{margin-top:14px;padding-top:14px;padding-bottom:8px;border-top:1px solid rgba(255,255,255,.14);border-radius:0;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A3ADA9}
+.menu button.group svg{width:12px;height:12px;flex:none;transition:transform .25s var(--ease)}.menu button.group[aria-expanded=false] svg{transform:rotate(-90deg)}
+.menu button{height:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:0;background:none;color:#D9DEDB;border-radius:8px;padding:5px 12px;font-size:13.5px;font-weight:400;line-height:1.35}
+.menu button small{font-size:12px;opacity:.65}.menu button.off{opacity:.55}
+.menu button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.menu button[aria-selected=true],.menu button[aria-selected=true]:hover:not(:disabled){background:rgba(106,167,255,.18);color:#CFE3FF;font-weight:500;opacity:1}
+.menu button.add{color:#CFE3FF}
+.foot{display:flex;gap:10px;align-items:center;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.18)}
+.foot b{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:rgba(255,255,255,.1);font-size:14px}
+.foot div{display:grid;line-height:1.35;min-width:0}.foot strong{font-size:13.5px}.foot span{font-size:12px;color:#A3ADA9;overflow:hidden;text-overflow:ellipsis}
+#status{font-size:13px;color:var(--soft);margin:0;text-align:right}
+button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:0 14px;height:34px;cursor:pointer;transition:background .2s,translate .3s var(--ease)}
+button:hover:not(:disabled){background:var(--card-soft)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.primary,.primary:hover:not(:disabled),#publish,#publish:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:#fff}
+.primary:hover:not(:disabled),#publish:hover:not(:disabled){background:var(--blue-hi);translate:0 -1px}
+#publish{height:42px;padding:0 24px;flex:none}#publish:disabled{opacity:1}button.primary:disabled,.move button.primary:disabled{opacity:1;background:var(--card-soft);border-color:transparent;color:var(--soft)}
+input[type=file]::file-selector-button{font:600 13px var(--sans);border:0;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);padding:6px 14px;margin-right:10px;cursor:pointer}
+.content{min-width:0;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:16px;min-height:68px;padding:10px 32px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header strong{margin-right:auto;font-size:15px}
+main{width:100%;padding:32px 32px 72px}
+h2{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 8px}
+main>h3{font-size:1.35rem;margin:36px 0 14px}
+.sub{color:var(--soft);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 14px;padding:22px;display:grid;gap:14px}
+.card.off{border-style:dashed;background:transparent;box-shadow:none}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.head>.name{margin-right:auto;display:grid}
+.head .name strong{font-size:17px}.head .name span{font-size:13px;color:var(--soft)}
+.head>strong{font-size:17px;margin-right:auto}
+.head img{width:76px;height:54px;object-fit:cover;border-radius:14px;background:var(--card-soft)}
+.badge{display:inline-flex;align-items:center;height:26px;font-size:12px;font-weight:600;border-radius:8px;padding:0 10px;margin-right:4px;border:1px solid var(--line);color:var(--ink)}.badge.hid{border-style:dashed;color:var(--soft)}
+.head .icon{width:34px;padding:0;display:grid;place-items:center}.icon svg{width:17px;height:17px}
+/* a category: picture and tabs on top, then its websites on the left and the chosen one on the right */
+main.flush{padding:0}
+.chead{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;padding:24px 28px 0;border-bottom:1px solid var(--line)}
+.chead>img{width:96px;height:96px;flex:none;object-fit:cover;border-radius:14px;margin-bottom:16px;background:var(--card-soft)}
+.chead>.name{flex:1;min-width:240px}.chead h2{font-size:30px;margin:0}.chead p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.chead.off>img{filter:grayscale(1)}
+.acts{display:flex;gap:8px;align-items:center;margin-bottom:16px}.acts .badge{height:34px;margin:0}
+.tabs{display:flex;gap:24px;margin-top:12px}
+.tabs button{height:auto;border:0;border-radius:0;background:none;padding:0 0 12px;font-weight:500;color:var(--soft)}
+.tabs button:hover:not(:disabled){background:none;color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:0 2px 0 var(--ink)}
+.split{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;scroll-margin-top:68px}
+.sites{position:sticky;top:68px;max-height:calc(100vh - 68px);min-height:320px;overflow:auto;padding:10px;display:grid;gap:2px;align-content:start}
+.sites button{height:auto;display:grid;text-align:left;border:0;background:none;padding:9px 12px;line-height:1.35}
+.sites button:hover:not(:disabled){background:var(--page)}
+.sites button[aria-selected=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+.sites span{font-size:12.5px;font-weight:400;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sites button.off strong{opacity:.55}
+.sites button.add{margin-top:8px;border:1px dashed var(--line);justify-items:center}
+.split>.edit{border-left:1px solid var(--line);min-height:calc(100vh - 68px)}
+.edit{display:grid;gap:18px;align-content:start;padding:24px 28px 72px;min-width:0;container-type:inline-size}
+/* head card */
+.hcard{display:flex;gap:18px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px}
+.fontgrid{display:grid;gap:12px;margin-bottom:18px}
+.fontrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr);gap:22px;align-items:center;margin:0}
+.fontrow .name{display:grid;gap:8px}.fontrow .places{display:flex;flex-wrap:wrap;gap:6px}.fontrow .places span{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.fontrow select{height:44px}.fontrow .look{min-width:0;padding-left:22px;border-left:1px solid var(--line);overflow-wrap:anywhere}
+.look p{margin:0}.look .big{font-size:28px;line-height:1.35}.look .small{font-size:14px;line-height:1.6;color:var(--soft);margin-top:6px}
+@media (max-width:1000px){.fontrow{grid-template-columns:1fr;gap:12px}.fontrow .look{padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}}
+.hcard>img{width:128px;height:128px;flex:none;object-fit:cover;border-radius:10px;background:var(--card-soft)}
+.hcard>div{flex:1;min-width:0;display:grid;gap:12px}.hcard .acts{margin:0}.hcard input[type=file]{height:44px;font-size:13px}
+@container (max-width:520px){.edit .pair{grid-template-columns:1fr}.hcard{flex-direction:column;align-items:stretch}}
+.edit .note{margin:0;font-size:13.5px;color:var(--soft)}
+.catpick select{height:44px;text-overflow:ellipsis}
+.catpick{display:flex;gap:8px;align-items:flex-end}.catpick label{flex:1;min-width:0}.catpick button{height:44px;min-width:72px}
+@media (max-width:900px){.split{grid-template-columns:1fr}.split>.edit{border-left:0;min-height:0}.sites{position:static;max-height:240px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.edit{padding:20px 16px 56px}.chead{padding:20px 16px 0}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--line)}
+th{border-top:0;font-size:12px;font-weight:600;color:var(--soft);white-space:nowrap}td:first-child{white-space:nowrap}td.val{min-width:180px;max-width:320px;overflow-wrap:anywhere}td.was{color:var(--soft)}
+.note{font-size:13px;border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}.stats .card{margin:0;gap:4px}.stats span{font-size:13px;color:var(--soft)}.stats strong{font-size:30px;line-height:1.2}
+.readout{margin:0;font-size:13px;color:var(--soft)}.plot .max{font-size:12px;color:var(--soft)}
+.linechart{position:relative;height:220px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:crosshair;touch-action:pan-y}
+.linechart svg{display:block;width:100%;height:100%;overflow:visible}
+.linechart .grid{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.linechart .area{fill:var(--blue);opacity:.07}
+.linechart .trend{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.linechart .rule{position:absolute;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
+.linechart .dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--card);pointer-events:none}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){body{grid-template-columns:1fr}aside{position:static;height:auto}.pair{grid-template-columns:1fr}main{padding:24px 16px}}
+label{display:block;font-size:12.5px;font-weight:500;color:var(--soft)}
+input,textarea,select{width:100%;margin-top:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%235E6B69' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+textarea{resize:vertical;field-sizing:content;min-height:44px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-dialog{width:min(1200px,94vw);height:90vh;padding:0;border:0;border-radius:14px}dialog[open]{display:flex;flex-direction:column}
-dialog .row{padding:8px 12px}dialog iframe{flex:1;border:0;width:100%}
+.empty{color:var(--soft)}
+dialog{width:min(1200px,94vw);height:90vh;padding:0;border:0;border-radius:24px;box-shadow:var(--lift)}dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(11,19,18,.55)}
+#preview .row{padding:10px 14px}dialog iframe{flex:1;border:0;width:100%}
 </style><!-- share-tags -->
 <meta name="description" content="A group of companies working across industry, education, technology, enterprise and hospitality. Rooted like an oak, each one is built to grow patiently and to last.">
 <meta property="og:type" content="website">
@@ -50,18 +136,22 @@ dialog .row{padding:8px 12px}dialog iframe{flex:1;border:0;width:100%}
 <!-- /share-tags -->
 </head><body>
 <aside><img src="assets/brand/sindyan-logo-full-light.svg" alt="Sindyan Holding">
-<nav id="tabs"></nav>
-<div class="foot"><p id="status" role="status">Loading…</p><button id="publish" disabled>Publish to live</button></div></aside>
-<main id="main"></main>
-<dialog id="login" style="width:min(380px,92vw);height:auto;padding:24px;gap:12px">
-<h2>Sign in</h2><form id="login-form" style="display:grid;gap:12px"><label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
-<button id="publish-login" style="background:var(--ink);color:#fff">Sign in</button><p id="login-msg" role="alert" style="margin:0;color:#9B2C2C"></p></form></dialog>
+<nav id="tabs" class="menu" aria-label="Dashboard"></nav>
+<div class="menu team" id="team"></div><div class="foot" id="me"></div></aside>
+<div class="content"><header><strong id="where"></strong><p id="status" role="status">Loading…</p><button id="publish" disabled>Publish to live</button></header>
+<main id="main"></main></div>
+<dialog id="login" style="width:min(380px,92vw);height:fit-content;padding:24px;gap:12px">
+<h2 id="login-title">Sign in</h2><form id="login-form" style="display:grid;gap:12px"><label id="em-row">Email (leave empty if you are the owner)<input type="email" id="em" autocomplete="username"></label><label>Password<input type="password" id="pw" autocomplete="current-password" required minlength="1"></label>
+<button id="publish-login" class="primary">Sign in</button><p id="login-msg" role="alert" style="margin:0;color:#9B2C2C"></p></form></dialog>
+<dialog id="ask" style="width:min(420px,92vw);height:fit-content;padding:24px"><form id="ask-form" style="display:grid;gap:14px"></form></dialog>
 <dialog id="preview"><div class="row"><strong id="pv-title" style="flex:1"></strong><button id="pv-lang">العربية</button><button id="pv-close">Close</button></div><iframe id="pv" title="Page preview"></iframe></dialog>
+<script src="assets/js/font-list.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat(4).filter((k) => k != null && k !== false)); return n; };
 const PAGE = { 'index.html': 'Home', 'about.html': 'About', 'founder.html': 'Founder', 'foundation.html': 'Foundation', 'team.html': 'Team', 'contact.html': 'Contact' };
-let S, dirty = false, tab = 'Categories', open = new Set();
+let S, dirty = false, tab = '', view = 'sites', open = new Set();
+const sel = {};
 const ONLINE = !['localhost', '127.0.0.1'].includes(location.hostname);
 const SITE = ONLINE ? '/' : '/site/';
 // the sign-in token lives only in this tab's memory: nothing is stored where another page could read it
@@ -75,6 +165,7 @@ async function remote(body) {
 
 const api = async (url, body) => {
   if (ONLINE) {
+    if (url === '/api/access') { const j = await remote({ action: 'access', base, ...body }); if (j.base) base = j.base; return j; }
     if (url === '/api/content') { const j = await remote(); base = j.base; return { ...j, places: { keys: {}, sites: {} }, images: [], unpublished: [] }; }
     if (url === '/api/upload') {
       const ext = body.dataUrl.slice(11, body.dataUrl.indexOf(';')).replace('jpeg', 'jpg');
@@ -82,7 +173,7 @@ const api = async (url, body) => {
       uploads[path] = body.dataUrl; changed();
       return { path };
     }
-    if (url === '/api/publish') { const j = await remote({ action: 'publish', base, data: S.data, en: S.en, ar: S.ar, uploads }); uploads = {}; return j; }
+    if (url === '/api/publish') { const j = await remote({ action: 'publish', base, data: S.data, en: S.en, ar: S.ar, fonts: S.fonts, uploads }); uploads = {}; return j; }
   }
   const r = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
   const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
@@ -92,12 +183,12 @@ function buttons() { $('#publish').disabled = !dirty && !S.unpublished.length; }
 async function save() {
   if (ONLINE || !dirty) return;
   say('Saving…');
-  await api('/api/save', { data: S.data, en: S.en, ar: S.ar, team: S.team });
+  await api('/api/save', { data: S.data, en: S.en, ar: S.ar, team: S.team, fonts: S.fonts });
   await load();
 }
 function changed() { dirty = true; buttons(); say('Changes not published yet.'); }
 async function load(msg) {
-  S = await api('/api/content'); dirty = false; buttons(); render();
+  S = await api('/api/content'); S.fonts = FONTS.clean(S.fonts); dirty = false; buttons(); render();
   say(msg || (S.unpublished.length ? 'Changes not published yet.' : 'The live website is up to date.'));
 }
 
@@ -192,78 +283,314 @@ function hideCat(c) {
 }
 function showCat(h) { S.data.categories.splice(Math.min(h.index, S.data.categories.length), 0, h.category); S.data.hiddenCategories.splice(S.data.hiddenCategories.indexOf(h), 1); changed(); render(); }
 const taken = (id) => allCats().some((x) => x.c.id === id || allSites(x.c).some((y) => y.p.id === id)) || !!S.en.platforms[id];
-function ask(q) {
-  const name = prompt(q)?.trim(); if (!name) return null;
-  const id = slug(name);
-  if (!id || taken(id)) { alert('Use a new name with English letters.'); return null; }
-  return { name, id };
+function ask(heading, fields, done) {
+  const inputs = fields.map(([label, value, type]) => el('input', { value, type: type || 'text', required: true }));
+  const msg = el('p', { role: 'alert' }); msg.style.cssText = 'margin:0;color:#9B2C2C';
+  $('#ask-form').replaceChildren(el('strong', { textContent: heading }), ...fields.map(([label], i) => el('label', {}, label, inputs[i])), msg,
+    el('div', { className: 'row' }, el('button', { className: 'primary', textContent: 'Add' }), el('button', { type: 'button', textContent: 'Cancel', onclick: () => $('#ask').close() })));
+  $('#ask-form').onsubmit = (e) => {
+    e.preventDefault();
+    const [name, ...rest] = inputs.map((i) => i.value.trim()), id = slug(name);
+    if (!id || taken(id)) return (msg.textContent = 'Use a new name with English letters.');
+    if (rest.length && !/^https?:\/\/[^ ]+\./.test(rest[0])) return (msg.textContent = 'Enter a full address, for example https://example.com');
+    $('#ask').close(); done({ name, id }, ...rest);
+  };
+  $('#ask').showModal();
 }
-const toggle = (off, onHide, onShow) => [el('span', { className: 'badge', textContent: off ? 'Hidden' : 'On website' }), el('button', { type: 'button', textContent: off ? 'Show on website' : 'Hide', onclick: off ? onShow : onHide })];
+const toggle = (off, onHide, onShow) => [el('span', { className: 'badge' + (off ? ' hid' : ''), textContent: off ? 'Hidden' : 'On website' }), icon(off ? 'show' : 'hide', off ? 'Show on website' : 'Hide from website', off ? onShow : onHide)];
 const previewBtn = (page, selector, title) => el('button', { type: 'button', textContent: 'Preview', onclick: () => show(page, selector, title) });
 /* a field that also updates the copy of the same value in data.json */
 function both(label, en, ar, key, sync) { const d = pair(label, en, ar, key); d.querySelector('textarea').addEventListener('input', () => sync?.(en[key])); return d; }
 
+const ICONS = {
+  hide: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  show: '<path d="M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6C3.700 8.500 2 12 2 12s3.500 7 10 7c1.9 0 3.5-.5 4.900-1.300M9.9 9.900a3 3 0 0 0 4.200 4.200M3 3l18 18"/>',
+  edit: '<path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  done: '<path d="M20 6 9 17l-5-5"/>'
+};
+function icon(name, label, onclick) {
+  const b = el('button', { type: 'button', className: 'icon', title: label, onclick });
+  b.setAttribute('aria-label', label);
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+  return b;
+}
+function moveSite(from, p, off, toId) {
+  const to = allCats().find((x) => x.c.id === toId);
+  if (off) { off.index = allSites(to.c).length; off.category = toId; }
+  else { from.platforms.splice(from.platforms.indexOf(p), 1); to.c.platforms.push(p); }
+  tab = toId; view = 'sites'; sel[toId] = p.id; changed(); render(); scrollTo(0, 0);
+  say(`${p.name} moved to ${to.c.name}.` + (to.off ? ' That category is hidden, so it will not show yet.' : ' Press Publish to make it live.'));
+}
+/* the right-hand side: everything about the chosen website */
 function site(c, { p, off }) {
   const en = (S.en.platforms[p.id] ??= { desc: p.desc }), ar = (S.ar.platforms[p.id] ??= {});
-  return fold('site-' + p.id, p.name, [
-    el('div', { className: 'row' }, toggle(off, () => hideSite(c, p), () => showSite(c, off)), off ? null : previewBtn({ organization: 'foundation.html', founder: 'founder.html' }[c.id] || 'about.html', `[href="platform.html?id=${p.id}"]`, p.name)),
-    el('div', { className: 'pair' }, field('Name', p, 'name'), field('Website address', p, 'url')),
+  const move = el('select', { onchange: () => (ok.hidden = move.value === c.id) },
+    allCats().map((x) => el('option', { value: x.c.id, textContent: x.c.name + (x.off ? ' (hidden)' : ''), selected: x.c === c })));
+  const ok = el('button', { type: 'button', className: 'primary', textContent: 'OK', hidden: true, onclick: () => moveSite(c, p, off, move.value) });
+  const name = field('Name', p, 'name');
+  name.querySelector('textarea').addEventListener('input', () => { const n = document.querySelector('.sites [aria-selected=true] strong'); if (n) n.textContent = p.name; });
+  return [off ? el('p', { className: 'note', textContent: 'This website is hidden. It is not on the website right now.' }) : null,
+    hcard(p.img,
+      el('div', { className: 'pair' },
+        picker('Change picture', { kind: 'picture', id: p.id }, (path) => { p.img = path; changed(); render(); }),
+        el('div', { className: 'catpick' }, el('label', {}, 'Category', move), ok)),
+      el('div', { className: 'row' },
+        el('button', { type: 'button', textContent: off ? 'Show on website' : 'Hide from website', onclick: () => (off ? showSite(c, off) : hideSite(c, p)) }),
+        off ? null : previewBtn({ organization: 'foundation.html', founder: 'founder.html' }[c.id] || 'about.html', `[href="platform.html?id=${p.id}"]`, p.name))),
+    el('div', { className: 'pair' }, name, field('Website address', p, 'url')),
     both('Heading', en, ar, 'tagline'),
-    both('Subheading', en, ar, 'desc', (v) => (p.desc = v)),
-    picker('Change picture', { kind: 'picture', id: p.id }, (path) => { p.img = path; changed(); render(); })
-  ], { img: p.img ? imgSrc(p.img) : '', note: off ? 'Hidden' : p.domain });
+    both('Subheading', en, ar, 'desc', (v) => (p.desc = v))];
 }
+/* the head card: square picture, with its controls beside it */
+const hcard = (src, ...controls) => el('div', { className: 'hcard' }, src ? el('img', { src: imgSrc(src), alt: 'Current picture' }) : null, el('div', {}, controls));
 function addSite(c) {
-  const n = ask('Website name (English)'); if (!n) return;
-  const url = prompt('Website address', 'https://')?.trim(); if (!url || !/^https?:\/\/[^ ]+\./.test(url)) return alert('Enter a full address, for example https://example.com');
-  c.platforms.push({ id: n.id, name: n.name, url, domain: new URL(url).hostname.replace(/^www\./, ''), desc: '', specialization: '', img: c.img });
-  S.en.platforms[n.id] = { tagline: '', desc: '', specialization: '', overview: '', capabilities: [] };
-  S.ar.platforms[n.id] = { tagline: '', desc: '', specialization: '', overview: '', capabilities: [] };
-  open.add('site-' + n.id); changed(); render();
+  ask('Add a website', [['Website name (English)', ''], ['Website address', 'https://', 'url']], (n, url) => {
+    c.platforms.push({ id: n.id, name: n.name, url, domain: new URL(url).hostname.replace(/^www\./, ''), desc: '', specialization: '', img: c.img });
+    S.en.platforms[n.id] = { tagline: '', desc: '', specialization: '', overview: '', capabilities: [] };
+    S.ar.platforms[n.id] = { tagline: '', desc: '', specialization: '', overview: '', capabilities: [] };
+    view = 'sites'; sel[c.id] = n.id; changed(); render();
+  });
 }
 function addCategory() {
-  const n = ask('Category name (English)'); if (!n) return;
+  ask('Add a category', [['Category name (English)', '']], (n) => {
   S.data.categories.push({ id: n.id, n: allCats().length + 1, name: n.name, icon: 'users', img: S.data.categories[0].img, platforms: [] });
   S.en.categories[n.id] = { shortName: n.name, short: '', brief: '', mandate: '' };
   S.ar.categories[n.id] = { name: '', shortName: '', short: '', brief: '', mandate: '' };
-  changed(); render();
+  tab = n.id; view = 'text'; changed(); render();
+  });
+}
+/* a heading with its last word in the site's italic accent */
+function title(text) {
+  const w = text.trim().split(' '), last = w.pop();
+  return el('h2', {}, w.length ? w.join(' ') + ' ' : '', el('em', { textContent: last }));
 }
 function category({ c, off }) {
   const en = (S.en.categories[c.id] ??= {}), ar = (S.ar.categories[c.id] ??= {});
   const names = { name: c.name };
-  const sites = allSites(c);
-  return el('section', { className: 'card' + (off ? ' off' : '') },
-    el('div', { className: 'head' }, el('img', { src: imgSrc(c.img), alt: '' }), el('strong', { textContent: c.name }),
-      toggle(off, () => hideCat(c), () => showCat(off)), off ? null : previewBtn('index.html', `#sector-${c.id}`, c.name)),
+  const sites = allSites(c), current = sites.find((x) => x.p.id === sel[c.id]) || sites[0];
+  const pick = (id) => {
+    const top = document.querySelector('.split').getBoundingClientRect().top;
+    sel[c.id] = id; render();
+    if (top < 68) document.querySelector('.split').scrollIntoView();
+  };
+  const actions = () => el('div', { className: 'acts' }, toggle(off, () => hideCat(c), () => showCat(off)), off ? null : previewBtn('index.html', `#sector-${c.id}`, c.name));
+  const tabBtn = (id, label) => el('button', { type: 'button', textContent: label, ariaSelected: view === id, onclick: () => { view = id; render(); } });
+  const head = el('div', { className: 'chead' + (off ? ' off' : '') },
+    view === 'sites' ? el('img', { src: imgSrc(c.img), alt: '' }) : null,
+    el('div', { className: 'name' }, title(c.name),
+      el('p', { textContent: c.platforms.length + ' websites on the website' + (sites.length > c.platforms.length ? ', ' + (sites.length - c.platforms.length) + ' hidden' : '') }),
+      el('div', { className: 'tabs' }, tabBtn('sites', 'Websites'), tabBtn('text', 'Category text'))),
+    view === 'sites' ? actions() : null);
+  if (view === 'text') return [head, el('div', { className: 'edit' },
+    hcard(c.img, picker('Change category picture', { kind: 'picture', id: c.id }, (path) => { c.img = path; changed(); render(); }), actions()),
     both('Heading', names, ar, 'name', (v) => (c.name = v)),
-    both('Subheading', en, ar, 'brief'),
-    fold('cat-' + c.id, 'Websites in this category', [sites.map((x) => site(c, x)), el('div', {}, el('button', { type: 'button', textContent: '+ Add website', onclick: () => addSite(c) }))],
-      { note: c.platforms.length + ' on website' + (sites.length > c.platforms.length ? ', ' + (sites.length - c.platforms.length) + ' hidden' : '') }),
-    picker('Change category picture', { kind: 'picture', id: c.id }, (path) => { c.img = path; changed(); render(); }));
+    both('Subheading', en, ar, 'brief'))];
+  return [head, el('div', { className: 'split' },
+    el('div', { className: 'sites' },
+      sites.map(({ p, off: hid }) => el('button', { type: 'button', className: hid ? 'off' : '', ariaSelected: p === current.p, onclick: () => pick(p.id) },
+        el('strong', { textContent: p.name }), el('span', { textContent: hid ? 'Hidden' : p.domain }))),
+      el('button', { type: 'button', className: 'add', textContent: '+ Add website', onclick: () => addSite(c) })),
+    el('div', { className: 'edit' },
+      c.id === 'organization' || c.id === 'founder' ? el('p', { className: 'note', textContent: `The cards on the ${c.id === 'founder' ? 'Founder' : 'Foundation'} page are a fixed set. Moving a website here or away changes the home page and menus, not those cards.` }) : null,
+      current ? site(c, current) : el('p', { className: 'empty', textContent: 'No websites here yet. Add one, or move one from another category.' })))];
 }
-function page(title, note, file, key, fields) {
+function page(heading, note, file, key, fields, anchor = 'title') {
   const en = S.en[key], ar = S.ar[key];
-  return [el('h2', { textContent: title }), el('p', { className: 'sub', textContent: note }),
-    el('section', { className: 'card' }, el('div', { className: 'head' }, el('strong', { textContent: 'Page text' }), previewBtn(file, `[data-copy="${key}.title"]`, title)),
+  return [title(heading), el('p', { className: 'sub', textContent: note }),
+    el('section', { className: 'card' }, el('div', { className: 'head' }, el('strong', { textContent: 'Page text' }), previewBtn(file, `[data-copy="${key}.${anchor}"]`, heading)),
       fields.map(([k, label]) => (Array.isArray(en[k])
         ? en[k].map((_, i) => pair(label + ' ' + (i + 1), en[k], (ar[k] ??= []), i))
         : pair(label, en, ar, k))))];
 }
+async function manage(body) {
+  try { const r = await api('/api/access', body); S.users = r.users; S.invite = r.invite ? location.origin + location.pathname + '#invite=' + r.invite : ''; render(); }
+  catch (e) { say(e.message); }
+}
+const STATE = { invited: 'Invited, not opened yet', waiting: 'Waiting for your approval', active: 'Has access', stopped: 'Access stopped' };
+const MAX_INVITED = 3; // the same limit is enforced in api/_access.js
+function access() {
+  const name = el('input', { required: true }), email = el('input', { type: 'email', required: true });
+  const form = el('form', { className: 'card', onsubmit: (e) => { e.preventDefault(); manage({ do: 'invite', name: name.value, email: email.value }); } },
+    el('div', { className: 'pair' }, el('label', {}, 'Name', name), el('label', {}, 'Email address', email)),
+    el('div', {}, el('button', { className: 'primary', textContent: 'Create invite link' })));
+  const link = S.invite ? el('section', { className: 'card' }, el('strong', { textContent: 'Send this link to them (it works once, for 7 days)' }), el('input', { readOnly: true, value: S.invite, onfocus: (e) => e.target.select() }),
+    el('div', {}, el('button', { type: 'button', textContent: 'Copy link', onclick: () => navigator.clipboard.writeText(S.invite).then(() => say('Link copied.'), () => say('Select the link and copy it.')) }))) : null;
+  const count = (S.users || []).length;
+  return [title('Who has access'), el('p', { className: 'sub', textContent: `Invite a person, they choose a password, and then you approve them. You can have ${MAX_INVITED} people besides yourself (${count} of ${MAX_INVITED} used).` }),
+    S.usersOff ? el('p', { className: 'sub', textContent: S.usersOff }) : [count < MAX_INVITED ? form : el('p', { className: 'note', textContent: 'All places are used. Remove someone to invite another person.' }), link,
+      (S.users || []).map((u) => el('section', { className: 'card' }, el('div', { className: 'head' },
+        el('div', { className: 'name' }, el('strong', { textContent: u.name }), el('span', { textContent: u.email })),
+        el('span', { className: 'badge' + (u.status === 'active' ? '' : ' hid'), textContent: STATE[u.status] }),
+        u.status === 'waiting' || u.status === 'stopped' ? el('button', { type: 'button', className: 'primary', textContent: u.status === 'waiting' ? 'Approve' : 'Give access again', onclick: () => manage({ do: 'approve', email: u.email }) }) : null,
+        u.status === 'active' || u.status === 'waiting' ? el('button', { type: 'button', textContent: 'Stop access', onclick: () => manage({ do: 'stop', email: u.email }) }) : null,
+        u.status === 'invited' ? el('button', { type: 'button', textContent: 'New link', onclick: () => manage({ do: 'invite', name: u.name, email: u.email }) }) : null,
+        el('button', { type: 'button', textContent: 'Remove', onclick: () => { if (confirm(`Remove ${u.name}? They lose access at once. Their past changes stay in the history.`)) manage({ do: 'remove', email: u.email }); } }))))]];
+}
+/* the four fonts of the website, chosen from Google Fonts */
+function loadFont(name) {
+  const id = 'gf-' + slug(name);
+  if (!document.getElementById(id)) document.head.append(el('link', { id, rel: 'stylesheet', href: FONTS.url([name]) }));
+}
+/* where each font is seen on the website, and a sample laid out the same way */
+const WHERE = {
+  en: ['Headings', 'Menus', 'Paragraphs', 'Buttons'], enAccent: ['Slanted word in headings'],
+  ar: ['Headings', 'Menus', 'Paragraphs', 'Buttons'], arAccent: ['Highlighted word in headings']
+};
+const SAMPLE = {
+  en: ['Companies built for the long term', 'Companies that supply industrial pumps, valves and fire protection equipment.'],
+  enAccent: ['Manufacturing & ', 'Distribution'],
+  ar: ['شركات بُنيت لتدوم طويلاً', 'شركات تورّد المضخات والصمامات ومعدات الحماية من الحريق.'],
+  arAccent: ['التصنيع و', 'التوزيع']
+};
+function fonts() {
+  const card = ([key, role]) => {
+    const current = S.fonts[key], accent = key.endsWith('Accent'), main = S.fonts[role.rtl ? 'ar' : 'en'];
+    loadFont(current); loadFont(main);
+    const pick = el('select', { onchange: () => { S.fonts[key] = pick.value; changed(); render(); } },
+      role.fonts.map((n) => el('option', { value: n, selected: n === current, textContent: n + (n === FONTS.DEFAULTS[key] ? ' (original)' : '') })));
+    const use = (node, name) => { node.style.fontFamily = `"${name}"`; return node; };
+    const [first, second] = SAMPLE[key];
+    let lines;
+    if (accent) {
+      const word = use(el('em', { textContent: second }), current);
+      word.style.fontStyle = role.italic ? 'italic' : 'normal';
+      lines = [use(el('p', { className: 'big' }, first, word), main)];
+    } else lines = [use(el('p', { className: 'big', textContent: first }), current), use(el('p', { className: 'small', textContent: second }), current)];
+    return el('section', { className: 'card fontrow' },
+      el('div', { className: 'name' }, el('strong', { textContent: role.title }), el('div', { className: 'places' }, WHERE[key].map((t) => el('span', { textContent: t })))),
+      el('label', {}, 'Google Font', pick),
+      el('div', { className: 'look', dir: role.rtl ? 'rtl' : 'ltr' }, lines));
+  };
+  const original = Object.keys(FONTS.DEFAULTS).every((k) => S.fonts[k] === FONTS.DEFAULTS[k]);
+  return [title('Website fonts'), el('p', { className: 'sub', textContent: 'The four fonts the website uses now, in English and Arabic. A change applies to every page after you publish.' }),
+    el('div', { className: 'fontgrid' }, Object.entries(FONTS.ROLES).map(card)),
+    el('div', { className: 'row' }, el('button', { type: 'button', textContent: 'Back to the original fonts', disabled: original, onclick: () => { S.fonts = { ...FONTS.DEFAULTS }; changed(); render(); } }),
+      ONLINE ? null : [el('button', { type: 'button', textContent: 'Preview English site', onclick: () => show('index.html', 'h1', 'Home') }),
+        el('button', { type: 'button', textContent: 'Preview Arabic site', onclick: () => show('index.html', 'h1', 'Home', 'ar') })])];
+}
+/* how many people came to the website */
+let range = 30, measure = 'people';
+const PAGE_NAMES = { '/': 'Home', '/about': 'About', '/founder': 'Founder', '/foundation': 'Foundation', '/team': 'Team', '/contact': 'Contact', '/platform': 'Company pages' };
+function visitorsView() {
+  const v = S.visitors || {};
+  const head = [title('Website visitors'), el('p', { className: 'sub', textContent: 'People who came to the website. Each person is counted once a day; no names or personal details are stored.' })];
+  if (!v.days) return [...head, el('p', { className: 'empty', textContent: v.off || 'No visitor numbers yet.' })];
+  const num = (n) => Math.round(n).toLocaleString('en-GB');
+  const short = (d, o = { day: 'numeric', month: 'short' }) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  const chosen = (label, on, pick) => { const b = el('button', { type: 'button', textContent: label, onclick: () => { pick(); render(); } }); b.setAttribute('aria-pressed', String(on)); return b; };
+  const days = v.days.slice(-range);
+  // a year is shown month by month, shorter periods day by day
+  const bars = range < 365 ? days.map((x) => ({ ...x, label: short(x.d) }))
+    : Object.values(days.reduce((m, x) => { const k = x.d.slice(0, 7); m[k] ??= { people: 0, views: 0, label: short(x.d, { month: 'short', year: '2-digit' }) }; m[k].people += x.people; m[k].views += x.views; return m; }, {}));
+  const sum = (k) => days.reduce((n, x) => n + x[k], 0), word = measure === 'people' ? 'visitors' : 'page views';
+  const top = Math.max(1, ...bars.map((b) => b[measure])), step = 10 ** Math.floor(Math.log10(top)), max = Math.ceil(top / step) * step;
+  const readout = el('p', { className: 'readout', textContent: 'Point at the line to see a number.' });
+  // the line is drawn on a 0-100 grid and stretched to the card
+  const NS = 'http://www.w3.org/2000/svg', svg = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+  const X = (i) => (bars.length < 2 ? 50 : i / (bars.length - 1) * 100), Y = (b) => 100 - b[measure] / max * 100;
+  const points = bars.map((b, i) => `${X(i)},${Y(b)}`).join(' ');
+  const drawing = svg('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  drawing.append(svg('line', { x1: 0, x2: 100, y1: 50, y2: 50, class: 'grid' }), svg('polygon', { points: `0,100 ${points} 100,100`, class: 'area' }), svg('polyline', { points, class: 'trend' }));
+  const rule = el('span', { className: 'rule', hidden: true }), dot = el('span', { className: 'dot', hidden: true });
+  const chart = el('div', { className: 'linechart', role: 'img', ariaLabel: `Line graph of ${word}. The same numbers are in the table below.` }, drawing, rule, dot);
+  chart.onpointermove = (e) => {
+    const box = chart.getBoundingClientRect();
+    const i = Math.max(0, Math.min(bars.length - 1, Math.round((e.clientX - box.left) / box.width * (bars.length - 1))));
+    rule.hidden = dot.hidden = false;
+    rule.style.left = dot.style.left = X(i) + '%'; dot.style.top = Y(bars[i]) + '%';
+    readout.textContent = `${bars[i].label}: ${num(bars[i][measure])} ${word}`;
+  };
+  chart.onpointerleave = () => { rule.hidden = dot.hidden = true; };
+  const stat = (label, value) => el('section', { className: 'card' }, el('span', { textContent: label }), el('strong', { textContent: num(value) }));
+  const table = (heads, rows) => el('div', { className: 'tablewrap' }, el('table', {}, el('thead', {}, el('tr', {}, heads.map((t) => el('th', { textContent: t })))),
+    el('tbody', {}, rows.map((r) => el('tr', {}, r.map((t) => el('td', { textContent: t })))))));
+  return [...head,
+    v.sample ? el('p', { className: 'note', textContent: 'Example numbers, to show how this looks. Real numbers appear on the live dashboard.' }) : null,
+    el('div', { className: 'chips' }, [['Last 7 days', 7], ['Last 30 days', 30], ['Last 90 days', 90], ['Last 12 months', 365]].map(([l, n]) => chosen(l, range === n, () => { range = n; }))),
+    el('div', { className: 'stats' }, stat('Visitors', sum('people')), stat('Page views', sum('views')), stat('Average visitors a day', sum('people') / days.length)),
+    el('section', { className: 'card' }, el('div', { className: 'head' }, el('strong', { textContent: (measure === 'people' ? 'Visitors' : 'Page views') + (range < 365 ? ' per day' : ' per month') }),
+      el('div', { className: 'chips' }, chosen('Visitors', measure === 'people', () => { measure = 'people'; }), chosen('Page views', measure === 'views', () => { measure = 'views'; }))),
+      readout, el('div', { className: 'plot' }, el('span', { className: 'max', textContent: num(max) }), chart, el('div', { className: 'axis' }, [bars[0], bars[Math.floor((bars.length - 1) / 2)], bars[bars.length - 1]].map((b) => el('span', { textContent: b.label }))))),
+    el('h3', { textContent: 'Most visited pages, last 30 days' }),
+    v.pages.length ? table(['Page', 'Page views'], v.pages.map((p) => [PAGE_NAMES[p.page] || p.page, num(p.views)])) : el('p', { className: 'empty', textContent: 'No visits counted yet.' }),
+    el('details', {}, el('summary', { textContent: 'Show the numbers as a table' }), table([range < 365 ? 'Day' : 'Month', 'Visitors', 'Page views'], [...bars].reverse().map((b) => [b.label, num(b.people), num(b.views)])))];
+}
+let span = 30;
+function changes() {
+  const all = S.history || [], rows = all.filter((r) => Date.now() - Date.parse(r.at) < span * 864e5);
+  const when = (iso) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const chips = [['Last 24 hours', 1], ['Last 7 days', 7], ['Last 30 days', 30]].map(([label, days]) => {
+    const b = el('button', { type: 'button', textContent: label, onclick: () => { span = days; render(); } });
+    b.setAttribute('aria-pressed', String(span === days));
+    return b;
+  });
+  return [title('Check history'), el('p', { className: 'sub', textContent: 'Who changed what, and when. Changes are kept for 30 days.' + (ONLINE ? ' A change appears after it is published.' : ' On this Mac, a change appears after you preview or publish.') }),
+    el('div', { className: 'chips' }, chips),
+    S.usersOff && ONLINE ? el('p', { className: 'sub', textContent: 'History is switched off until USERS_KEY is added in Vercel.' })
+      : rows.length ? el('div', { className: 'tablewrap' }, el('table', {},
+        el('thead', {}, el('tr', {}, ['Date and time', 'Who', 'Section', 'Item', 'What changed', 'Before', 'After'].map((t) => el('th', { textContent: t })))),
+        el('tbody', {}, rows.map((r) => el('tr', {}, el('td', { textContent: when(r.at) }), el('td', { textContent: r.who }), el('td', { textContent: r.section }), el('td', { textContent: r.item }), el('td', { textContent: r.field }),
+          el('td', { className: 'val was', textContent: r.before, dir: 'auto' }), el('td', { className: 'val', textContent: r.after, dir: 'auto' }))))))
+        : el('p', { className: 'empty', textContent: all.length ? 'No changes in this period.' : 'No changes recorded yet.' })];
+}
+const MARK = {
+  Visitors: '<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',
+  History: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',
+  Access: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/>'
+};
+function teamButton(b, mark) { b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MARK[mark]}</svg>`); return b; }
+/* the Founder page has two parts: the hero at the top, then the profile */
+function founderHero() {
+  return page('Hero section', 'The top of the Founder page: name and subheading.', 'founder.html', 'founder', [['title', 'Name'], ['lede', 'Subheading']]);
+}
+function founderProfile() {
+  const [heading, note, text] = page('Profile', 'Photo, name and content. The name is the same one shown in the hero section.', 'founder.html', 'founder',
+    [['title', 'Name'], ['role', 'Role'], ['introTitle', 'Introduction heading'], ['quote', 'Quote'], ['bio', 'Content paragraph']], 'role');
+  const photo = el('section', { className: 'card' }, el('div', { className: 'head' }, el('img', { src: uploads['assets/team/founder-team.webp'] || SITE + 'assets/team/founder-team.webp?t=' + Date.now(), alt: '' }), el('strong', { textContent: 'Founder photo' })),
+    picker('Change photo', { kind: 'replace', target: 'assets/team/founder-team.webp' }, () => { if (dirty) render(); else load(); }));
+  return [heading, note, photo, text];
+}
 const VIEWS = {
-  Categories: () => [el('h2', { textContent: 'Categories' }),
-    el('p', { className: 'sub', textContent: S.data.categories.length + ' categories and ' + S.data.categories.reduce((n, c) => n + c.platforms.length, 0) + ' websites are on the website.' }),
-    allCats().map(category), el('button', { type: 'button', textContent: '+ Add category', onclick: addCategory })],
+  Visitors: () => visitorsView(),
+  History: () => changes(),
+  Fonts: () => fonts(),
+  Access: () => access(),
   'About Sindyan': () => page('About Sindyan', 'The About page: main heading, subheading and story.', 'about.html', 'about',
     [['title', 'Heading'], ['lede', 'Subheading'], ['storyTitle', 'Story heading'], ['story', 'Story paragraph']]),
-  Founder: () => [page('Founder', 'The Founder page: heading, quote, biography and photo.', 'founder.html', 'founder',
-    [['title', 'Heading'], ['lede', 'Subheading'], ['role', 'Role'], ['introTitle', 'Introduction heading'], ['quote', 'Quote'], ['bio', 'Biography paragraph']]),
-    el('section', { className: 'card' }, el('div', { className: 'head' }, el('img', { src: uploads['assets/team/founder-team.webp'] || SITE + 'assets/team/founder-team.webp?t=' + Date.now(), alt: '' }), el('strong', { textContent: 'Founder photo' })),
-      picker('Change photo', { kind: 'replace', target: 'assets/team/founder-team.webp' }, () => { if (dirty) render(); else load(); }))]
+  'Founder hero': () => founderHero(),
+  'Founder profile': () => founderProfile()
 };
+const shut = new Set(JSON.parse(localStorage.getItem('sindyan-menu-shut') || '[]'));
+function group(name, items) {
+  const closed = shut.has(name);
+  const head = el('button', { type: 'button', className: 'group', onclick: () => { closed ? shut.delete(name) : shut.add(name); localStorage.setItem('sindyan-menu-shut', JSON.stringify([...shut])); render(); } }, el('span', { textContent: name }));
+  head.setAttribute('aria-expanded', String(!closed));
+  head.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>');
+  return [head, closed ? [] : items];
+}
 function render() {
-  const item = (n) => el('button', { type: 'button', textContent: n, ariaSelected: n === tab, onclick: () => { tab = n; render(); scrollTo(0, 0); } });
-  $('#tabs').replaceChildren(el('h3', { textContent: 'Website' }), item('Categories'), el('h3', { textContent: 'About' }), item('About Sindyan'), item('Founder'));
-  $('#main').replaceChildren(...[VIEWS[tab]()].flat(4));
+  const cats = allCats();
+  if (!VIEWS[tab] && !cats.some((x) => x.c.id === tab)) tab = cats[0].c.id;
+  const item = (id, label, extra = {}) => el('button', { type: 'button', className: extra.off ? 'off' : '', ariaSelected: id === tab, onclick: () => { tab = id; view = 'sites'; render(); scrollTo(0, 0); } },
+    el('span', { textContent: label }), extra.note != null ? el('small', { textContent: extra.note }) : null);
+  const at = $('#tabs').scrollTop;
+  $('#tabs').replaceChildren(...[
+    group('Categories', [...cats.map((x) => item(x.c.id, x.c.name, { off: x.off, note: x.off ? 'Hidden' : x.c.platforms.length })),
+      el('button', { type: 'button', className: 'add', textContent: '+ Add category', onclick: addCategory })]),
+    group('Founder', [item('Founder hero', 'Hero section'), item('Founder profile', 'Profile')]),
+    S.me?.owner ? group('Design', [item('Fonts', 'Fonts')]) : []
+  ].flat(3));
+  $('#tabs').firstElementChild?.classList.add('first');
+  $('#team').replaceChildren(teamButton(item('Visitors', 'Visitors'), 'Visitors'), teamButton(item('History', 'Check history'), 'History'), ...(S.me?.owner ? [teamButton(item('Access', 'Team access', { note: (S.users || []).filter((u) => u.status === 'waiting').length || null }), 'Access')] : []));
+  const me = S.me || { name: '', role: '' };
+  $('#me').replaceChildren(el('b', { textContent: me.name.replace(/^(Dr|Prof|Eng|Mr|Ms)\.\s*/i, '').split(' ').map((w) => w[0]).slice(0, 2).join('') }), el('div', {}, el('strong', { textContent: me.name }), el('span', { textContent: me.role })));
+  $('#tabs').scrollTop = at;
+  $('#where').textContent = cats.find((x) => x.c.id === tab) ? 'Categories' : tab === 'Access' || tab === 'History' ? 'Team' : tab === 'Visitors' ? 'Website' : tab === 'Fonts' ? 'Design' : 'Founder';
+  const found = cats.find((x) => x.c.id === tab);
+  const listAt = $('.sites')?.scrollTop;
+  $('#main').classList.toggle('flush', !!found);
+  $('#main').replaceChildren(...[found ? category(found) : VIEWS[tab]()].flat(4).filter(Boolean));
+  if (listAt && $('.sites')) $('.sites').scrollTop = listAt;
 }
 $('#publish').onclick = async () => {
   if (!confirm('Publish to www.sindyanholding.com? Everyone will see these changes.')) return;
@@ -272,11 +599,24 @@ $('#publish').onclick = async () => {
   catch (e) { say('Publish failed: ' + e.message); $('#publish').disabled = false; }
 };
 addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+let invite = new URLSearchParams(location.hash.slice(1)).get('invite');
+const call = (body) => (ONLINE ? remote(body) : api('/api/access', body));
 $('#login-form').onsubmit = async (e) => {
   e.preventDefault(); $('#login-msg').textContent = '';
-  try { token = (await remote({ action: 'login', password: $('#pw').value })).token; $('#pw').value = ''; $('#login').close(); await load(); }
-  catch (err) { $('#login-msg').textContent = err.message; }
+  try {
+    if (invite) {
+      await call({ action: 'accept', invite, password: $('#pw').value });
+      invite = null; history.replaceState(null, '', location.pathname);
+      $('#login-form').replaceChildren(el('p', { textContent: 'Your password is saved. You can sign in once the owner approves you.' }), el('button', { type: 'button', textContent: 'Go to sign in', onclick: () => location.reload() }));
+      return;
+    }
+    token = (await remote({ action: 'login', email: $('#em').value, password: $('#pw').value })).token;
+    $('#pw').value = ''; $('#login').close(); await load();
+  } catch (err) { $('#login-msg').textContent = err.message; }
 };
 $('#login').oncancel = (e) => e.preventDefault();
-if (ONLINE) { say('Please sign in.'); $('#login').showModal(); } else load().catch((e) => say(e.message));
+if (invite) {
+  $('#login-title').textContent = 'Create your password'; $('#em-row').hidden = true; $('#pw').autocomplete = 'new-password'; $('#pw').minLength = 12;
+  $('#publish-login').textContent = 'Save password'; $('#pw').placeholder = 'At least 12 characters'; say(''); $('#login').showModal();
+} else if (ONLINE) { say('Please sign in.'); $('#login').showModal(); } else load().catch((e) => say(e.message));
 </script></body></html>

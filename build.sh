@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 node _lab/build-sectors.js
 node _lab/build-pages.js
 python3 _lab/round7_patch.py
+node _lab/apply-fonts.js
 rm -rf public
 mkdir public
 cp *.html lenis.min.js three.min.js public/

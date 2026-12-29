@@ -445,3 +445,6 @@
     }, 400);
   });
 })();
+
+// one anonymous count per page view, on the live website only
+if (/(^|\.)sindyanholding\.com$/.test(location.hostname) && window.top === window && navigator.sendBeacon) navigator.sendBeacon('/api/visit', location.pathname);
