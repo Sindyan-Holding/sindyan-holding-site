@@ -1,0 +1,64 @@
+    <script>
+        // Round 8: platform pages behave like pages. Back buttons, Esc, the logo and the browser's own Back all return home.
+        (function () {
+            const ov = document.getElementById('detail-page-overlay');
+            if (!ov || typeof openDetailPage !== 'function') return;
+            const _open = openDetailPage, _close = closeDetailPage;
+            let pushed = false, lastFocus = null;
+            const lock = on => { document.documentElement.classList.toggle('detail-open', on); const l = window.lenis; if (l) { if (on) l.stop(); else l.start(); } };
+            window.openDetailPage = function (site, fromPop) {
+                if (!ov.classList.contains('active')) lastFocus = document.activeElement;
+                _open(site); lock(true);
+                const pc = (window.SINDYAN_PLATFORM_COPY || {})[site.id] || {}, $ = id => document.getElementById(id);
+                if (pc.desc) $('detail-page-tagline').innerText = pc.desc;
+                if (pc.specialization) $('detail-page-specialization').innerText = pc.specialization;
+                if (pc.overview) $('detail-page-overview-text').innerText = pc.overview;
+                if (pc.capabilities) $('detail-page-capabilities-list').innerHTML = pc.capabilities.map(c => '<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style="background-color:' + site.sector.borderCol + '"></span><span></span></li>').join('');
+                if (pc.capabilities) [...$('detail-page-capabilities-list').querySelectorAll('li span:last-child')].forEach((el, i) => { el.textContent = pc.capabilities[i]; });
+                // a platform page is a light page: the nav leaves its on-water style while it is open
+                if (window.SindyanNav) window.SindyanNav.setOnDark(null);
+                if (fromPop !== true) {
+                    const st = { sindyanDetail: site.id }, url = location.pathname + location.search + '#platform-' + site.id;
+                    if (history.state && history.state.sindyanDetail) history.replaceState(st, '', url);
+                    else { history.pushState(st, '', url); pushed = true; }
+                }
+                setTimeout(() => { const b = document.getElementById('detail-back-btn'); if (b) b.focus({ preventScroll: true }); }, 60);
+            };
+            window.closeDetailPage = function (fromPop) {
+                if (!ov.classList.contains('active')) return;
+                _close(); lock(false);
+                if (window.SindyanNav) window.SindyanNav.setOnDark(window.__snavDark ? true : null);
+                if (fromPop !== true) {
+                    if (pushed && history.state && history.state.sindyanDetail) history.back();
+                    else history.replaceState(null, '', location.pathname + location.search);
+                }
+                pushed = false;
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            };
+            window.addEventListener('popstate', e => {
+                const id = e.state && e.state.sindyanDetail;
+                const site = id && WEBSITES.find(w => w.id === id);
+                if (site) window.openDetailPage(site, true);
+                else window.closeDetailPage(true);
+            });
+            ['detail-back-btn', 'detail-page-return-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => window.closeDetailPage()); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('active')) window.closeDetailPage(); });
+            // the logo and the nav's sector links always lead out of a platform page first
+            document.addEventListener('click', e => {
+                const a = e.target.closest && e.target.closest('.snav__logo, a[href^="#sector"], .snav__item, .snav__acc-item');
+                if (a && ov.classList.contains('active')) window.closeDetailPage();
+            }, true);
+            // a hash typed or pasted on the open page opens that platform too
+            window.addEventListener('hashchange', () => {
+                const mm = location.hash.match(/^#platform-([\w-]+)$/), site = mm && WEBSITES.find(w => w.id === mm[1]);
+                if (site && !(history.state && history.state.sindyanDetail === site.id)) { history.replaceState({ sindyanDetail: site.id }, '', location.href); window.openDetailPage(site, true); }
+            });
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            // arriving on a shared link: index.html#platform-<id>
+            const m = location.hash.match(/^#platform-([\w-]+)$/);
+            if (m) {
+                const site = WEBSITES.find(w => w.id === m[1]);
+                if (site) { history.replaceState({ sindyanDetail: site.id }, '', location.href); window.openDetailPage(site, true); }
+            }
+        })();
+    </script>

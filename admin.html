@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sindyan Dashboard</title>
+<style>
+:root{--page:#F7F5F0;--card:#fff;--ink:#1E2D2D;--soft:#5E6B69;--brass:#7D6640;--line:rgba(30,45,45,.14)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 14px;background:var(--ink);color:#fff;overflow:auto}
+aside img{width:150px;margin:0 8px 20px}
+aside h3{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:14px 10px 4px}
+nav{display:grid;gap:2px}nav button{border:0;background:none;color:#fff;text-align:left;padding:9px 10px}
+nav button[aria-selected=true]{background:rgba(255,255,255,.16);font-weight:600}
+.foot{margin-top:auto;display:grid;gap:8px;padding-top:16px}
+#status{font-size:12px;opacity:.75;margin:0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#publish{background:var(--brass);border-color:var(--brass);color:#fff;font-weight:600;padding:11px}
+main{width:100%;max-width:980px;padding:28px 32px 60px}
+h2{font-size:22px;margin:0 0 4px}.sub{color:var(--soft);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:16px;display:grid;gap:12px}
+.card.off{border-style:dashed;background:transparent}.card.off>:not(.head){opacity:.45}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.head>strong{font-size:16px;margin-right:auto}
+.head img,summary img{width:64px;height:44px;object-fit:cover;border-radius:6px;background:var(--page)}
+.badge{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;background:#E4EFE6;color:#245C36}.off .badge{background:#EEE7DA;color:var(--brass)}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+summary{display:flex;gap:12px;align-items:center;padding:8px 12px;cursor:pointer}summary span{margin-left:auto;font-size:12px;color:var(--soft)}
+.body{padding:4px 12px 14px;display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){body{grid-template-columns:1fr}aside{position:static;height:auto}.pair{grid-template-columns:1fr}main{padding:20px 16px}}
+label{display:block;font-size:12px;color:var(--soft)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--line);border-radius:8px;padding:8px 10px}textarea{resize:vertical;field-sizing:content;min-height:40px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+dialog{width:min(1200px,94vw);height:90vh;padding:0;border:0;border-radius:14px}dialog[open]{display:flex;flex-direction:column}
+dialog .row{padding:8px 12px}dialog iframe{flex:1;border:0;width:100%}
+</style><!-- share-tags -->
+<meta name="description" content="A group of companies working across industry, education, technology, enterprise and hospitality. Rooted like an oak, each one is built to grow patiently and to last.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sindyan Holding">
+<meta property="og:title" content="Sindyan Dashboard">
+<meta property="og:description" content="A group of companies working across industry, education, technology, enterprise and hospitality. Rooted like an oak, each one is built to grow patiently and to last.">
+<meta property="og:url" content="https://www.sindyanholding.com/admin">
+<meta property="og:image" content="https://www.sindyanholding.com/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sindyan Holding logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sindyan Dashboard">
+<meta name="twitter:description" content="A group of companies working across industry, education, technology, enterprise and hospitality. Rooted like an oak, each one is built to grow patiently and to last.">
+<meta name="twitter:image" content="https://www.sindyanholding.com/assets/brand/og-image.png">
+<link rel="apple-touch-icon" href="/assets/brand/sindyan-logo.png">
+<!-- /share-tags -->
+</head><body>
+<aside><img src="assets/brand/sindyan-logo-full-light.svg" alt="Sindyan Holding">
+<nav id="tabs"></nav>
+<div class="foot"><p id="status" role="status">Loading…</p><button id="publish" disabled>Publish to live</button></div></aside>
+<main id="main"></main>
+<dialog id="login" style="width:min(380px,92vw);height:auto;padding:24px;gap:12px">
+<h2>Sign in</h2><form id="login-form" style="display:grid;gap:12px"><label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+<button id="publish-login" style="background:var(--ink);color:#fff">Sign in</button><p id="login-msg" role="alert" style="margin:0;color:#9B2C2C"></p></form></dialog>
+<dialog id="preview"><div class="row"><strong id="pv-title" style="flex:1"></strong><button id="pv-lang">العربية</button><button id="pv-close">Close</button></div><iframe id="pv" title="Page preview"></iframe></dialog>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat(4).filter((k) => k != null && k !== false)); return n; };
+const PAGE = { 'index.html': 'Home', 'about.html': 'About', 'founder.html': 'Founder', 'foundation.html': 'Foundation', 'team.html': 'Team', 'contact.html': 'Contact' };
+let S, dirty = false, tab = 'Categories', open = new Set();
+const ONLINE = !['localhost', '127.0.0.1'].includes(location.hostname);
+const SITE = ONLINE ? '/' : '/site/';
+// the sign-in token lives only in this tab's memory: nothing is stored where another page could read it
+let token = '', uploads = {}, base = '';
+async function remote(body) {
+  const r = await fetch('/api/admin', { method: body ? 'POST' : 'GET', headers: { ...(token && { authorization: 'Bearer ' + token }), ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: 'The dashboard service did not answer.' }));
+  if (!r.ok) throw new Error(j.error);
+  return j;
+}
+
+const api = async (url, body) => {
+  if (ONLINE) {
+    if (url === '/api/content') { const j = await remote(); base = j.base; return { ...j, places: { keys: {}, sites: {} }, images: [], unpublished: [] }; }
+    if (url === '/api/upload') {
+      const ext = body.dataUrl.slice(11, body.dataUrl.indexOf(';')).replace('jpeg', 'jpg');
+      const path = body.kind === 'replace' ? body.target : `assets/uploads/${body.id}-${Date.now()}.${ext}`;
+      uploads[path] = body.dataUrl; changed();
+      return { path };
+    }
+    if (url === '/api/publish') { const j = await remote({ action: 'publish', base, data: S.data, en: S.en, ar: S.ar, uploads }); uploads = {}; return j; }
+  }
+  const r = await fetch(url, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+};
+const say = (t) => ($('#status').textContent = t);
+function buttons() { $('#publish').disabled = !dirty && !S.unpublished.length; }
+async function save() {
+  if (ONLINE || !dirty) return;
+  say('Saving…');
+  await api('/api/save', { data: S.data, en: S.en, ar: S.ar, team: S.team });
+  await load();
+}
+function changed() { dirty = true; buttons(); say('Changes not published yet.'); }
+async function load(msg) {
+  S = await api('/api/content'); dirty = false; buttons(); render();
+  say(msg || (S.unpublished.length ? 'Changes not published yet.' : 'The live website is up to date.'));
+}
+
+/* preview: open a page and highlight the exact spot */
+let pvState;
+async function show(page, selector, title, lang = 'en') {
+  try { await save(); } catch (e) { return say(e.message); }
+  pvState = { page, selector, title, lang };
+  $('#pv-title').textContent = title + ' on ' + PAGE[page] + (ONLINE ? ' (the live page now; your changes show after publishing)' : ' (preview, not live yet)');
+  $('#pv-lang').textContent = lang === 'en' ? 'العربية' : 'English';
+  const f = $('#pv');
+  f.onload = () => setTimeout(() => {
+    f.contentDocument?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, true);
+    const all = [...(f.contentDocument?.querySelectorAll(selector) || [])];
+    const t = all.find((n) => n.getClientRects().length) || all[0];
+    if (!t) return;
+    t.style.outline = '4px solid #E8912D'; t.style.outlineOffset = '4px';
+    t.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, 1200);
+  f.src = SITE + page + '?lang=' + lang + '&t=' + Date.now();
+  if (!$('#preview').open) $('#preview').showModal();
+}
+$('#pv-close').onclick = () => { $('#preview').close(); $('#pv').src = 'about:blank'; };
+$('#pv-lang').onclick = () => show(pvState.page, pvState.selector, pvState.title, pvState.lang === 'en' ? 'ar' : 'en');
+const where = (pages, selector, title) => el('div', { className: 'row where' },
+  pages?.length ? ['Appears on:', pages.map((p) => el('button', { type: 'button', textContent: PAGE[p], onclick: () => show(p, selector, title) }))] : 'No preview location for this.');
+
+/* fields */
+function field(label, obj, key, rtl) {
+  const i = el('textarea', { value: obj[key] ?? '', rows: 1, dir: rtl ? 'rtl' : 'ltr', oninput: () => { obj[key] = i.value; changed(); } });
+  return el('label', {}, label, i);
+}
+const pair = (label, en, ar, key) => el('div', { className: 'pair' }, field(label + ' (English)', en, key), field(label + ' (Arabic)', ar, key, true));
+const nice = (k) => k.replace(/([a-z])([A-Z])/g, '$1 $2');
+/* every text in a page section, English and Arabic side by side */
+function tree(en, ar, path) {
+  return Object.keys(en).filter((k) => path !== 'team' || k !== 'people').map((k) => {
+    const p = path + '.' + k, v = en[k];
+    if (typeof v === 'string') {
+      ar[k] ??= '';
+      const pages = S.places.keys[p];
+      return el('div', {}, el('div', { className: 'row where' }, el('span', { className: 'key', textContent: nice(k) }),
+        (pages || []).map((pg) => el('button', { type: 'button', textContent: 'Show on ' + PAGE[pg], onclick: () => show(pg, `[data-copy="${p}"]`, nice(k)) }))),
+        el('div', { className: 'pair' }, field('English', en, k), field('Arabic', ar, k, true)));
+    }
+    ar[k] ??= Array.isArray(v) ? [] : {};
+    const kids = tree(v, ar[k], p);
+    if (p === 'founder.bio' || p === 'about.story') kids.push(el('div', { className: 'row' },
+      el('button', { type: 'button', textContent: '+ Add paragraph', onclick: () => { v.push(''); ar[k].push(''); changed(); render(); } }),
+      el('button', { type: 'button', textContent: 'Remove last paragraph', disabled: v.length < 2, onclick: () => { if (confirm('Remove the last paragraph? Earlier versions stay in the backups.')) { v.pop(); ar[k].pop(); changed(); render(); } } })));
+    return fold(p, nice(k), kids);
+  });
+}
+function fold(id, title, kids, extra = {}) {
+  const d = el('details', { open: open.has(id) }, el('summary', {}, extra.img ? el('img', { src: extra.img, alt: '' }) : null, el('strong', { textContent: title }), extra.note ? el('span', { textContent: extra.note }) : null), el('div', { className: 'body' }, kids));
+  d.ontoggle = () => (d.open ? open.add(id) : open.delete(id));
+  return d;
+}
+
+/* pictures: resized in the browser before upload */
+function picker(label, opts, done) {
+  const i = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp' });
+  i.onchange = async () => {
+    try {
+      const bmp = await createImageBitmap(i.files[0]);
+      const k = Math.min(1, (opts.kind === 'logo' ? 256 : 1600) / Math.max(bmp.width, bmp.height));
+      const c = el('canvas', { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const type = opts.kind === 'logo' ? 'image/png' : /\.png$/i.test(opts.target || '') ? 'image/png' : /\.jpe?g$/i.test(opts.target || '') ? 'image/jpeg' : 'image/webp';
+      const r = await api('/api/upload', { ...opts, dataUrl: c.toDataURL(type, 0.85) });
+      done(r.path);
+    } catch (e) { say(e.message); }
+  };
+  return el('label', {}, label, i);
+}
+const imgSrc = (s) => uploads[s] || (/^https?:/.test(s) ? s : SITE + s);
+
+/* hidden items are taken out of the pages but kept in data.json, with their old position, so they can come back */
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const allCats = () => [...S.data.categories.map((c) => ({ c, off: null })), ...(S.data.hiddenCategories || []).map((h) => ({ c: h.category, off: h }))]
+  .sort((a, b) => a.c.n - b.c.n);
+const allSites = (c) => {
+  const list = c.platforms.map((p) => ({ p, off: null }));
+  (S.data.hidden || []).filter((h) => h.category === c.id).sort((a, b) => a.index - b.index).forEach((h) => list.splice(h.index, 0, { p: h.platform, off: h }));
+  return list;
+};
+function hideSite(c, p) { (S.data.hidden ??= []).push({ category: c.id, index: allSites(c).findIndex((x) => x.p === p), platform: p }); c.platforms.splice(c.platforms.indexOf(p), 1); changed(); render(); }
+function showSite(c, h) { c.platforms.splice(Math.min(h.index, c.platforms.length), 0, h.platform); S.data.hidden.splice(S.data.hidden.indexOf(h), 1); changed(); render(); }
+function hideCat(c) {
+  if (S.data.categories.length === 1) return say('At least one category must stay on the website.');
+  (S.data.hiddenCategories ??= []).push({ index: S.data.categories.indexOf(c), category: c }); S.data.categories.splice(S.data.categories.indexOf(c), 1); changed(); render();
+}
+function showCat(h) { S.data.categories.splice(Math.min(h.index, S.data.categories.length), 0, h.category); S.data.hiddenCategories.splice(S.data.hiddenCategories.indexOf(h), 1); changed(); render(); }
+const taken = (id) => allCats().some((x) => x.c.id === id || allSites(x.c).some((y) => y.p.id === id)) || !!S.en.platforms[id];
+function ask(q) {
+  const name = prompt(q)?.trim(); if (!name) return null;
+  const id = slug(name);
+  if (!id || taken(id)) { alert('Use a new name with English letters.'); return null; }
+  return { name, id };
+}
+const toggle = (off, onHide, onShow) => [el('span', { className: 'badge', textContent: off ? 'Hidden' : 'On website' }), el('button', { type: 'button', textContent: off ? 'Show on website' : 'Hide', onclick: off ? onShow : onHide })];
+const previewBtn = (page, selector, title) => el('button', { type: 'button', textContent: 'Preview', onclick: () => show(page, selector, title) });
+/* a field that also updates the copy of the same value in data.json */
+function both(label, en, ar, key, sync) { const d = pair(label, en, ar, key); d.querySelector('textarea').addEventListener('input', () => sync?.(en[key])); return d; }
+
+function site(c, { p, off }) {
+  const en = (S.en.platforms[p.id] ??= { desc: p.desc }), ar = (S.ar.platforms[p.id] ??= {});
+  return fold('site-' + p.id, p.name, [
+    el('div', { className: 'row' }, toggle(off, () => hideSite(c, p), () => showSite(c, off)), off ? null : previewBtn({ organization: 'foundation.html', founder: 'founder.html' }[c.id] || 'about.html', `[href="platform.html?id=${p.id}"]`, p.name)),
+    el('div', { className: 'pair' }, field('Name', p, 'name'), field('Website address', p, 'url')),
+    both('Heading', en, ar, 'tagline'),
+    both('Subheading', en, ar, 'desc', (v) => (p.desc = v)),
+    picker('Change picture', { kind: 'picture', id: p.id }, (path) => { p.img = path; changed(); render(); })
+  ], { img: p.img ? imgSrc(p.img) : '', note: off ? 'Hidden' : p.domain });
+}
+function addSite(c) {
+  const n = ask('Website name (English)'); if (!n) return;
+  const url = prompt('Website address', 'https://')?.trim(); if (!url || !/^https?:\/\/[^ ]+\./.test(url)) return alert('Enter a full address, for example https://example.com');
+  c.platforms.push({ id: n.id, name: n.name, url, domain: new URL(url).hostname.replace(/^www\./, ''), desc: '', specialization: '', img: c.img });
+  S.en.platforms[n.id] = { tagline: '', desc: '', specialization: '', overview: '', capabilities: [] };
+  S.ar.platforms[n.id] = { tagline: '', desc: '', specialization: '', overview: '', capabilities: [] };
+  open.add('site-' + n.id); changed(); render();
+}
+function addCategory() {
+  const n = ask('Category name (English)'); if (!n) return;
+  S.data.categories.push({ id: n.id, n: allCats().length + 1, name: n.name, icon: 'users', img: S.data.categories[0].img, platforms: [] });
+  S.en.categories[n.id] = { shortName: n.name, short: '', brief: '', mandate: '' };
+  S.ar.categories[n.id] = { name: '', shortName: '', short: '', brief: '', mandate: '' };
+  changed(); render();
+}
+function category({ c, off }) {
+  const en = (S.en.categories[c.id] ??= {}), ar = (S.ar.categories[c.id] ??= {});
+  const names = { name: c.name };
+  const sites = allSites(c);
+  return el('section', { className: 'card' + (off ? ' off' : '') },
+    el('div', { className: 'head' }, el('img', { src: imgSrc(c.img), alt: '' }), el('strong', { textContent: c.name }),
+      toggle(off, () => hideCat(c), () => showCat(off)), off ? null : previewBtn('index.html', `#sector-${c.id}`, c.name)),
+    both('Heading', names, ar, 'name', (v) => (c.name = v)),
+    both('Subheading', en, ar, 'brief'),
+    fold('cat-' + c.id, 'Websites in this category', [sites.map((x) => site(c, x)), el('div', {}, el('button', { type: 'button', textContent: '+ Add website', onclick: () => addSite(c) }))],
+      { note: c.platforms.length + ' on website' + (sites.length > c.platforms.length ? ', ' + (sites.length - c.platforms.length) + ' hidden' : '') }),
+    picker('Change category picture', { kind: 'picture', id: c.id }, (path) => { c.img = path; changed(); render(); }));
+}
+function page(title, note, file, key, fields) {
+  const en = S.en[key], ar = S.ar[key];
+  return [el('h2', { textContent: title }), el('p', { className: 'sub', textContent: note }),
+    el('section', { className: 'card' }, el('div', { className: 'head' }, el('strong', { textContent: 'Page text' }), previewBtn(file, `[data-copy="${key}.title"]`, title)),
+      fields.map(([k, label]) => (Array.isArray(en[k])
+        ? en[k].map((_, i) => pair(label + ' ' + (i + 1), en[k], (ar[k] ??= []), i))
+        : pair(label, en, ar, k))))];
+}
+const VIEWS = {
+  Categories: () => [el('h2', { textContent: 'Categories' }),
+    el('p', { className: 'sub', textContent: S.data.categories.length + ' categories and ' + S.data.categories.reduce((n, c) => n + c.platforms.length, 0) + ' websites are on the website.' }),
+    allCats().map(category), el('button', { type: 'button', textContent: '+ Add category', onclick: addCategory })],
+  'About Sindyan': () => page('About Sindyan', 'The About page: main heading, subheading and story.', 'about.html', 'about',
+    [['title', 'Heading'], ['lede', 'Subheading'], ['storyTitle', 'Story heading'], ['story', 'Story paragraph']]),
+  Founder: () => [page('Founder', 'The Founder page: heading, quote, biography and photo.', 'founder.html', 'founder',
+    [['title', 'Heading'], ['lede', 'Subheading'], ['role', 'Role'], ['introTitle', 'Introduction heading'], ['quote', 'Quote'], ['bio', 'Biography paragraph']]),
+    el('section', { className: 'card' }, el('div', { className: 'head' }, el('img', { src: uploads['assets/team/founder-team.webp'] || SITE + 'assets/team/founder-team.webp?t=' + Date.now(), alt: '' }), el('strong', { textContent: 'Founder photo' })),
+      picker('Change photo', { kind: 'replace', target: 'assets/team/founder-team.webp' }, () => { if (dirty) render(); else load(); }))]
+};
+function render() {
+  const item = (n) => el('button', { type: 'button', textContent: n, ariaSelected: n === tab, onclick: () => { tab = n; render(); scrollTo(0, 0); } });
+  $('#tabs').replaceChildren(el('h3', { textContent: 'Website' }), item('Categories'), el('h3', { textContent: 'About' }), item('About Sindyan'), item('Founder'));
+  $('#main').replaceChildren(...[VIEWS[tab]()].flat(4));
+}
+$('#publish').onclick = async () => {
+  if (!confirm('Publish to www.sindyanholding.com? Everyone will see these changes.')) return;
+  $('#publish').disabled = true;
+  try { await save(); say('Publishing…'); const r = await api('/api/publish', {}); await load(r.message); }
+  catch (e) { say('Publish failed: ' + e.message); $('#publish').disabled = false; }
+};
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+$('#login-form').onsubmit = async (e) => {
+  e.preventDefault(); $('#login-msg').textContent = '';
+  try { token = (await remote({ action: 'login', password: $('#pw').value })).token; $('#pw').value = ''; $('#login').close(); await load(); }
+  catch (err) { $('#login-msg').textContent = err.message; }
+};
+$('#login').oncancel = (e) => e.preventDefault();
+if (ONLINE) { say('Please sign in.'); $('#login').showModal(); } else load().catch((e) => say(e.message));
+</script></body></html>
